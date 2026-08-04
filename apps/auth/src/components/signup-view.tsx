@@ -246,7 +246,7 @@ export function SignupView() {
           </CardContent>
 
           <CardFooter className="flex flex-col gap-2 text-center">
-            <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground mt-4">
+            <div className="mt-4 flex items-center justify-center gap-1 text-sm text-muted-foreground">
               <span>Already have an account?</span>
               <Button
                 type="button"

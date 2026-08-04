@@ -1,37 +1,21 @@
-import {
-  CheckCircle2,
-  Clock,
-  LogOut,
-  Mail,
-  ShieldCheck,
-  Sparkles,
-  User as UserIcon,
-} from "lucide-react"
-import { useNavigate } from "react-router-dom"
-
+import { Mail, User as UserIcon } from "lucide-react"
 import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
 import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card"
-import { Separator } from "@workspace/ui/components/separator"
 
 import { useAuth } from "../context/auth-context"
 
 export function HomeView() {
-  const navigate = useNavigate()
-  const { currentUser, logout } = useAuth()
+  const { currentUser } = useAuth()
 
-  const handleLogout = () => {
-    logout()
-    navigate("/login")
+  if (!currentUser) {
+    return null
   }
 
   if (!currentUser) {
