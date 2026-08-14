@@ -1,9 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 
-import { HomeView } from "./components/home-view"
-import { LoginView } from "./components/login-view"
+import { HomeView } from "./pages/HomePage"
+import { LoginView } from "./pages/LoginPage"
 import { Navbar } from "./components/navbar"
-import { SignupView } from "./components/signup-view"
+import { SignupView } from "./pages/SignupPage"
 import { AuthProvider, useAuth } from "./context/auth-context"
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
