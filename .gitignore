@@ -35,3 +35,5 @@ dist-ssr
 # python
 *.venv
 *__pycache__
+
+skills/
