@@ -14,6 +14,7 @@
   "dependencies": {
     "@tanstack/react-form": "^1.33.3",
     "@workspace/ui": "workspace:*",
+    "@jaylogalam/auth": "workspace:*",
     "lucide-react": "^1.28.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",

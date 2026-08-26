@@ -11,7 +11,15 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   if (!currentUser) {
     return <Navigate to="/login" replace />
   }
-  return <>{children}</>
+  return (
+    <div className="flex min-h-svh flex-col bg-background text-foreground transition-colors duration-200">
+      <Navbar />
+
+      <main className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center p-4 sm:p-6 md:p-8">
+        {children}
+      </main>
+    </div>
+  )
 }
 
 function PublicRoute({ children }: { children: React.ReactNode }) {
@@ -24,39 +32,33 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
 
 function AppLayout() {
   return (
-    <div className="flex min-h-svh flex-col bg-background text-foreground transition-colors duration-200">
-      <Navbar />
-
-      <main className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center p-4 sm:p-6 md:p-8">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <HomeView />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/login"
-            element={
-              <PublicRoute>
-                <LoginView />
-              </PublicRoute>
-            }
-          />
-          <Route
-            path="/signup"
-            element={
-              <PublicRoute>
-                <SignupView />
-              </PublicRoute>
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
-    </div>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <HomeView />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/login"
+        element={
+          <PublicRoute>
+            <LoginView />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/signup"
+        element={
+          <PublicRoute>
+            <SignupView />
+          </PublicRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 
