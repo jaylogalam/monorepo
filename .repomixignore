@@ -1,0 +1,14 @@
+# Add patterns to ignore here, one per line
+# Example:
+# *.log
+# tmp/
+
+data
+.gitignore
+.npmrc
+.prettierrc
+.prettierignore
+pnpm-lock.yaml
+README.md
+.repomixignore
+repomix.config.json
