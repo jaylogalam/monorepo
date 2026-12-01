@@ -1,0 +1,15 @@
+[project]
+name = "fastapi-server"
+version = "0.1.0"
+description = "FastAPI server"
+readme = "README.md"
+authors = [
+    { name = "Jaylo Galam", email = "jaylogalam04@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+]
+
+[tool.uv]
+package = false
