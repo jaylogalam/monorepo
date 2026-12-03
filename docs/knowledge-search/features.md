@@ -1,4 +1,4 @@
-# Knowledge Search — Features
+# Features
 
 ## 1. Document upload
 
@@ -12,7 +12,8 @@ Add PDFs to the library.
 - Files are checked in the browser before upload: only PDFs are accepted, and files over 20 MB are rejected with an error message. The backend checks the same limit.
 - Each file shows its upload progress. Files are stored in Cloudflare R2.
 - Each document shows its upload status: `uploading` → `uploaded` / `failed`.
-- A failed upload shows the reason and can be retried.
+- A failed upload shows the reason and can be retried. A failed upload is shown only in the browser's upload list; nothing is saved to the library. Retry re-sends the file the browser still holds. After a page reload, the file has to be picked again.
+- If the file is stored in R2 but saving its information to PostgreSQL fails, the backend deletes the file from R2, so no orphan file is left behind.
 
 ```mermaid
 sequenceDiagram
@@ -37,6 +38,9 @@ sequenceDiagram
       R2-->>BE: OK
       BE->>PG: Save document info (name, size, upload date, file key)
       PG-->>BE: OK
+      opt Saving to PostgreSQL fails
+        BE->>R2: Delete the stored file
+      end
       BE-->>FE: Document saved
     end
     alt Error from backend, R2, PostgreSQL, or network
@@ -58,9 +62,9 @@ Each file follows this flow on its own, so when several files are added at once,
 See and manage the documents you uploaded.
 
 - A list of documents showing name, size, upload date, and status.
-- Sort the list by name or upload date.
+- Sort the list by name or upload date. Default sort order, sort direction, and pagination are not decided yet.
 - Open a document to view the PDF in a new browser tab. The app has no built-in PDF viewer.
-- Delete a document after confirming. This removes the file from R2.
+- Delete a document after confirming. The document's information is deleted from PostgreSQL first, then its file from R2. If removing the file from R2 fails, the document is already gone from the library and the leftover file is cleaned up later.
 - A message is shown when the library is empty, with a prompt to upload.
 
 ```mermaid
@@ -97,8 +101,8 @@ sequenceDiagram
   FE-->>U: Ask to confirm
   U->>FE: Confirm
   FE->>BE: Delete document
-  BE->>R2: Delete the file
   BE->>PG: Delete the document info
+  BE->>R2: Delete the file
   alt Error
     BE-->>FE: Error with reason
     FE-->>U: Show reason, document stays in the list
@@ -114,16 +118,17 @@ sequenceDiagram
 
 **DEPENDENCIES:** [Document upload](#1-document-upload)
 
-Extract text from uploaded PDFs, split it into chunks, and create embeddings. Comes after v1; in v1, uploaded PDFs are stored but not processed.
+Extract text from uploaded PDFs, split it into chunks, and create embeddings. Until this exists, uploaded PDFs are stored but not processed.
 
 - Starts automatically after a document finishes uploading.
 - Reads the PDF from R2 and extracts its text, keeping page numbers so later answers can cite pages.
 - Splits the text into chunks. Chunk size and overlap are not decided yet.
 - Creates an embedding for each chunk and stores the chunks and embeddings in PostgreSQL + pgvector.
 - Adds processing statuses after upload: `uploaded` → `processing` → `ready` / `failed`.
-- A failed ingestion shows the reason and can be retried without uploading the file again.
+- A failed ingestion shows the reason and can be retried without uploading the file again. Retry is rejected while the document is `processing`.
 - Scanned PDFs with no text layer would need OCR. Whether to support them is not decided yet.
-- Deleting a document also deletes its chunks and embeddings.
+- Deleting a document also deletes its chunks and embeddings. If the document is `processing`, the run is discarded.
+- How ingestion runs in the background (queue, worker), how a run that is interrupted by a restart recovers, and how to re-embed after an embedding model change are not decided yet.
 
 ```mermaid
 sequenceDiagram
@@ -166,12 +171,13 @@ sequenceDiagram
 
 **DEPENDENCIES:** [Ingestion](#3-ingestion)
 
-Search documents by meaning. Comes after v1. Depends on the embedding model, which is not chosen yet.
+Search documents by meaning. Depends on the embedding model, which is not chosen yet.
 
 - A search box that takes a question or phrase in plain language.
 - Results are matching passages, ranked from most to least relevant.
 - Each result shows the document name, page number, and the passage text, with the matching part visible.
-- Clicking a result opens the PDF in a new browser tab.
+- Clicking a result opens the PDF in a new browser tab, at the result's page.
+- The number of results and the minimum relevance for a match are not decided yet.
 - Only documents with status `ready` are searched.
 - A message is shown when nothing matches.
 
@@ -212,13 +218,14 @@ sequenceDiagram
 
 **DEPENDENCIES:** [Ingestion](#3-ingestion)
 
-Support DOCX, Markdown, plain text, HTML, and URLs. Comes after v1.
+Support DOCX, Markdown, plain text, HTML, and URLs.
 
 - Each new type gets its own text extraction; the rest of ingestion, search, and question answering stays the same.
 - URLs: enter a web address and the app fetches the page and stores its content as a document.
 - Upload checks and the size limit extend to the new types. The limit for each type is not decided yet.
 - Citations point to a section or heading for formats without page numbers.
-- Opening a document in a new tab works for every type; for URLs it opens the original page.
+- Opening a document in a new tab works for every type. For URLs it opens the original web address; the stored copy is used for ingestion.
+- The backend fetches only public `http`/`https` addresses. Private and internal addresses are rejected.
 
 ```mermaid
 sequenceDiagram
@@ -254,9 +261,9 @@ sequenceDiagram
 
 **STATUS:** Not Started
 
-**DEPENDENCIES:** [Document library](#2-document-library)
+**DEPENDENCIES:** [Document library](#2-document-library). Filtering search results also needs [Semantic search](#4-semantic-search), and limiting questions to a collection needs [Question answering](#8-question-answering-with-citations-rag).
 
-Filter documents by file type, date, tags, and collections. Comes after v1.
+Filter documents by file type, date, tags, and collections.
 
 - Filter the document library and search results by:
   - File type (once [other file types](#5-file-types-other-than-pdf) exist).
@@ -298,10 +305,10 @@ sequenceDiagram
 
 **DEPENDENCIES:** [Document library](#2-document-library)
 
-Accounts and login, with a separate library for each user. Comes after v1; `@workspace/auth` is not used in v1.
+Accounts and login, with a separate library for each user. Until this exists, the app has no accounts and does not use `@workspace/auth`.
 
 - Sign up, log in, and log out using `@workspace/auth`.
-- Each user sees only their own documents, conversations, tags, and collections.
+- Each user sees only their own documents, conversations, tags, and collections. Tags, collections, and conversations are scoped per user once [Filters](#6-filters) and [Multi-turn chat](#10-multi-turn-chat) exist.
 - The backend checks every request belongs to the logged-in user, including file access in R2.
 - Deleting an account deletes all of that user's documents and data.
 - Moving the existing single-user library to the first account is not decided yet.
@@ -352,7 +359,7 @@ sequenceDiagram
 
 **DEPENDENCIES:** [Ingestion](#3-ingestion), [Semantic search](#4-semantic-search)
 
-Ask a question and get an answer that cites the source documents. Comes after v1. The LLM provider and RAG framework are not chosen yet.
+Ask a question and get an answer that cites the source documents. The LLM provider and RAG framework are not chosen yet.
 
 - Ask a question in plain language and get a written answer built from your documents.
 - The answer cites its sources: document name and page for each claim.
@@ -360,6 +367,7 @@ Ask a question and get an answer that cites the source documents. Comes after v1
 - The answer appears as it is generated (streamed), not all at once at the end.
 - If the documents don't contain the answer, the app says so instead of guessing.
 - Uses the same retrieval as semantic search.
+- If the embedding model, search, or LLM fails, the app shows an error and the question can be asked again. If the failure happens while the answer is streaming, the partial answer is marked as incomplete.
 
 ```mermaid
 sequenceDiagram
@@ -391,6 +399,11 @@ sequenceDiagram
     FE-->>U: Answer with citations
   end
 
+  opt Embedding, search, or LLM fails
+    BE-->>FE: Error with reason
+    FE-->>U: Show error, offer to ask again
+  end
+
   opt Open a citation
     U->>FE: Click a citation
     FE->>BE: Request the file in a new browser tab
@@ -406,13 +419,14 @@ sequenceDiagram
 
 **DEPENDENCIES:** [Authentication and per-user libraries](#7-authentication-and-per-user-libraries), [Filters](#6-filters)
 
-Share documents and libraries with other users. Comes after v1.
+Share documents and libraries with other users.
 
 - Share a single document or a whole collection with other users.
 - Two access levels: view (read, search, and ask questions) and edit (also upload, tag, and delete).
 - Team libraries: a shared library that every member of a team can use.
 - The owner can remove access at any time.
 - Search and question answering include shared documents the user has access to.
+- When access is removed, those documents disappear from the user's library and results. Citations to them in saved conversations are shown as unavailable.
 
 ```mermaid
 sequenceDiagram
@@ -460,11 +474,12 @@ sequenceDiagram
 
 **DEPENDENCIES:** [Question answering with citations (RAG)](#8-question-answering-with-citations-rag)
 
-Continue a conversation with follow-up questions. Comes after v1.
+Continue a conversation with follow-up questions.
 
 - Follow-up questions use the earlier questions and answers in the same conversation, so "what about the second one?" works.
 - Each answer cites its sources, the same as [Question answering](#8-question-answering-with-citations-rag).
 - Start a new conversation at any time.
+- Citations to documents that were later deleted are shown as unavailable in saved conversations.
 - Past conversations are saved and can be reopened, renamed, and deleted.
 
 ```mermaid

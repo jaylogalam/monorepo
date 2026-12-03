@@ -6,4 +6,4 @@ Project overview documentations.
 
 ## Projects
 
-1. [Knowledge Search](knowledge-search/scope.md)
+1. [Knowledge Search](knowledge-search/overview.md)
