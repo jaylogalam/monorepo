@@ -1,21 +1,28 @@
-# shadcn/ui monorepo template
+# Introduction
 
 This is a Vite monorepo template with shadcn/ui.
 
-## Adding components
+# Current projects
 
-To add components to your app, run the following command at the root of your `web` app:
+## Apps
 
-```bash
-pnpm dlx shadcn@latest add button -c apps/web
-```
+Runnable projects.
 
-This will place the ui components in the `packages/ui/src/components` directory.
+- One folder per app, with a subfolder per part. (`web`, `server`, etc.)
+- Package names are `<app>-<part>`, for example `knowledge-search-web`.
 
-## Using components
+1. [Knowledge Search](apps/knowledge-search/README.md)
 
-To use the components in your app, import them from the `ui` package.
+## Packages
 
-```tsx
-import { Button } from "@workspace/ui/components/button";
-```
+Code shared by every app.
+
+1. [UI (`@workspace/ui`)](packages/ui/README.md)
+
+## Templates
+
+Starters for new projects. They are copied or used as a guide, not
+run as apps.
+
+1. [Vite React template](templates/vite-react/README.md)
+2. [Express template](templates/express/README.md)
