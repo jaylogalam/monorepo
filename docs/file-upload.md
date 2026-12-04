@@ -1,6 +1,6 @@
 # Todo: Document upload
 
-Tracks the work for [Document upload](knowledge-search/features.md#1-document-upload). The behavior and the flow are defined there.
+Tracks the work for [Document upload](../apps/knowledge-search/.docs/features.md#1-document-upload). The behavior and the flow are defined there.
 
 ## 1. Setup
 
@@ -10,16 +10,16 @@ Tracks the work for [Document upload](knowledge-search/features.md#1-document-up
 - [x] Set up a PostgreSQL database for dev: Neon.
   - Copy the connection string from the Neon dashboard (Connect) into `DATABASE_URL`. Use the direct (non-pooled) one for now; it must include `?sslmode=require`.
   - pgvector is not needed until ingestion. Neon supports it: `create extension vector;`.
-- [x] Create `servers/fastapi/.env` (gitignored) with:
+- [x] Create `apps/knowledge-search/server/.env` (gitignored) with:
   - `DATABASE_URL`
   - `CLOUDFLARE_R2_ACCOUNT_ID`, `CLOUDFLARE_R2_ACCESS_KEY_ID`, `CLOUDFLARE_R2_SECRET_ACCESS_KEY`, `CLOUDFLARE_R2_BUCKET`
 
 ## 2. Database
 
-- [ ] Add `servers/fastapi/migrations/001_documents.sql`:
+- [x] Add the `Document` model in `apps/knowledge-search/server/src/models.py` and the first Alembic revision `alembic/versions/0001_create_documents.py` (see [Database](../apps/knowledge-search/server/.docs/architecture.md#database)). It creates the `knowledge_search` schema and this table:
 
   ```sql
-  create table documents (
+  create table knowledge_search.documents (
     id          uuid primary key,
     name        text not null,
     size_bytes  bigint not null check (size_bytes > 0),
@@ -28,27 +28,27 @@ Tracks the work for [Document upload](knowledge-search/features.md#1-document-up
   );
   ```
 
-  - Only successful uploads get a row. `uploading` and `failed` exist only in the browser, so there is no `status` column yet. [Ingestion](knowledge-search/features.md#3-ingestion) adds one.
+  - Only successful uploads get a row. `uploading` and `failed` exist only in the browser, so there is no `status` column yet. [Ingestion](../apps/knowledge-search/.docs/features.md#3-ingestion) adds one.
   - The backend generates `id` before the R2 upload so the file key can use it.
-  - Plain SQL files applied with `psql`. Switch to SQLAlchemy + Alembic when the schema grows.
-- [ ] Apply it: `psql "$DATABASE_URL" -f migrations/001_documents.sql`.
+  - Models are SQLAlchemy 2.0, migrations are Alembic, and the driver is `psycopg` 3.
+- [ ] Apply it from `apps/knowledge-search/server`: `uv run alembic upgrade head`. Then `downgrade -1` and `upgrade head` once to check both directions. `DATABASE_URL` must be the direct (non-pooled) Neon string.
 
-## 3. Backend (`servers/fastapi`)
+## 3. Backend (`apps/knowledge-search/server`)
 
-- [ ] Add dependencies: `uv add boto3 "psycopg[binary]"`.
+- [ ] Add dependencies: `uv add boto3`. Already added: `sqlalchemy`, `alembic`, `psycopg[binary]`.
   - `fastapi[standard]` already includes `python-multipart` for file uploads.
 - [ ] `src/storage.py`: R2 client with `put(key, file)` and `delete(key)`.
   - `boto3.client("s3", endpoint_url=f"https://{CLOUDFLARE_R2_ACCOUNT_ID}.r2.cloudflarestorage.com", region_name="auto", ...)`
   - `put_object(..., ContentType="application/pdf")`.
-  - Key: `documents/{id}.pdf`. The original file name is stored only in PostgreSQL, so user input never ends up in a key.
-- [ ] `src/db.py`: connection from `DATABASE_URL` and `insert_document(id, name, size_bytes, file_key)` returning the row.
+  - Key: `knowledge-search/documents/{id}.pdf`. The bucket is shared by all apps, so each app uses its own prefix. The original file name is stored only in PostgreSQL, so user input never ends up in a key.
+- [x] `src/db.py`: SQLAlchemy engine from `DATABASE_URL` and `insert_document(id, name, size_bytes, file_key)` returning the `Document`.
 - [ ] `src/documents.py`: `APIRouter` with `POST /documents`.
   - Request: `multipart/form-data` with one `file` field. One request per file.
   - Use a sync `def` handler so the blocking `boto3` / `psycopg` calls run in FastAPI's thread pool.
   - Steps:
     1. `file.size > 20 * 1024 * 1024` → `413` `"File is larger than 20 MB"`.
     2. First 5 bytes are not `%PDF-` → `415` `"Only PDF files are accepted"`. Seek back to 0. (Checks the contents, not what the browser says the file is.)
-    3. `id = uuid4()`, `key = f"documents/{id}.pdf"`.
+    3. `id = uuid4()`, `key = f"knowledge-search/documents/{id}.pdf"`.
     4. `storage.put(key, file.file)`. On failure → `502` `"Could not store the file"`.
     5. `db.insert_document(...)`. On failure → `storage.delete(key)`, then `500` `"Could not save the document"`. If the delete also fails, log the key at error level so it can be removed by hand.
     6. `201` with `{ id, name, size_bytes, uploaded_at }`.
@@ -61,11 +61,11 @@ Tracks the work for [Document upload](knowledge-search/features.md#1-document-up
   - [ ] Database insert fails → R2 object deleted, `500`.
   - [ ] Valid PDF → `201`, one stored object, one row with the same key.
 
-## 4. Frontend (`apps/knowledge-search`)
+## 4. Frontend (`apps/knowledge-search/web`)
 
 - [ ] `vite.config.ts`: add `server.proxy` sending `/api/*` to `http://localhost:8000` (strip `/api`).
   - Same origin in dev, so no CORS. Production routing is not decided yet.
-- [ ] Add a progress bar to `packages/ui`: `pnpm dlx shadcn@latest add progress` from `apps/knowledge-search` (`components.json` points at the shared package).
+- [ ] Add a progress bar to `packages/ui`: `pnpm dlx shadcn@latest add progress` from `apps/knowledge-search/web` (`components.json` points at the shared package).
 - [ ] `src/features/upload/validate.ts`: `MAX_BYTES = 20 * 1024 * 1024` and `isPdf(file)`.
   - PDF if MIME type is `application/pdf` or the name ends in `.pdf`.
 - [ ] `src/features/upload/upload-file.ts`: `(file, onProgress) => Promise<Document>` using `XMLHttpRequest`.
@@ -105,10 +105,10 @@ Tracks the work for [Document upload](knowledge-search/features.md#1-document-up
   - [ ] 21 MB PDF → `invalid` in the browser, no request sent.
   - [ ] Several files at once, one bad → the others still upload.
   - [ ] Backend stopped → `failed` with `"Network error"`; start it, Retry → `uploaded`.
-- [ ] Set **STATUS** for feature 1 in `knowledge-search/features.md`.
+- [ ] Set **STATUS** for feature 1 in `apps/knowledge-search/.docs/features.md`.
 
 ## Not decided yet
 
 - Where PostgreSQL runs in dev.
 - Production routing between the app and the backend (same domain behind a proxy, or CORS).
-- How the app is protected from public access without login (open question in the [overview](knowledge-search/overview.md#users)). Until then, the upload endpoint is open to anyone who can reach it.
+- How the app is protected from public access without login (open question in the [overview](../apps/knowledge-search/.docs/overview.md#users)). Until then, the upload endpoint is open to anyone who can reach it.
