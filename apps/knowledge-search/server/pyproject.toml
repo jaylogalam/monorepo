@@ -1,0 +1,23 @@
+[project]
+name = "fastapi-server"
+version = "0.1.0"
+description = "FastAPI server"
+readme = "README.md"
+authors = [
+    { name = "Jaylo Galam", email = "jaylogalam04@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.165.0",
+    "psycopg[binary]>=3.3.9",
+    "sqlalchemy>=2.1.9",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
