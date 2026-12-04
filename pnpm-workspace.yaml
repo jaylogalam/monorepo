@@ -2,7 +2,9 @@ packages:
   - "apps/*"
   - "packages/*"
   - "servers/*"
+  - "db"
 
 allowBuilds:
+  dbmate: true
   esbuild: true
   msw: false
