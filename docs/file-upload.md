@@ -111,4 +111,4 @@ Tracks the work for [Document upload](../apps/knowledge-search/.docs/features.md
 
 - Where PostgreSQL runs in dev.
 - Production routing between the app and the backend (same domain behind a proxy, or CORS).
-- How the app is protected from public access without login (open question in the [overview](../apps/knowledge-search/.docs/overview.md#users)). Until then, the upload endpoint is open to anyone who can reach it.
+- How the app is protected from public access without login (open question in the [scope](../apps/knowledge-search/.docs/scope.md#users)). Until then, the upload endpoint is open to anyone who can reach it.
