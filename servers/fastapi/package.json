@@ -1,8 +1,0 @@
-{
-  "name": "fastapi",
-  "private": true,
-  "scripts": {
-    "dev": "uv run fastapi dev src/main.py --port ${PORT:-8000}",
-    "start": "uv run fastapi run src/main.py --port ${PORT:-8000}"
-  }
-}
