@@ -2,14 +2,16 @@
 
 Ask the rounds in order, one `ask` form per round. Each question lists the PRD section it feeds. Skip what the idea already answers. Preselect your recommendation, and offer "Not sure yet" where a choice can be postponed.
 
+**Every question is a choice.** Where a bank question below says "free text", write 3 to 5 likely answers for this idea as checkboxes or radios instead; the form's automatic "Other" field covers anything you missed.
+
 ## Round 1: Problem and users
 
 Feeds 1.1 Summary, 1.2 Problem, 1.3 Scenarios, 2.1 In Scope.
 
 1. **Who is the first user?** Just you; a specific group (name it); the public. Who pays, if anyone? (Summary, In Scope)
-2. **What do they do today without the app?** Free text: the tools, workarounds, or manual steps. (Problem)
-3. **What does that cost them?** Checkboxes, written for this idea: time, money, mistakes, missed information, stress; plus free text. (Problem)
-4. **Describe two or three moments when they would open the app.** Free text: the situation, what they do, what they get. (Scenarios)
+2. **What do they do today without the app?** Checkboxes of the likely current workarounds for this idea (spreadsheet, paper notes, an existing app, nothing). (Problem)
+3. **What does that cost them?** Checkboxes, written for this idea: time, money, mistakes, missed information, stress; one checkbox group, no separate text field. (Problem)
+4. **Describe two or three moments when they would open the app.** Offer 4 to 6 candidate moments as checkboxes, each written as one line: situation, action, result. Preselect the 2 or 3 core ones. (Scenarios)
 5. **What should happen when the app can't help?** Offer likely cases for this idea (no data yet, unsupported input, no result). (Scenarios, Functional Requirements)
 
 ## Round 2: Goals
@@ -18,7 +20,7 @@ Feeds 1.4 Goals and 3.3 Goal Coverage.
 
 1. **What does the MVP have to prove?** Offer 3 to 5 candidate outcomes, phrased from the user's point of view; the user picks and edits. (Goals)
 2. **What must never happen?** For example, wrong data shown as correct, data lost, data seen by others, surprise costs. Each one picked becomes a goal or an NFR. (Goals, Non-functional Requirements)
-3. **How will you know it worked?** Optional free text: a number, a habit, a test. Feeds NFR targets, not goals. (Non-functional Requirements)
+3. **How will you know it worked?** Radios of concrete measures for this idea (for example "I use it every day for 2 weeks", "10 test users finish the core task"), plus "Not sure yet". Feeds NFR targets, not goals. (Non-functional Requirements)
 
 ## Round 3: Scope
 
@@ -47,7 +49,7 @@ Feeds 2.3 Constraints, 2.4 Assumptions, 3.2 Non-functional Requirements.
 2. **People and time.** Who builds it (solo, team size) and the target date, or "Not sure yet". (Constraints)
 3. **Speed and scale targets.** Propose concrete numbers for the core actions (for example "results within 2 s for 1,000 items"); the user accepts or edits. (Performance and Scalability NFRs)
 4. **Privacy and data.** Who may see the data; whether data may go to third-party services (AI APIs, analytics); any law or policy to follow (for example GDPR, HIPAA). (Constraints, Privacy and Security NFRs, Assumptions)
-5. **What are you least sure about?** Free text: things believed true but not checked, such as user behavior, data quality, or a third party's limits. Each becomes an assumption with "If wrong:". (Assumptions)
+5. **What are you least sure about?** Checkboxes of assumptions this idea depends on (user behavior, data quality, a third party's limits, effort to build). Each becomes an assumption with "If wrong:". (Assumptions)
 
 ## Round 6: Tech and risks
 
@@ -56,5 +58,5 @@ Feeds 2.3 Constraints, 4.1 Tech Stack, 4.2 System Overview, 5 Open Decisions, 6 
 Before asking, read the `tech-stack` skill (the user's global technology history and ranking rules) and `README.md` (Apps, Packages, Templates), so you can offer what the user knows and what the repo already has: the shared `@workspace/ui` package and the starters in `templates/`. Tell the user which ones fit.
 
 1. **Tech choices.** One `<select>` or radio group per layer the app needs (for example frontend, routing, state and data fetching, UI, backend, database and ORM, file storage, auth, hosting, AI providers); split them across forms of up to 5. Rank the options with the `tech-stack` rules, which check fit with the requirements from rounds 3 to 5 and with the other layers. Preselect the top one, and give each option a short reason ("your default", "needed for X"). Anything left open becomes a "Not decided yet" Tech Stack row and an Open Decisions row. (Tech Stack, Constraints, Open Decisions)
-2. **Must-use or must-avoid services.** Free text: services already paid for, or banned. (Constraints)
-3. **What would make this project fail?** Offer risks that fit the idea (the core feature not working well enough, third-party cost or outages, data leaks, low use); the user adds their own. (Risks)
+2. **Must-use or must-avoid services.** Checkboxes of services that plausibly fit this idea (taken from the tech-stack skill and the repo), each marked "must use" or "must avoid" by two radios, or a single "No fixed services" option. (Constraints)
+3. **What would make this project fail?** Offer risks that fit the idea (the core feature not working well enough, third-party cost or outages, data leaks, low use); the form's "Other" field takes extras. (Risks)

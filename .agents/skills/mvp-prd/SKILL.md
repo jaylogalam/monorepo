@@ -1,11 +1,13 @@
 ---
 name: mvp-prd
-description: Use when the user has an app idea and wants a PRD (product requirements document) for its MVP ("write a PRD for", "turn my idea into a PRD", "MVP requirements for an app"). Interviews the user in short rounds, then writes apps/<app>/.docs/PROJECT.md from the skill's bundled template. Planning only; never implements code.
+description: Use whenever the user states an app idea, such as "I want to build an X", "I want to make a X app", "let's build X", "app idea: X", or asks for a PRD or MVP requirements. The idea alone is enough to start; do not wait for a "PRD" request. Interviews the user with multiple-choice forms (never a blank page), then writes apps/<app>/.docs/PROJECT.md from the skill's bundled template. Planning only; never implements code.
 ---
 
 # MVP PRD
 
 Turn an app idea into a PRD for its first release (the MVP): why it exists, what it must do, and what it is built with. The PRD is the basis for later implementation plans and phases.
+
+**Start immediately.** The user only types "I want to build an X". Do not ask them to rephrase, describe more, or confirm they want a PRD. Read the template, check the repo (step 1), and send the first `ask` form in your next message. Every question after that is a choice.
 
 - **Structure:** [template.md](template.md). Copy it to the output path, replace the `<…>` placeholders, and fill each section. Its HTML comments say what each section holds and its conventions (IDs, list vs table, "not set yet"). Follow them exactly.
 - **Style:** [Writing style](#writing-style) below sets the length, tone, and level of detail.
@@ -63,10 +65,11 @@ The whole PRD is about 2,000 to 3,000 words, not counting the template comments.
 - **Plan only.** Do not scaffold or write app code. If the app folder does not exist, create only `apps/<app>/.docs/PROJECT.md`, and tell the user the app is not yet listed in the root `README.md`.
 - **Product before tech.** Ask about users, problem, and scope first; tech questions come last. Any layer the user leaves open becomes a "Not decided yet" row and an Open Decisions row.
 - **Ask, don't guess, product decisions.** Infer what the idea already says and skip those questions. Anything you fill in yourself is marked in your reply as your suggestion, never presented as the user's decision.
+- **Choices, always.** Every question is a radio group, checkbox group, or `<select>` with options you wrote for this idea, so the user clicks instead of types. Write 2 to 5 concrete candidates from the idea, the repo, the `tech-stack` skill, and common practice for this kind of app; preselect your recommendation and give each option a few words of reason. Never ask a bare free-text question, and never ship generic options ("feature A", "Other kind of user"). The `ask` form adds an "Other" free-text answer to every radio and checkbox group by itself, so never add your own "Other" option or text field; that is the only place the user needs to type. Use a free-text or number input only for a value that cannot be listed (a date, a budget figure) and then put a suggested value in it. Questions in [questions.md](questions.md) that read as free text are prompts for you to turn into choices.
 - **One round at a time.** Each form has at most 5 questions, with your recommendation preselected; a round uses more than one form only when [questions.md](questions.md) says so. Summarize the answers in one or two lines before the next round.
-- **Always allow "Not sure yet".** That answer becomes "Not decided yet" / "not set yet" in the text and a row in Open Decisions, with options and what it blocks.
+- **Always allow "Not sure yet".** Add it as an option wherever a choice can be postponed. That answer becomes "Not decided yet" / "not set yet" in the text and a row in Open Decisions, with options and what it blocks.
 - **Keep the MVP small.** The MVP is the smallest release that proves the core value. When a feature is not needed for that, propose deferring it (Out of Scope). When something will never fit the product, propose it as a Non-goal. Push back once on scope creep, then follow the user's call.
-- **Problem, not solution.** If the user describes the problem in terms of their solution ("there's no app that does X"), ask what goes wrong for the user today.
+- **Problem, not solution.** If the user describes the problem in terms of their solution ("there's no app that does X"), offer likely things that go wrong for the user today as choices.
 - **Measurable.** Every requirement is observable and testable. Propose concrete targets for non-functional requirements; mark guesses "(estimate)" and unknowns "to be set".
 - **Plain language.** Short sentences, no jargon the user didn't use.
 
@@ -74,9 +77,9 @@ The whole PRD is about 2,000 to 3,000 words, not counting the template comments.
 
 ### 1. Intake
 
-Get the idea in the user's own words. If the request already contains it, do not ask again. Otherwise ask one free-text question: "Describe the app idea: what it does, who it is for, and why you want it."
+The idea is the user's first message. Never ask for it again, and never ask a free-text "describe the idea" question. Infer what you can (the likely user, problem, and core features) and use it to write the options in every later form. If the message is a single noun ("a habit tracker"), that is still enough: offer interpretations as choices in round 1.
 
-Then settle the app name and folder (`apps/<kebab-name>`). Check `apps/` and `README.md` for an existing project with that name. If the user is working on an existing app, read its `README.md` and `.docs/` first and treat what they say as decided.
+Then settle the app name and folder (`apps/<kebab-name>`): propose 2 to 4 names as a radio group in the first form, preselecting the best. Check `apps/` and `README.md` for an existing project with that name first, and leave taken names out. If the user is working on an existing app, read its `README.md` and `.docs/` first and treat what they say as decided.
 
 ### 2. Interview
 
