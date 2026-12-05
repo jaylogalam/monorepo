@@ -1,6 +1,6 @@
 # Todo: Document upload
 
-Tracks the work for [Document upload](../apps/knowledge-search/.docs/features.md#1-document-upload). The behavior and the flow are defined there.
+Tracks the work for [Document upload](features.md#1-document-upload). The behavior and the flow are defined there; the MVP requirement it covers is FR-1 in [Project](../apps/knowledge-search/.docs/PROJECT.md#31-functional-requirements).
 
 ## 1. Setup
 
@@ -28,9 +28,9 @@ Tracks the work for [Document upload](../apps/knowledge-search/.docs/features.md
   );
   ```
 
-  - Only successful uploads get a row. `uploading` and `failed` exist only in the browser, so there is no `status` column yet. [Ingestion](../apps/knowledge-search/.docs/features.md#3-ingestion) adds one.
+  - Only successful uploads get a row. `uploading` and `failed` exist only in the browser, so there is no `status` column yet. [Ingestion](features.md#3-ingestion) adds one.
   - The backend generates `id` before the R2 upload so the file key can use it.
-  - Models are SQLAlchemy 2.0, migrations are Alembic, and the driver is `psycopg` 3.
+  - Models are SQLAlchemy 2.1, migrations are Alembic, and the driver is `psycopg` 3.
 - [ ] Apply it from `apps/knowledge-search/server`: `uv run alembic upgrade head`. Then `downgrade -1` and `upgrade head` once to check both directions. `DATABASE_URL` must be the direct (non-pooled) Neon string.
 
 ## 3. Backend (`apps/knowledge-search/server`)
@@ -54,7 +54,7 @@ Tracks the work for [Document upload](../apps/knowledge-search/.docs/features.md
     6. `201` with `{ id, name, size_bytes, uploaded_at }`.
   - Errors use FastAPI's default `{"detail": "..."}` body; the frontend shows it as the reason.
   - Known limit: Starlette reads the whole body before the handler runs, so oversized files are received in full before being rejected. Fine for one user; cap the request size in a reverse proxy if the app goes public.
-- [ ] Register the router in `src/app.py`.
+- [ ] Register the router in `src/main.py`.
 - [ ] `tests/test_documents.py` (`pytest` + `TestClient`, `storage` and `db` replaced by fakes):
   - [ ] Non-PDF content, even named `.pdf` → `415`, nothing stored.
   - [ ] File over 20 MB → `413`, nothing stored.
@@ -105,10 +105,9 @@ Tracks the work for [Document upload](../apps/knowledge-search/.docs/features.md
   - [ ] 21 MB PDF → `invalid` in the browser, no request sent.
   - [ ] Several files at once, one bad → the others still upload.
   - [ ] Backend stopped → `failed` with `"Network error"`; start it, Retry → `uploaded`.
-- [ ] Set **STATUS** for feature 1 in `apps/knowledge-search/.docs/features.md`.
+- [ ] Set **STATUS** for feature 1 in `docs/features.md`.
 
 ## Not decided yet
 
-- Where PostgreSQL runs in dev.
 - Production routing between the app and the backend (same domain behind a proxy, or CORS).
-- How the app is protected from public access without login (open question in the [scope](../apps/knowledge-search/.docs/scope.md#users)). Until then, the upload endpoint is open to anyone who can reach it.
+- How the app is protected from public access without login (open question in the [scope](scope.md#users), Q1 in [Project](../apps/knowledge-search/.docs/PROJECT.md#5-open-decisions)). Until then, the upload endpoint is open to anyone who can reach it.

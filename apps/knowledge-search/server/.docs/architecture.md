@@ -46,7 +46,7 @@ Read from environment variables. Local values go in `.env` (gitignored); `.env.e
 
 PostgreSQL on Neon, shared by every app in the monorepo. This app keeps its tables in its own `knowledge_search` schema and writes its files to R2 under the `knowledge-search/` key prefix, so other apps can share the database and the bucket. `pgvector` (`create extension vector;`) is used for embeddings once ingestion exists. Extensions are database-wide: create them in one migration and do not drop them in another app's `downgrade`.
 
-Tables are SQLAlchemy 2.0 models in `src/models.py`; `src/db.py` holds the engine and the queries. Migrations are [Alembic](https://alembic.sqlalchemy.org) revisions in `alembic/versions/`. This app tracks them in its own table, `knowledge_search_alembic_version`, and Alembic only looks at the `knowledge_search` schema, so other apps' tables and migrations never mix with it.
+Tables are SQLAlchemy 2.1 models in `src/models.py`; `src/db.py` holds the engine and the queries. Migrations are [Alembic](https://alembic.sqlalchemy.org) revisions in `alembic/versions/`. This app tracks them in its own table, `knowledge_search_alembic_version`, and Alembic only looks at the `knowledge_search` schema, so other apps' tables and migrations never mix with it.
 
 `DATABASE_URL` in `.env` must be the **direct** (non-pooled) Neon string for migrations. Use the pooled string for the running server if you want one. `src/db.py` rewrites `postgresql://` to `postgresql+psycopg://` so SQLAlchemy uses psycopg 3.
 

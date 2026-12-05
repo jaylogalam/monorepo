@@ -2,20 +2,22 @@
 
 Knowledge Search is a web app for keeping a personal library of documents and finding things in it. You upload your PDFs, then browse them, search them by meaning, and ask questions in plain language. Answers come with citations that point back to the source document and page.
 
-The app grows in steps: it starts with uploading and managing PDFs, then adds search, question answering, more file types, and accounts. See [Features](.docs/features.md) for the full list and [Scope](.docs/scope.md) for current limits.
+The MVP covers uploading and managing PDFs, search by meaning, and answers with citations. More file types, accounts, and other later work are listed under [Out of Scope](.docs/PROJECT.md#22-out-of-scope).
 
 # Docs
 
 The project's docs live in `apps/knowledge-search/.docs/`. They describe what the app does and how it fits together; they are not a reference for the code.
 
 1. `README.md` (this file): what the project is, where things live, how to run it.
-2. [scope.md](.docs/scope.md): who it is for and current limits (one user, PDF only, 20 MB per file).
-3. [features.md](.docs/features.md): every feature in build order, each with status, dependencies, details, and a flow diagram.
-4. [architecture.md](.docs/architecture.md): the main parts of the system, the tech stack, and deployment (not written yet).
+2. [PROJECT.md](.docs/PROJECT.md): the PRD for the MVP. Why the project exists, scenarios, goals, scope (one user, PDF only, 20 MB per file), constraints, assumptions, functional and non-functional requirements, tech stack, system overview and main flows, open decisions, risks, and glossary.
+
+A phase plan is not written yet.
 
 Related docs outside this folder:
 
-- `apps/knowledge-search/server/.docs/architecture.md`: backend stack versions, how to run the server, and the planned API endpoints.
+- `apps/knowledge-search/server/.docs/architecture.md`: backend layout, how to run the server, environment variables, migrations, and the endpoints that exist.
+- `docs/file-upload.md`: the implementation checklist for document upload (FR-1).
+- `docs/features.md` and `docs/scope.md`: the earlier feature list and scope, kept for reference. Where they differ from PROJECT.md, PROJECT.md wins.
 - `docs/README.md`: index of all project docs in the repo.
 
 # Where things live
@@ -40,7 +42,7 @@ The repo is a pnpm workspace run with Turborepo. Workspace folders are `apps/*`,
 
 The `templates/` folder holds starters for new apps and is not used by Knowledge Search.
 
-`@workspace/auth`, which [Architecture](.docs/architecture.md) and [Authentication](.docs/features.md#7-authentication-and-per-user-libraries) name for login, does not exist in the repo right now; `packages/auth` was removed. It has to be added back or replaced before feature 7.
+`@workspace/auth`, once planned for login, does not exist in the repo right now; `packages/auth` was removed. Authentication for multiple users is an open decision (Q5 in [Project](.docs/PROJECT.md#5-open-decisions)), needed before accounts, which come in a later release.
 
 # Running and checking
 
@@ -59,7 +61,7 @@ pnpm --filter knowledge-search-web build
 
 `pnpm dev` at the root starts every app and server in the workspace, not only this project.
 
-The backend has no lint, typecheck, or test setup yet. Ruff, mypy, and pytest are planned (see `apps/knowledge-search/server/.docs/architecture.md`).
+The backend has no lint, typecheck, or test setup yet. Ruff, mypy, and pytest are planned (Checks in the [Tech Stack](.docs/PROJECT.md#41-tech-stack)), and NFR-13 requires them to pass before every merge.
 
 To add a shadcn component to the shared library:
 
@@ -71,10 +73,10 @@ The component is written to `packages/ui/src/components/`.
 
 # Working on the project
 
-1. Build features in the order of [Features](.docs/features.md). Each feature lists its dependencies; do not start one before they are done.
-2. When a feature's state changes, update its `STATUS` (`Not Started`, `In Progress`, `Done`) in [Features](.docs/features.md).
-3. Anything marked "not decided yet" or "not chosen yet" in the docs is an open question. Ask the user instead of picking an answer, then write the decision into the docs.
+1. Build what [Project](.docs/PROJECT.md) defines for the MVP. No phase order exists yet; ask the user which requirement to work on before starting a new one. Document upload already has a checklist in `docs/file-upload.md`.
+2. Anything marked "Not decided yet", "not set yet", or "to be set" in the docs is open, and has a row with an ID (Q1, Q2, …) in [Open Decisions](.docs/PROJECT.md#5-open-decisions). Ask the user instead of picking an answer, then write the decision into the section it belongs to and remove the row.
+3. When scope, a requirement, or a risk changes, update [Project](.docs/PROJECT.md) in the same change, in every place the item appears (requirements, goal coverage, flows, open decisions, risks).
 4. Put shared UI in `packages/ui`; put components only this app uses in `apps/knowledge-search/web/src/components/`.
-5. Put backend routes in `apps/knowledge-search/server/src/` and register them in `main.py`. Follow the planned endpoint list in `apps/knowledge-search/server/.docs/architecture.md`.
+5. Put backend routes in `apps/knowledge-search/server/src/` and register them in `main.py`. Add each endpoint to `apps/knowledge-search/server/.docs/architecture.md` when it ships.
 6. Put tables in `apps/knowledge-search/server/src/models.py` and migrations in `server/alembic/versions/`; apply them with `uv run alembic upgrade head` from the server folder. Storage code (R2) lives in the server too, under `src/`.
 7. When code changes where things live, how to run them, or the stack, update this file in the same change.
