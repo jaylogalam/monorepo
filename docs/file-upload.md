@@ -1,6 +1,6 @@
 # Todo: Document upload
 
-Tracks the work for [Document upload](features.md#1-document-upload). The behavior and the flow are defined there; the MVP requirement it covers is FR-1 in [Project](../apps/knowledge-search/.docs/PROJECT.md#31-functional-requirements).
+Tracks the work for [Document upload](features.md#1-document-upload). The behavior and the flow are defined there; the MVP requirement it covers is FR-1 in the [PRD](../apps/knowledge-search/PRD.md#31-functional-requirements).
 
 ## 1. Setup
 
@@ -16,7 +16,7 @@ Tracks the work for [Document upload](features.md#1-document-upload). The behavi
 
 ## 2. Database
 
-- [x] Add the `Document` model in `apps/knowledge-search/server/src/models.py` and the first Alembic revision `alembic/versions/0001_create_documents.py` (see [Database](../apps/knowledge-search/server/.docs/architecture.md#database)). It creates the `knowledge_search` schema and this table:
+- [x] Add the `Document` model in `apps/knowledge-search/server/src/models.py` and the first Alembic revision `alembic/versions/0001_create_documents.py` (see [Data Model](../apps/knowledge-search/ARCHITECTURE.md#4-data-model) and [Migrations](../apps/knowledge-search/server/README.md#migrations)). It creates the `knowledge_search` schema and this table:
 
   ```sql
   create table knowledge_search.documents (
@@ -31,6 +31,7 @@ Tracks the work for [Document upload](features.md#1-document-upload). The behavi
   - Only successful uploads get a row. `uploading` and `failed` exist only in the browser, so there is no `status` column yet. [Ingestion](features.md#3-ingestion) adds one.
   - The backend generates `id` before the R2 upload so the file key can use it.
   - Models are SQLAlchemy 2.1, migrations are Alembic, and the driver is `psycopg` 3.
+
 - [ ] Apply it from `apps/knowledge-search/server`: `uv run alembic upgrade head`. Then `downgrade -1` and `upgrade head` once to check both directions. `DATABASE_URL` must be the direct (non-pooled) Neon string.
 
 ## 3. Backend (`apps/knowledge-search/server`)
@@ -76,10 +77,10 @@ Tracks the work for [Document upload](features.md#1-document-upload). The behavi
 
   ```ts
   type Upload = {
-    id: string            // crypto.randomUUID()
-    file: File            // kept so Retry can re-send it
+    id: string // crypto.randomUUID()
+    file: File // kept so Retry can re-send it
     status: "invalid" | "uploading" | "uploaded" | "failed"
-    progress: number      // 0–100
+    progress: number // 0–100
     error?: string
   }
   ```
@@ -87,6 +88,7 @@ Tracks the work for [Document upload](features.md#1-document-upload). The behavi
   - `invalid`: rejected by the browser check. Shows the reason, no Retry (the same file would fail again).
   - Each file uploads on its own, so one failure doesn't stop the others.
   - The list is lost on reload, as the feature says.
+
 - [ ] `src/features/upload/upload-dropzone.tsx`: a `<label>` wrapping a hidden `<input type="file" accept="application/pdf,.pdf" multiple>`, plus `onDragOver` / `onDrop`.
   - Must be reachable by keyboard (the `<label>` + `<input>` handles this).
 - [ ] `src/features/upload/upload-list.tsx`: one row per file with name, size, status (`Badge`), progress bar, error reason, and a Retry `Button` for `failed`.
@@ -110,4 +112,4 @@ Tracks the work for [Document upload](features.md#1-document-upload). The behavi
 ## Not decided yet
 
 - Production routing between the app and the backend (same domain behind a proxy, or CORS).
-- How the app is protected from public access without login (open question in the [scope](scope.md#users), Q1 in [Project](../apps/knowledge-search/.docs/PROJECT.md#5-open-decisions)). Until then, the upload endpoint is open to anyone who can reach it.
+- How the app is protected from public access without login (open question in the [scope](scope.md#users), Q1 in [Open Decisions](../apps/knowledge-search/PROJECT.md#2-open-decisions)). Until then, the upload endpoint is open to anyone who can reach it.

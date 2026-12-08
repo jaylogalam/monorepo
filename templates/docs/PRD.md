@@ -1,17 +1,24 @@
 # <Product Name>: Product Requirements Document
 
-<!-- A PRD says why the project exists, what it must do, and what it
-     is built with. It is the basis for implementation plans and
-     phases. Keep every section short; detail goes in later docs.
+<!-- A PRD says why the project exists and what it must do: the
+     agreed plan for a release. ARCHITECTURE.md says how it is built;
+     PROJECT.md tracks progress, open decisions, and risks; plans/
+     holds one implementation plan per increment.
 
      Conventions:
      - IDs: goals G-n, functional requirements FR-n, non-functional
-       requirements NFR-n, open decisions Qn. Number in order, no gaps.
-     - Only refer to earlier sections, never later ones.
+       requirements NFR-n. Number in order. After version 1.0, never
+       renumber or reuse an ID; a removed item keeps its row, reading
+       "Removed in <version>: <reason>".
+     - Only refer to earlier sections, never later ones. Other docs
+       refer to this one by ID.
      - Tables for items with IDs or several fields; numbered lists for
        short items; prose only in the Summary and Problem.
      - Anything undecided reads "Not decided yet" or "not set yet" and
-       gets a row in Open Decisions. -->
+       gets a row in Open Decisions in PROJECT.md.
+     - Changing a goal, scope item, requirement, or term bumps the
+       version (major: new release; minor: anything else) and adds a
+       Revision History row. Wording fixes don't. -->
 
 # 1. Project Overview
 
@@ -111,45 +118,19 @@
      words, no numbers, so targets live only in the requirements), and
      Requirements (IDs). Every goal needs at least one requirement. -->
 
-# 4. System Architecture
+# 4. Glossary
 
-<!-- How the system is built: the tools, the parts and how they
-     connect, and the order of steps in the core flows. -->
+<!-- Terms that have a specific meaning in the project docs. Table:
+     Term and Meaning, one plain-language sentence each. Add a term
+     when a reader new to the project might not know it. -->
 
-## 4.1 Tech Stack
+# 5. Revision History
 
-<!-- Table: layer, choice, and version. Add a reason only for a
-     non-obvious choice. Write "Not decided yet" for open choices. -->
+<!-- One row per version, oldest first: what changed, the IDs or
+     sections it affects, and why. The exact text of each version is
+     the git tag `<app>/prd-v<version>`, made after the commit that
+     bumps the version. -->
 
-## 4.2 System Overview
-
-<!-- A Mermaid diagram of the system's parts and the direction of
-     data flow, then one line naming the direction and one bullet per
-     part with its role. Parts only; step order goes in Main Flows. -->
-
-## 4.3 Main Flows
-
-<!-- One subsection per core flow, each with a Mermaid flowchart
-     (failure branches included) and one line naming the requirements
-     it covers. Order of steps only; detail goes in later design
-     docs. -->
-
-# 5. Open Decisions
-
-<!-- Choices not made yet. Table: ID (Qn), Decision, Options, and
-     Blocks (the work, milestone, or other decision waiting on it).
-     Decide each before the work it blocks starts, then write the
-     answer into the section it belongs to and remove the row. -->
-
-# 6. Risks
-
-<!-- What could make the project fail or miss its goals. Table: Risk,
-     Impact (what happens if it occurs), and Mitigation (how to make
-     it less likely or less harmful). Name the requirement or
-     decision a mitigation relies on. -->
-
-# 7. Glossary
-
-<!-- Terms that have a specific meaning in this document. Table: Term
-     and Meaning, one plain-language sentence each. Add a term when
-     a reader new to the project might not know it. -->
+| Version | Date         | Change        | Affects | Reason |
+| ------- | ------------ | ------------- | ------- | ------ |
+| 1.0     | <YYYY-MM-DD> | Initial plan. | All     | —      |

@@ -26,3 +26,4 @@ run as apps.
 
 1. [Vite React template](templates/vite-react/README.md)
 2. [Express template](templates/express/README.md)
+3. [Project doc templates](templates/docs/README.md): the format of every app's PRD, architecture, project status, and plans.

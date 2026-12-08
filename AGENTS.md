@@ -27,16 +27,48 @@ Only read shared codes if necessary. Before using or changing shared
 code (`packages/*`), read that package's README, found in the Packages
 list in `README.md`.
 
-## 4. Commit Changes
+## 4. Keep the Project Docs Current
+
+Each app keeps its docs at its root, `apps/<app>/`, next to its parts
+(`web/`, `server/`). Each fact lives in one file; the others refer to
+it by ID (G-n, FR-n, NFR-n, Qn) or section. Every doc follows its
+template in `templates/docs/`, which sets its location, sections, IDs,
+and style. A skill used to write a doc supplies only the process;
+where its own format differs, the template wins.
+
+| File              | Holds                                                                                          | Changes when                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `PRD.md`          | Why and what: goals, scope, requirements, glossary. Versioned.                                 | Rarely; each change is a new version         |
+| `ARCHITECTURE.md` | How it is built: stack, overview, flows, data model, API, deployment, observability, decisions | A plan ships something or a decision is made |
+| `PROJECT.md`      | Where it stands: plans index, requirement status, open decisions, risks                        | Every increment                              |
+| `plans/NNN-*.md`  | How one increment gets built                                                                   | Frozen once done, except Outcome             |
+
+1. Work from the active plan. A new feature starts as a new plan
+   (next number, status draft); if it adds or changes requirements,
+   the PRD changes first and the plan names the PRD version it targets.
+2. A change to a goal, scope item, requirement, or glossary term is a
+   PRD revision: bump the version (major for a new release, minor
+   otherwise), add a Revision History row with the reason, and after
+   the commit tag it `<app>/prd-v<version>`. Never renumber or reuse
+   an ID; a removed item keeps its row, marked "Removed in <version>".
+3. A shipped endpoint, table, or stack choice goes into
+   `ARCHITECTURE.md` in the same change.
+4. A decided open decision: a technical one moves from `PROJECT.md` to
+   Decisions in `ARCHITECTURE.md` with its Qn and reason; a product
+   one is written into `PRD.md` as a new version.
+5. Closing a plan: fill its Outcome, set its status to done, and update
+   the plans index and requirement status in `PROJECT.md`.
+
+## 5. Commit Changes
 
 Before every commit:
 
 1. Review all changes thoroughly: read the full diff of what you are
    about to commit, and check that it is correct, complete, and only
    touches the project's files.
-2. Update the project's docs to match the changes (where files live,
-   how to run things, the stack, a feature's status). Update docs only
-   at this point, never in the middle of the work.
+2. Update the project's docs to match the changes, following section
+   4, plus the READMEs (where files live, how to run things). Update
+   docs only at this point, never in the middle of the work.
 3. Commit only after both steps are done.
 
 # Rules
