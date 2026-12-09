@@ -21,7 +21,13 @@
 
 <!-- The AI agent's plan-mode output, pasted as generated: any format, may repeat other docs, not kept in sync. -->
 
-# 4. Outcome
+# 4. Developer steps
+
+<!-- Steps only the developer can do by hand, in order, each with its exact settings: creating accounts or services, setting environment variables, merging, branch protection, and checks run on the live system. Put each in its own numbered subsection (4.1, 4.2, …) and say where it falls relative to Implementation. "None." if there are none. -->
+
+None.
+
+# 5. Outcome
 
 <!-- At close: what shipped, differences from the plan and why, measurements, follow-ups moved to PROJECT.md. "Not finished." until then. -->
 

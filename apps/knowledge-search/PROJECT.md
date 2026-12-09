@@ -21,14 +21,14 @@
 
 | # | Plan | PRD | Requirements | Status |
 | --- | --- | --- | --- | --- |
-| 001 | [Project setup and deployment](plans/001-project-setup-and-deployment.md) | 1.0 | FR-1, FR-2, FR-3, FR-28, NFR-4, NFR-11, NFR-13 | draft |
+| 001 | [Project setup and deployment](plans/001-project-setup-and-deployment.md) | 1.0 | FR-1, FR-2, FR-3, FR-28, NFR-4, NFR-11, NFR-13 | implemented; production checks pending |
 
 ## 3.2 Requirements
 
 | ID | Status | Plan | Notes |
 | --- | --- | --- | --- |
-| FR-1 | not started | 001 | Email and password in 001; Google sign-in blocked by Q21. |
-| FR-2 to FR-3 | not started | 001 |  |
+| FR-1 | in progress | 001 | Email and password in 001; Google sign-in blocked by Q21. |
+| FR-2 to FR-3 | in progress | 001 |  |
 | FR-4 to FR-14 | not started | — |  |
 | FR-15 | not started | — | Blocked by Q20. |
 | FR-16 to FR-19 | not started | — |  |
@@ -36,13 +36,13 @@
 | FR-21 to FR-24 | not started | — |  |
 | FR-25 | not started | — | Blocked by Q19. |
 | FR-26 to FR-27 | not started | — |  |
-| FR-28 | not started | 001 |  |
+| FR-28 | in progress | 001 |  |
 | FR-29 | not started | — |  |
 | NFR-1 to NFR-3 | not started | — |  |
-| NFR-4 | not started | 001 |  |
+| NFR-4 | in progress | 001 | Wake-up time not yet measured in production. |
 | NFR-5 | not started | — |  |
 | NFR-6 | not started | — | Blocked by Q19. |
 | NFR-7 to NFR-10 | not started | — |  |
-| NFR-11 | not started | 001 |  |
+| NFR-11 | in progress | 001 |  |
 | NFR-12 | not started | — |  |
-| NFR-13 | not started | 001 |  |
+| NFR-13 | in progress | 001 |  |

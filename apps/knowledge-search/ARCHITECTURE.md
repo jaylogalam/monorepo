@@ -20,7 +20,28 @@
 
 # 2. Code Layout
 
-None yet.
+```
+apps/knowledge-search/
+  docker-compose.yml          # local Postgres + pgvector
+  web/                        # knowledge-search-web
+    vercel.json
+    src/lib/auth.ts           # Neon Auth client and JWT
+    src/lib/api-client.ts     # JWT header, wake-up banner
+    src/pages/                # SignInPage, AskPage
+    src/App.tsx               # routes and session guard
+  server/                     # knowledge-search-server (uv project)
+    alembic/versions/         # migrations
+    src/knowledge_search/
+      main.py                 # app factory, lifespan, CORS, routers
+      config.py               # settings from the environment
+      db.py                   # async engine and session
+      logging.py              # JSON logs, request middleware
+      auth.py                 # JWT check
+      members.py              # Member model, admin seeding, current_member
+      api/                    # health.py, me.py
+    tests/                    # pytest with a fake JWKS
+.github/workflows/knowledge-search.yml
+```
 
 # 3. System Overview
 
@@ -166,6 +187,7 @@ Covers: FR-28, NFR-4.
 2. A user's role comes from the `members` table, matched by Neon Auth user ID, or by email on first sign-in; the role is never read from the token.
 3. At start, every email in the operator's admin list is written to `members` as an admin if missing.
 4. Removing an email deletes its `members` row, so the user's next request gets 403.
+5. A user is matched to a `members` row by email only when the token's `emailVerified` is true, so nobody can claim an allowlisted email they don't own.
 
 ## 6.2 documents
 
@@ -223,11 +245,24 @@ Covers: FR-28, NFR-4.
 
 # 7. Data Model
 
-None yet.
+`members`: the allowlist and roles.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid | Primary key, default `gen_random_uuid()`. |
+| `email` | text | Not null, unique, must equal `lower(email)`. |
+| `user_id` | uuid | Nullable, unique. Neon Auth user ID, set on first verified sign-in; no foreign key. |
+| `role` | text | Not null, `admin` or `member`. |
+| `created_at` | timestamptz | Not null, default `now()`. |
+
+The `vector` extension is created by migration `0001_baseline`.
 
 # 8. API
 
-None yet.
+| Endpoint | Auth | Response |
+| --- | --- | --- |
+| `GET /health` | None; no database call | 200 `{"status": "ok"}` |
+| `GET /me` | Bearer JWT | 200 `{"id", "email", "role"}`; 401 `{"detail": "Sign in again"}`; 403 `{"detail": "Ask an admin for access"}` |
 
 # 9. Security
 
@@ -254,7 +289,18 @@ None yet.
 
 # 11. Configuration
 
-None yet.
+Server environment (`server/.env.example`):
+
+| Variable | Meaning |
+| --- | --- |
+| `DATABASE_URL` | Pooled connection used at runtime (`postgresql+psycopg://`). |
+| `DATABASE_URL_UNPOOLED` | Direct connection used by migrations. |
+| `NEON_AUTH_URL` | Neon Auth URL of the branch; its origin is the expected JWT issuer and audience. |
+| `ADMIN_EMAILS` | Comma-separated operator admins, seeded at start. |
+| `WEB_ORIGIN` | The one origin CORS allows. |
+| `LOG_LEVEL` | Default `INFO`. |
+
+Web environment (`web/.env.example`): `VITE_API_URL` (server URL) and `VITE_NEON_AUTH_URL` (Neon Auth URL of the branch).
 
 # 12. Deployment
 

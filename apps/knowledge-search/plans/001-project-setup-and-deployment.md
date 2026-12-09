@@ -1,6 +1,6 @@
 # 001: Project setup and deployment
 
-**Status:** draft  
+**Status:** implemented; production checks pending  
 **PRD:** 1.0 (tag `knowledge-search/prd-v1.0`)  
 **Requirements:** FR-1 (email and password only), FR-2, FR-3, FR-28, NFR-4, NFR-11, NFR-13  
 **Phases:** P1 in PHASES.md  
@@ -15,7 +15,7 @@ Done when: open the production URL → sign up with an email from `ADMIN_EMAILS`
 
 # 2. Before starting
 
-Only the docs and the CI workflow (`.github/workflows/knowledge-search.yml`, added with this plan) exist; there is no code, Neon project, Vercel project, or Render service. The operator needs free Neon, Vercel, Render, and GitHub accounts, with Vercel and Render connected to the `jaylogalam/monorepo` repository. The work runs on branch `knowledge-search/001-project-setup-and-deployment` from `dev` and merges into `dev` once the local and CI checks in 3.9 pass. Q21 (Google sign-in credentials) blocks only the Google button, which waits for a later phase; Q19 and Q20 aren't needed in P1.
+Only the docs and the CI workflow (`.github/workflows/knowledge-search.yml`, added with this plan) exist; there is no code, Neon project, Vercel project, or Render service. The operator needs free Neon, Vercel, Render, and GitHub accounts, with Vercel and Render connected to the `jaylogalam/monorepo` repository. The work runs on branch `knowledge-search/001-project-setup-and-deployment` from `dev` and merges into `dev` once the local and CI checks in 3.8 pass. Q21 (Google sign-in credentials) blocks only the Google button, which waits for a later phase; Q19 and Q20 aren't needed in P1.
 
 # 3. Implementation
 
@@ -51,24 +51,11 @@ apps/knowledge-search/
 .github/workflows/knowledge-search.yml   # repo root, added with this plan
 ```
 
-## 3.2 Accounts and services (operator, by hand)
-
-1. Neon: create project `knowledge-search` (Postgres 17, region nearest Render's region). It gets branch `main`; create branch `dev` from it.
-2. Neon Auth on both branches: Settings → Better Auth → enable Auth, enable "Sign-up with Email" and "Verify at Sign-up" with verification codes (works with the shared email sender). Set Application Name to "Knowledge Search". On `main`, add the Vercel production domain to trusted domains and turn off "Allow Localhost"; on `dev`, keep localhost on.
-3. Copy per branch: the pooled connection string, the direct connection string, and the Auth URL (`https://ep-….neon.tech/neondb/auth`).
-4. Render: new Web Service from the repo, free plan, Python runtime, branch `main`, root directory `apps/knowledge-search/server`, build filter on `apps/knowledge-search/server/**`.
-   - Build: `uv sync --frozen --no-dev`
-   - Start: `uv run alembic upgrade head && uv run uvicorn knowledge_search.main:app --host 0.0.0.0 --port $PORT`
-   - Health check path: `/health`
-   - Env: `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `NEON_AUTH_URL`, `ADMIN_EMAILS`, `WEB_ORIGIN`.
-5. Vercel: new project from the repo, root directory `apps/knowledge-search/web`, framework Vite, production branch `main`. Env: `VITE_API_URL` (Render URL), `VITE_NEON_AUTH_URL` (`main` Auth URL). Set `WEB_ORIGIN` on Render to the Vercel production URL.
-6. Object Storage and the Gemini and Groq keys wait for the phases that use them.
-
-## 3.3 Local services
+## 3.2 Local services
 
 `docker-compose.yml`: one `pgvector/pgvector:pg17` service, user/password/db `ks`, port `5432`, named volume. MinIO joins when the storage module does.
 
-## 3.4 Server
+## 3.3 Server
 
 1. `uv init --package --name knowledge-search-server` in `server/`, module `knowledge_search`, `.python-version` = 3.13.
 2. Dependencies: `fastapi`, `uvicorn[standard]`, `sqlalchemy[asyncio]>=2`, `alembic`, `psycopg[binary]>=3`, `pyjwt[crypto]`, `pydantic-settings`. Dev: `ruff`, `mypy`, `pytest`, `pytest-asyncio`, `httpx`.
@@ -95,13 +82,13 @@ apps/knowledge-search/
 9. Routes: `GET /health` → 200 `{"status": "ok"}`, no auth, no database call (fast wake-up probe). `GET /me` → 200 `{"id", "email", "role"}`.
 10. `main.py`: CORS allows only `WEB_ORIGIN`, methods `GET, POST, PUT, DELETE`, header `Authorization`, no credentials. `logging.py` writes one JSON line per request: request ID, route, status, latency ms, user ID; never bodies or headers (NFR-10).
 
-## 3.5 Web
+## 3.4 Web
 
 1. Copy `templates/vite-react` to `web/` (without `node_modules`), rename the package to `knowledge-search-web`, and keep the template's `dev`, `build`, `lint`, and `typecheck` scripts.
 2. Read `packages/ui/README.md`; add `button`, `input`, `label`, `card`, `alert` with `pnpm dlx shadcn@latest add … -c apps/knowledge-search/web`.
 3. Add `@neon/auth` and `react-router`. `src/lib/auth.ts`: `createAuthClient(import.meta.env.VITE_NEON_AUTH_URL, { adapter: BetterAuthReactAdapter({ fetchOptions: { credentials: "include" } }) })`.
 4. `src/lib/api-client.ts`:
-   - Gets the JWT from `authClient.getSession()` (`data.session.token`) and sends `Authorization: Bearer`.
+   - Gets the JWT from `authClient.token()` (the jwt plugin; `getSession().data.session.token` is the opaque session token, not the JWT the server verifies) and sends `Authorization: Bearer`.
    - If no response arrives within 3 s, shows "Starting the server…" and polls `GET /health` every 5 s; when it answers, hides the banner and lets the pending request finish (FR-28, Design Rule 6.10.1).
    - 401 → sign out and go to `/sign-in`.
 5. Pages:
@@ -110,7 +97,7 @@ apps/knowledge-search/
 6. `vercel.json`: SPA rewrite of all paths to `/index.html`, and `"git": { "deploymentEnabled": { "main": true, "*": false } }` to turn off previews.
 7. Safari check: the session cookie belongs to the `neon.tech` Auth URL, which is third-party from `vercel.app`, and Safari's tracking prevention can block it. Test sign-in in Safari after the first deploy. If the session is lost, add a Vercel rewrite `/auth/:path*` → `{NEON_AUTH_URL}/:path*`, point `VITE_NEON_AUTH_URL` at `<vercel-url>/auth`, and add that origin to trusted domains.
 
-## 3.6 CI
+## 3.5 CI
 
 `.github/workflows/knowledge-search.yml`, on `pull_request` and pushes to `main` with `paths: apps/knowledge-search/**` and the workflow file:
 
@@ -119,7 +106,7 @@ apps/knowledge-search/
 
 Turn on branch protection for `main` requiring both jobs (NFR-13).
 
-## 3.7 Tests (server, pytest against the compose or CI Postgres)
+## 3.6 Tests (server, pytest against the compose or CI Postgres)
 
 Each test signs tokens with a throwaway Ed25519 key served by the fake JWKS.
 
@@ -133,20 +120,86 @@ Each test signs tokens with a throwaway Ed25519 key served by the fake JWKS.
 8. Server start with `ADMIN_EMAILS=a@x.com` → `GET /me` as `a@x.com` returns role `admin`; a second start adds no duplicate row.
 9. A CORS preflight from an origin other than `WEB_ORIGIN` → no `Access-Control-Allow-Origin` header.
 
-## 3.8 Docs at commit
+## 3.7 Docs at commit
 
 - Each part's README: prerequisites, `.env` setup, run, test, and migrate commands.
 - App README: local setup order (`docker compose up -d` → server migrate and dev → web dev).
 - ARCHITECTURE.md: fill Code Layout, Data Model (`members`), API (`/health`, `/me`), Configuration; add the verified-email rule to Design Rules 6.1.
 - PROJECT.md: plan status, requirement statuses, NFR-4 measured wake-up time.
 
-## 3.9 Verification
+## 3.8 Verification
 
 1. `pnpm --filter knowledge-search-server lint`, `typecheck`, `test`; `pnpm --filter knowledge-search-web lint`, `typecheck`, `build`.
 2. CI green on the pull request.
-3. Production: the Done when check in section 1, plus Safari sign-in (3.5.7).
+3. Production: the Done when check in section 1, plus Safari sign-in (3.4.7).
 4. After 15 minutes idle, load the app: the banner appears after 3 s and the page loads within 90 s (NFR-4); record the time.
 
-# 4. Outcome
+# 4. Developer steps
+
+Done by the developer, by hand, in this order; the implementation in section 3 comes first. Free plans only. Design background: ARCHITECTURE.md, Deployment.
+
+## 4.1 Neon
+
+1. Create project `knowledge-search` (Postgres 17, region nearest Render's region). It gets branch `main`; create branch `dev` from it.
+2. Neon Auth on both branches: Settings → Better Auth → enable Auth, enable "Sign-up with Email" and "Verify at Sign-up" with verification codes (works with the shared email sender). Set Application Name to "Knowledge Search". On `dev`, keep "Allow Localhost" on.
+3. Copy per branch: the pooled connection string, the direct connection string, and the Auth URL (`https://ep-….neon.tech/neondb/auth`). Write the database strings with the `postgresql+psycopg://` scheme instead of `postgresql://`.
+
+## 4.2 Local run (checks sign-in against the `dev` branch)
+
+1. `docker compose up -d` in `apps/knowledge-search/`.
+2. `server/.env` from `.env.example`: keep the compose database URLs; set `NEON_AUTH_URL` to the `dev` Auth URL, `ADMIN_EMAILS` to your email, `WEB_ORIGIN=http://localhost:5173`.
+3. `web/.env` from `.env.example`: `VITE_API_URL=http://localhost:8000`, `VITE_NEON_AUTH_URL` = the `dev` Auth URL.
+4. `pnpm --filter knowledge-search-server migrate`, then `pnpm --filter knowledge-search-server dev` and `pnpm --filter knowledge-search-web dev`.
+5. Open http://localhost:5173, sign up with your `ADMIN_EMAILS` address, enter the emailed code. The Ask page shows your email and "admin".
+
+## 4.3 Merge to `main`
+
+Render and Vercel deploy only from `main`, so the code must be there first:
+
+1. Merge the plan branch into `dev` once the user approves.
+2. Open a pull request `dev` → `main`; wait for both CI jobs (`server`, `web`); merge.
+
+## 4.4 Render (server)
+
+New Web Service from the repo:
+
+| Setting | Value |
+| --- | --- |
+| Plan | Free |
+| Runtime | Python |
+| Branch | `main` |
+| Root directory | `apps/knowledge-search/server` |
+| Build filter | `apps/knowledge-search/server/**` |
+| Build command | `uv sync --frozen --no-dev` |
+| Start command | `uv run alembic upgrade head && uv run uvicorn knowledge_search.main:app --host 0.0.0.0 --port $PORT` |
+| Health check path | `/health` |
+
+Env: `DATABASE_URL` (`main` pooled), `DATABASE_URL_UNPOOLED` (`main` direct), `NEON_AUTH_URL` (`main` Auth URL), `ADMIN_EMAILS`, `WEB_ORIGIN` (set in 4.5). Add `PYTHON_VERSION=3.13` if Render does not pick up `.python-version`.
+
+## 4.5 Vercel (web)
+
+1. New project from the repo: root directory `apps/knowledge-search/web`, framework Vite, production branch `main`.
+2. Env: `VITE_API_URL` (Render URL), `VITE_NEON_AUTH_URL` (`main` Auth URL).
+3. Deploy, then set `WEB_ORIGIN` on Render to the Vercel production URL (no trailing slash) and redeploy Render.
+
+## 4.6 Neon `main` Auth and GitHub
+
+1. Neon `main` Auth: add the Vercel production domain to trusted domains and turn off "Allow Localhost".
+2. GitHub: Settings → Branches → rule for `main` requiring the `server` and `web` checks (3.5).
+
+## 4.7 Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Browser blocks API calls (CORS) | `WEB_ORIGIN` on Render equals the exact Vercel origin. |
+| Always "Sign in again" | `NEON_AUTH_URL` on Render is the same branch as `VITE_NEON_AUTH_URL` on Vercel. |
+| Sign-in works, then "Ask an admin for access" | The email is in `ADMIN_EMAILS` and verified. |
+| Render fails on migrate | `DATABASE_URL_UNPOOLED` is the direct string, not the pooled one. |
+
+Object Storage and the Gemini and Groq keys wait for the phases that use them.
+
+After 4.5 and 4.6, run the production checks in 3.8.
+
+# 5. Outcome
 
 Not finished.

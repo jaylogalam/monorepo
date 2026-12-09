@@ -16,4 +16,8 @@ A web app where a company's staff ask questions about its internal documents and
 | Web app | `web/`    | `knowledge-search-web`    |
 | Server  | `server/` | `knowledge-search-server` |
 
-Neither part exists yet; plan 001 creates both, with setup and run commands in each part's README.
+## Local setup
+
+1. `docker compose up -d` (Postgres with pgvector on port 5432).
+2. Server: copy `server/.env.example` to `server/.env`, then `pnpm --filter knowledge-search-server migrate` and `pnpm --filter knowledge-search-server dev`. See [server/README.md](server/README.md).
+3. Web: copy `web/.env.example` to `web/.env`, then `pnpm --filter knowledge-search-web dev`. See [web/README.md](web/README.md).
