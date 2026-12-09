@@ -11,7 +11,7 @@ Runnable projects.
 - One folder per app, with a subfolder per part. (`web`, `server`, etc.)
 - Package names are `<app>-<part>`, for example `<app>-web`.
 
-1. [Knowledge Search](apps/knowledge-search/README.md): ask questions about company documents and get cited answers.
+1. [AskDocs](apps/ask-docs/README.md): ask questions about company documents and get cited answers.
 
 ## Packages
 
