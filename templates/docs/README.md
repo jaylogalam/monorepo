@@ -61,6 +61,8 @@ Sizes limit how long each item is, not how many there are. Requirements, rules, 
 | PHASES | Each phase | One-sentence description; one sentence per output and per test. |
 | plan | Goal | 1 or 2 sentences and one Done when line. |
 | plan | Before starting | 2 to 4 sentences. |
+| plan | Implementation | A checklist: one `- [ ]` per task, grouped in subsections; grows as the plan changes. |
+| plan | Developer steps | One subsection per step; none, or "None.", when there are no manual steps. |
 | plan | Outcome | 3 to 8 sentences or bullets. |
 
 ## Tone

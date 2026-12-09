@@ -1,10 +1,10 @@
-# Knowledge Search: Product Requirements Document
+# AskDocs: Product Requirements Document
 
 # 1. Overview
 
 ## 1.1 Summary
 
-Knowledge Search is a web app where a company's staff ask questions about its internal documents. Admins upload policies, handbooks, and manuals; members search them by meaning and get short answers that cite the document and page or section, so every answer can be checked.
+AskDocs is a web app where a company's staff ask questions about its internal documents. Admins upload policies, handbooks, and manuals; members search them by meaning and get short answers that cite the document and page or section, so every answer can be checked.
 
 ## 1.2 Problem
 
