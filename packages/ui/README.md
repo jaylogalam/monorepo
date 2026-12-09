@@ -9,15 +9,13 @@ Shared shadcn/ui components, hooks, helpers, and styles used by every app.
 
 ## Adding components
 
-To add components to your app, run the following command at the root
-of your `web` app:
+To add components to your app, run the following command at the root of your `web` app:
 
 ```bash
-pnpm dlx shadcn@latest add button -c apps/knowledge-search/web
+pnpm dlx shadcn@latest add button -c apps/<app>/web
 ```
 
-This will place the ui components in the `packages/ui/src/components`
-directory.
+This will place the ui components in the `packages/ui/src/components` directory.
 
 ## Using components
 
