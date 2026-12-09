@@ -1,135 +1,86 @@
 # <Product Name>: Product Requirements Document
 
-<!-- A PRD says why the project exists and what it must do: the
-     agreed plan for a release. ARCHITECTURE.md says how it is built;
-     PROJECT.md tracks progress, open decisions, and risks; plans/
-     holds one implementation plan per increment.
+<!-- Why the project exists and what this release must do. How it is built: ARCHITECTURE.md; progress and open decisions: PROJECT.md.
+- IDs: goals G-n, functional requirements FR-n, non-functional requirements NFR-n, numbered in order. A removed item keeps its row: "Removed in <version>: <reason>".
+- Refer only to earlier sections; other docs refer here by ID.
+- Tables for items with IDs or several fields, numbered lists for short items, prose only in Summary and Problem.
+- Wording fixes don't bump the version. -->
 
-     Conventions:
-     - IDs: goals G-n, functional requirements FR-n, non-functional
-       requirements NFR-n. Number in order. After version 1.0, never
-       renumber or reuse an ID; a removed item keeps its row, reading
-       "Removed in <version>: <reason>".
-     - Only refer to earlier sections, never later ones. Other docs
-       refer to this one by ID.
-     - Tables for items with IDs or several fields; numbered lists for
-       short items; prose only in the Summary and Problem.
-     - Anything undecided reads "Not decided yet" or "not set yet" and
-       gets a row in Open Decisions in PROJECT.md.
-     - Changing a goal, scope item, requirement, or term bumps the
-       version (major: new release; minor: anything else) and adds a
-       Revision History row. Wording fixes don't. -->
+# 1. Overview
 
-# 1. Project Overview
-
-<!-- Why the project exists and what it must achieve. Start with the
-     header fields: product name, document version, the release this
-     document covers (e.g. MVP), and the date. -->
-
-**Product Name:** <Product Name>  
-**Version:** 1.0  
-**Release:** MVP  
-**Date:** <Month D, YYYY>
+<!-- Why the project exists: the summary, problem, solution, users, scenarios, goals, and non-goals. -->
 
 ## 1.1 Summary
 
-<!-- One short paragraph: what the product is, who it is for, and the
-     main value it delivers. A reader should understand the project
-     from this alone. -->
+<!-- One short paragraph: what the product is, who it is for, and its main value. Understandable on its own. -->
 
 ## 1.2 Problem
 
-<!-- Who has the problem, how they cope today, and what it costs
-     them. One opening line, a few bullets on why current tools fail,
-     and one closing line on the result. Describe the problem, not
-     the solution. -->
+<!-- Who has the problem, how they cope today, and what it costs them: one opening line, a few bullets on why current tools fail, one closing line on the result. The problem, not the solution. -->
 
-## 1.3 Scenarios
+## 1.3 Solution
 
-<!-- Numbered short stories: the situation, what the user does, and
-     what they get. Cover the main uses of this release only, and
-     include at least one case where the app can't help. -->
+<!-- One short paragraph per role from Users: what they do, what the app gives back, and what it does when it can't help. Behavior only. -->
 
-## 1.4 Goals
+## 1.4 Users
 
-<!-- Table: ID (G-n) and goal. One outcome per goal, from the user's
-     point of view. Numbers and targets belong in the requirements;
-     Goal Coverage links each goal to them. -->
+<!-- Table: Role, Who, Can (what only this role can do). One row per role, including roles that only set up or run the app (e.g. operator). -->
 
-## 1.5 Non-goals
+## 1.5 Scenarios
 
-<!-- Things the project will never build, even though someone might
-     expect them, after the line "Never planned:". Bullets; add a
-     short reason or alternative where it helps. Work that is only
-     postponed goes in Out of Scope. -->
+<!-- Numbered short stories: role, situation, action, result. Main uses of this release, plus at least one where the app can't help. -->
+
+## 1.6 Goals
+
+<!-- Table: ID (G-n), Goal. One user-side outcome each; no numbers or targets. -->
+
+## 1.7 Non-goals
+
+<!-- Bullets after "Never planned:": what will never be built though someone might expect it, with a short reason or alternative where useful. Postponed work goes in Out of Scope. -->
 
 # 2. Project Scope
 
-<!-- The boundary of this release: what is in, what is postponed,
-     the fixed conditions, and what is assumed true. -->
+<!-- This release's boundary: what is in, postponed, fixed, and assumed. -->
 
 ## 2.1 In Scope
 
-<!-- Numbered list of what this release covers: users, content types
-     and limits, scale, and platforms. Features themselves are listed
-     as functional requirements. -->
+<!-- Numbered: users, content types and limits, scale, platforms. Features go in Functional Requirements. -->
 
 ## 2.2 Out of Scope
 
-<!-- Numbered list of things postponed to a later release, after the
-     line "Deferred to a later release:". Include features cut from
-     this release. Things that will never be built go in Non-goals. -->
+<!-- Numbered, after "Deferred to a later release:", including features cut from this release. Never-built items go in Non-goals. -->
 
 ## 2.3 Constraints
 
-<!-- Numbered list of fixed conditions the project must work within,
-     each written as "Topic: condition" (cost, models, infrastructure,
-     stack, people and time). Write "not set yet" for unknowns. -->
+<!-- Numbered "Topic: condition" (cost, models, infrastructure, stack, people, time). -->
 
 ## 2.4 Assumptions
 
-<!-- Numbered list of things believed true but not verified. Each one
-     ends with "If wrong:" and what changes in the plan. -->
+<!-- Numbered beliefs not yet verified, each ending "If wrong:" and what changes. -->
 
 # 3. Project Requirements
 
-<!-- What the system must do (functional) and how well (non-
-     functional), for this release only. Each requirement has an ID,
-     can be observed or measured, and can be tested. Describe
-     behavior, not implementation. -->
+<!-- What the system must do and how well, for this release only; each item observable and testable. -->
 
 ## 3.1 Functional Requirements
 
-<!-- One table: ID (FR-n), Section (feature area, e.g. Documents,
-     Search), and Requirement. One behavior per row, written as what
-     the user can do or what the app does. Keep rows of the same
-     section together. -->
+<!-- Table: ID (FR-n), Section (feature area), Requirement. Rules that span features (who sees what, what counts as a duplicate) get their own section, e.g. Access. Keep a section's rows together. -->
 
 ## 3.2 Non-functional Requirements
 
-<!-- One table: ID (NFR-n), Section (quality area, e.g. Performance,
-     Privacy, Cost), and Requirement. Give a measurable target where
-     possible; mark guesses "(estimate)" and unknowns "to be set". -->
+<!-- Table: ID (NFR-n), Section (quality area, e.g. Performance, Privacy), Requirement. -->
 
 ## 3.3 Goal Coverage
 
-<!-- Links each goal to the requirements that prove it. One intro
-     line, then a table: Goal (ID and short name), Met when (plain
-     words, no numbers, so targets live only in the requirements), and
-     Requirements (IDs). Every goal needs at least one requirement. -->
+<!-- One intro line, then a table: Goal (ID and short name), Met when (plain words, no numbers), Requirements (IDs). Every goal has at least one requirement. -->
 
 # 4. Glossary
 
-<!-- Terms that have a specific meaning in the project docs. Table:
-     Term and Meaning, one plain-language sentence each. Add a term
-     when a reader new to the project might not know it. -->
+<!-- Table: Term, Meaning (one plain sentence). Add terms a newcomer might not know. -->
 
 # 5. Revision History
 
-<!-- One row per version, oldest first: what changed, the IDs or
-     sections it affects, and why. The exact text of each version is
-     the git tag `<app>/prd-v<version>`, made after the commit that
-     bumps the version. -->
+<!-- One row per version, oldest first: Version, Date, Change, Affects (IDs or sections), Reason. -->
 
 | Version | Date         | Change        | Affects | Reason |
 | ------- | ------------ | ------------- | ------- | ------ |
