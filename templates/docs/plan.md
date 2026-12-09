@@ -19,11 +19,19 @@
 
 # 3. Implementation
 
-<!-- The AI agent's plan-mode output, pasted as generated: any format, may repeat other docs, not kept in sync. -->
+<!-- A checklist the developer tracks progress in. Group items under numbered subsections (3.1, 3.2, …), one `- [ ]` per task; tick `- [x]` once it is done and verified. Each item names the files, APIs, and settings it touches; sub-bullets give detail. Finish with a Verification subsection. When the plan changes or a bug turns up, append new `- [ ]` items to the relevant subsection instead of rewriting done items. May repeat other docs, not kept in sync. -->
+
+## 3.1 <Group>
+
+- [ ] <Task>
+
+## 3.2 Verification
+
+- [ ] <Check>
 
 # 4. Developer steps
 
-<!-- Steps only the developer can do by hand, in order, each with its exact settings: creating accounts or services, setting environment variables, merging, branch protection, and checks run on the live system. Put each in its own numbered subsection (4.1, 4.2, …) and say where it falls relative to Implementation. "None." if there are none. -->
+<!-- Steps only the developer can do by hand, in order, each with its exact settings: creating accounts or services, setting environment variables, merging, branch protection, and checks run on the live system. Put each in its own numbered subsection (4.1, 4.2, …) as `- [ ]` items, ticked when done, and say where it falls relative to Implementation. "None." if there are none. -->
 
 None.
 

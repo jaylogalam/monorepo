@@ -19,6 +19,8 @@ Only the docs and the CI workflow (`.github/workflows/ask-docs.yml`, added with 
 
 # 3. Implementation
 
+A checklist: tick `[x]` when an item is done and verified. When the plan changes or a bug turns up, add new `[ ]` items to the relevant subsection (or a new one) rather than rewriting done items.
+
 ## 3.1 Layout created
 
 ```
@@ -53,111 +55,111 @@ apps/ask-docs/
 
 ## 3.2 Local services
 
-`docker-compose.yml`: one `pgvector/pgvector:pg17` service, user/password/db `ks`, port `5432`, named volume. MinIO joins when the storage module does.
+- [x] `docker-compose.yml`: one `pgvector/pgvector:pg17` service, user/password/db `ks`, port `5432`, named volume. MinIO joins when the storage module does.
 
 ## 3.3 Server
 
-1. `uv init --package --name ask-docs-server` in `server/`, module `ask_docs`, `.python-version` = 3.13.
-2. Dependencies: `fastapi`, `uvicorn[standard]`, `sqlalchemy[asyncio]>=2`, `alembic`, `psycopg[binary]>=3`, `pyjwt[crypto]`, `pydantic-settings`. Dev: `ruff`, `mypy`, `pytest`, `pytest-asyncio`, `httpx`.
-3. `package.json` (name `ask-docs-server`, private) with scripts so `pnpm --filter ask-docs-server <script>` works:
+- [x] `uv init --package --name ask-docs-server` in `server/`, module `ask_docs`, `.python-version` = 3.13.
+- [x] Dependencies: `fastapi`, `uvicorn[standard]`, `sqlalchemy[asyncio]>=2`, `alembic`, `psycopg[binary]>=3`, `pyjwt[crypto]`, `pydantic-settings`. Dev: `ruff`, `mypy`, `pytest`, `pytest-asyncio`, `httpx`.
+- [x] `package.json` (name `ask-docs-server`, private) with scripts so `pnpm --filter ask-docs-server <script>` works:
    - `dev`: `uv run uvicorn ask_docs.main:app --reload --port 8000`
    - `lint`: `uv run ruff check . && uv run ruff format --check .`
    - `typecheck`: `uv run mypy src tests`
    - `test`: `uv run pytest`
    - `migrate`: `uv run alembic upgrade head`
-4. `config.py` settings: `DATABASE_URL` (pooled, runtime), `DATABASE_URL_UNPOOLED` (migrations), `NEON_AUTH_URL`, `ADMIN_EMAILS` (comma-separated, lowercased), `WEB_ORIGIN`, `LOG_LEVEL` (default `INFO`). Locally both database URLs point at the compose Postgres.
-5. `db.py`: async engine with `postgresql+psycopg://`; pass `prepare_threshold=None` because Neon's pooler runs PgBouncer in transaction mode.
-6. Migration `0001_baseline`:
+- [x] `config.py` settings: `DATABASE_URL` (pooled, runtime), `DATABASE_URL_UNPOOLED` (migrations), `NEON_AUTH_URL`, `ADMIN_EMAILS` (comma-separated, lowercased), `WEB_ORIGIN`, `LOG_LEVEL` (default `INFO`). Locally both database URLs point at the compose Postgres.
+- [x] `db.py`: async engine with `postgresql+psycopg://`; pass `prepare_threshold=None` because Neon's pooler runs PgBouncer in transaction mode.
+- [x] Migration `0001_baseline`:
    - `CREATE EXTENSION IF NOT EXISTS vector`
    - `members`: `id uuid pk default gen_random_uuid()`, `email text not null unique` with `check (email = lower(email))`, `user_id uuid null unique` (Neon Auth user ID, no foreign key), `role text not null check (role in ('admin','member'))`, `created_at timestamptz not null default now()`.
    - `alembic/env.py` reads `DATABASE_URL_UNPOOLED`.
-7. `auth.py`:
+- [x] `auth.py`:
    - JWKS from `{NEON_AUTH_URL}/.well-known/jwks.json` through `jwt.PyJWKClient` with key caching; an unknown `kid` refetches.
    - `jwt.decode(token, key, algorithms=["EdDSA"], issuer=origin, audience=origin)`, where origin is the scheme and host of `NEON_AUTH_URL`; tokens expire after 15 minutes.
    - Token only from `Authorization: Bearer`; missing, bad, or expired → 401 `{"detail": "Sign in again"}`.
    - The key source is a dependency, so tests swap in an in-memory JWKS.
-8. `members.py`:
+- [x] `members.py`:
    - Lifespan start: `INSERT … ON CONFLICT (email) DO NOTHING` each `ADMIN_EMAILS` entry as admin (Design Rule 6.1.3).
    - `current_member`: look up by `user_id = sub`; if none and the token's `emailVerified` is true, look up by `lower(email)` with `user_id is null` and store `sub` in `user_id`. No match → 403 `{"detail": "Ask an admin for access"}`. Matching by email only when verified stops someone from claiming an allowlisted email they don't own.
-9. Routes: `GET /health` → 200 `{"status": "ok"}`, no auth, no database call (fast wake-up probe). `GET /me` → 200 `{"id", "email", "role"}`.
-10. `main.py`: CORS allows only `WEB_ORIGIN`, methods `GET, POST, PUT, DELETE`, header `Authorization`, no credentials. `logging.py` writes one JSON line per request: request ID, route, status, latency ms, user ID; never bodies or headers (NFR-10).
+- [x] Routes: `GET /health` → 200 `{"status": "ok"}`, no auth, no database call (fast wake-up probe). `GET /me` → 200 `{"id", "email", "role"}`.
+- [x] `main.py`: CORS allows only `WEB_ORIGIN`, methods `GET, POST, PUT, DELETE`, header `Authorization`, no credentials. `logging.py` writes one JSON line per request: request ID, route, status, latency ms, user ID; never bodies or headers (NFR-10).
 
 ## 3.4 Web
 
-1. Copy `templates/vite-react` to `web/` (without `node_modules`), rename the package to `ask-docs-web`, and keep the template's `dev`, `build`, `lint`, and `typecheck` scripts.
-2. Read `packages/ui/README.md`; add `button`, `input`, `label`, `card`, `alert` with `pnpm dlx shadcn@latest add … -c apps/ask-docs/web`.
-3. Add `@neon/auth` and `react-router`. `src/lib/auth.ts`: `createAuthClient(import.meta.env.VITE_NEON_AUTH_URL, { adapter: BetterAuthReactAdapter({ fetchOptions: { credentials: "include" } }) })`.
-4. `src/lib/api-client.ts`:
+- [x] Copy `templates/vite-react` to `web/` (without `node_modules`), rename the package to `ask-docs-web`, and keep the template's `dev`, `build`, `lint`, and `typecheck` scripts.
+- [x] Read `packages/ui/README.md`; add `button`, `input`, `label`, `card`, `alert` with `pnpm dlx shadcn@latest add … -c apps/ask-docs/web`.
+- [x] Add `@neon/auth` and `react-router`. `src/lib/auth.ts`: `createAuthClient(import.meta.env.VITE_NEON_AUTH_URL, { adapter: BetterAuthReactAdapter({ fetchOptions: { credentials: "include" } }) })`.
+- [x] `src/lib/api-client.ts`:
    - Gets the JWT from `authClient.token()` (the jwt plugin; `getSession().data.session.token` is the opaque session token, not the JWT the server verifies) and sends `Authorization: Bearer`.
    - If no response arrives within 3 s, shows "Starting the server…" and polls `GET /health` every 5 s; when it answers, hides the banner and lets the pending request finish (FR-28, Design Rule 6.10.1).
    - 401 → sign out and go to `/sign-in`.
-5. Pages:
+- [x] Pages:
    - `/sign-in`: email and password sign-in and sign-up, then the emailed verification code step. A failed sign-in shows "Wrong email or password" (FR-1).
    - `/` (Ask): guarded; calls `GET /me`; shows the email, role, and a sign-out button; 403 shows "Ask an admin for access" with a sign-out button.
-6. `vercel.json`: SPA rewrite of all paths to `/index.html`, and `"git": { "deploymentEnabled": { "main": true, "*": false } }` to turn off previews.
-7. Safari check: the session cookie belongs to the `neon.tech` Auth URL, which is third-party from `vercel.app`, and Safari's tracking prevention can block it. Test sign-in in Safari after the first deploy. If the session is lost, add a Vercel rewrite `/auth/:path*` → `{NEON_AUTH_URL}/:path*`, point `VITE_NEON_AUTH_URL` at `<vercel-url>/auth`, and add that origin to trusted domains.
+- [x] `vercel.json`: SPA rewrite of all paths to `/index.html`, and `"git": { "deploymentEnabled": { "main": true, "*": false } }` to turn off previews.
+- [ ] Safari check: the session cookie belongs to the `neon.tech` Auth URL, which is third-party from `vercel.app`, and Safari's tracking prevention can block it. Test sign-in in Safari after the first deploy. If the session is lost, add a Vercel rewrite `/auth/:path*` → `{NEON_AUTH_URL}/:path*`, point `VITE_NEON_AUTH_URL` at `<vercel-url>/auth`, and add that origin to trusted domains.
 
 ## 3.5 CI
 
 `.github/workflows/ask-docs.yml`, on `pull_request` and pushes to `main` with `paths: apps/ask-docs/**` and the workflow file:
 
-- `server` job: service `pgvector/pgvector:pg17`; install uv (`astral-sh/setup-uv`); `uv sync --frozen`; ruff, mypy, `alembic upgrade head`, pytest. Tests use the fake JWKS; no Neon or provider secrets.
-- `web` job: pnpm and Node from `packageManager`; `pnpm install --frozen-lockfile`; `pnpm --filter ask-docs-web lint`, `typecheck`, `build`.
+- [x] `server` job: service `pgvector/pgvector:pg17`; install uv (`astral-sh/setup-uv`); `uv sync --frozen`; ruff, mypy, `alembic upgrade head`, pytest. Tests use the fake JWKS; no Neon or provider secrets.
+- [x] `web` job: pnpm and Node from `packageManager`; `pnpm install --frozen-lockfile`; `pnpm --filter ask-docs-web lint`, `typecheck`, `build`.
 
-Turn on branch protection for `main` requiring both jobs (NFR-13).
 
 ## 3.6 Tests (server, pytest against the compose or CI Postgres)
 
 Each test signs tokens with a throwaway Ed25519 key served by the fake JWKS.
 
-1. `GET /health` without a token → 200.
-2. `GET /me` without a token → 401.
-3. `GET /me` with an expired token, a wrong issuer, or a token signed by another key → 401.
-4. `GET /me` from an allowlisted, verified email on first sign-in → 200 with role `member`, and `user_id` is stored.
-5. `GET /me` from a user whose `user_id` is stored, after an email change in the token → 200 with the same member.
-6. `GET /me` from an allowlisted email with `emailVerified` false → 403 "Ask an admin for access".
-7. `GET /me` from an email not on the allowlist → 403 "Ask an admin for access".
-8. Server start with `ADMIN_EMAILS=a@x.com` → `GET /me` as `a@x.com` returns role `admin`; a second start adds no duplicate row.
-9. A CORS preflight from an origin other than `WEB_ORIGIN` → no `Access-Control-Allow-Origin` header.
+- [x] `GET /health` without a token → 200.
+- [x] `GET /me` without a token → 401.
+- [x] `GET /me` with an expired token, a wrong issuer, or a token signed by another key → 401.
+- [x] `GET /me` from an allowlisted, verified email on first sign-in → 200 with role `member`, and `user_id` is stored.
+- [x] `GET /me` from a user whose `user_id` is stored, after an email change in the token → 200 with the same member.
+- [x] `GET /me` from an allowlisted email with `emailVerified` false → 403 "Ask an admin for access".
+- [x] `GET /me` from an email not on the allowlist → 403 "Ask an admin for access".
+- [x] Server start with `ADMIN_EMAILS=a@x.com` → `GET /me` as `a@x.com` returns role `admin`; a second start adds no duplicate row.
+- [x] A CORS preflight from an origin other than `WEB_ORIGIN` → no `Access-Control-Allow-Origin` header.
 
 ## 3.7 Docs at commit
 
-- Each part's README: prerequisites, `.env` setup, run, test, and migrate commands.
-- App README: local setup order (`docker compose up -d` → server migrate and dev → web dev).
-- ARCHITECTURE.md: fill Code Layout, Data Model (`members`), API (`/health`, `/me`), Configuration; add the verified-email rule to Design Rules 6.1.
-- PROJECT.md: plan status, requirement statuses, NFR-4 measured wake-up time.
+- [x] Each part's README: prerequisites, `.env` setup, run, test, and migrate commands.
+- [x] App README: local setup order (`docker compose up -d` → server migrate and dev → web dev).
+- [x] ARCHITECTURE.md: fill Code Layout, Data Model (`members`), API (`/health`, `/me`), Configuration; add the verified-email rule to Design Rules 6.1.
+- [x] PROJECT.md: plan status and requirement statuses.
+- [ ] PROJECT.md: record the measured NFR-4 wake-up time.
 
 ## 3.8 Verification
 
-1. `pnpm --filter ask-docs-server lint`, `typecheck`, `test`; `pnpm --filter ask-docs-web lint`, `typecheck`, `build`.
-2. CI green on the pull request.
-3. Production: the Done when check in section 1, plus Safari sign-in (3.4.7).
-4. After 15 minutes idle, load the app: the banner appears after 3 s and the page loads within 90 s (NFR-4); record the time.
+- [x] `pnpm --filter ask-docs-server lint`, `typecheck`, `test`; `pnpm --filter ask-docs-web lint`, `typecheck`, `build`.
+- [ ] CI green on the pull request.
+- [ ] Production: the Done when check in section 1, plus the Safari check in 3.4.
+- [ ] After 15 minutes idle, load the app: the banner appears after 3 s and the page loads within 90 s (NFR-4); record the time.
 
 # 4. Developer steps
 
-Done by the developer, by hand, in this order; the implementation in section 3 comes first. Free plans only. Design background: ARCHITECTURE.md, Deployment.
+A checklist, ticked as each step is done. Done by the developer, by hand, in this order; the implementation in section 3 comes first. Free plans only. Design background: ARCHITECTURE.md, Deployment.
 
 ## 4.1 Neon
 
-1. Create project `ask-docs` (Postgres 17, region nearest Render's region). It gets branch `main`; create branch `dev` from it.
-2. Neon Auth on both branches: Settings → Better Auth → enable Auth, enable "Sign-up with Email" and "Verify at Sign-up" with verification codes (works with the shared email sender). Set Application Name to "AskDocs". On `dev`, keep "Allow Localhost" on.
-3. Copy per branch: the pooled connection string, the direct connection string, and the Auth URL (`https://ep-….neon.tech/neondb/auth`). Write the database strings with the `postgresql+psycopg://` scheme instead of `postgresql://`.
+- [ ] Create project `ask-docs` (Postgres 17, region nearest Render's region). It gets branch `main`; create branch `dev` from it.
+- [ ] Neon Auth on both branches: Settings → Better Auth → enable Auth, enable "Sign-up with Email" and "Verify at Sign-up" with verification codes (works with the shared email sender). Set Application Name to "AskDocs". On `dev`, keep "Allow Localhost" on.
+- [ ] Copy per branch: the pooled connection string, the direct connection string, and the Auth URL (`https://ep-….neon.tech/neondb/auth`). Write the database strings with the `postgresql+psycopg://` scheme instead of `postgresql://`.
 
 ## 4.2 Local run (checks sign-in against the `dev` branch)
 
-1. `docker compose up -d` in `apps/ask-docs/`.
-2. `server/.env` from `.env.example`: keep the compose database URLs; set `NEON_AUTH_URL` to the `dev` Auth URL, `ADMIN_EMAILS` to your email, `WEB_ORIGIN=http://localhost:5173`.
-3. `web/.env` from `.env.example`: `VITE_API_URL=http://localhost:8000`, `VITE_NEON_AUTH_URL` = the `dev` Auth URL.
-4. `pnpm --filter ask-docs-server migrate`, then `pnpm --filter ask-docs-server dev` and `pnpm --filter ask-docs-web dev`.
-5. Open http://localhost:5173, sign up with your `ADMIN_EMAILS` address, enter the emailed code. The Ask page shows your email and "admin".
+- [ ] `docker compose up -d` in `apps/ask-docs/`.
+- [ ] `server/.env` from `.env.example`: keep the compose database URLs; set `NEON_AUTH_URL` to the `dev` Auth URL, `ADMIN_EMAILS` to your email, `WEB_ORIGIN=http://localhost:5173`.
+- [ ] `web/.env` from `.env.example`: `VITE_API_URL=http://localhost:8000`, `VITE_NEON_AUTH_URL` = the `dev` Auth URL.
+- [ ] `pnpm --filter ask-docs-server migrate`, then `pnpm --filter ask-docs-server dev` and `pnpm --filter ask-docs-web dev`.
+- [ ] Open http://localhost:5173, sign up with your `ADMIN_EMAILS` address, enter the emailed code. The Ask page shows your email and "admin".
 
 ## 4.3 Merge to `main`
 
 Render and Vercel deploy only from `main`, so the code must be there first:
 
-1. Merge the plan branch into `dev` once the user approves.
-2. Open a pull request `dev` → `main`; wait for both CI jobs (`server`, `web`); merge.
+- [ ] Merge the plan branch into `dev` once the user approves.
+- [ ] Open a pull request `dev` → `main`; wait for both CI jobs (`server`, `web`); merge.
 
 ## 4.4 Render (server)
 
@@ -178,14 +180,14 @@ Env: `DATABASE_URL` (`main` pooled), `DATABASE_URL_UNPOOLED` (`main` direct), `N
 
 ## 4.5 Vercel (web)
 
-1. New project from the repo: root directory `apps/ask-docs/web`, framework Vite, production branch `main`.
-2. Env: `VITE_API_URL` (Render URL), `VITE_NEON_AUTH_URL` (`main` Auth URL).
-3. Deploy, then set `WEB_ORIGIN` on Render to the Vercel production URL (no trailing slash) and redeploy Render.
+- [ ] New project from the repo: root directory `apps/ask-docs/web`, framework Vite, production branch `main`.
+- [ ] Env: `VITE_API_URL` (Render URL), `VITE_NEON_AUTH_URL` (`main` Auth URL).
+- [ ] Deploy, then set `WEB_ORIGIN` on Render to the Vercel production URL (no trailing slash) and redeploy Render.
 
 ## 4.6 Neon `main` Auth and GitHub
 
-1. Neon `main` Auth: add the Vercel production domain to trusted domains and turn off "Allow Localhost".
-2. GitHub: Settings → Branches → rule for `main` requiring the `server` and `web` checks (3.5).
+- [ ] Neon `main` Auth: add the Vercel production domain to trusted domains and turn off "Allow Localhost".
+- [ ] GitHub: Settings → Branches → rule for `main` requiring the `server` and `web` checks (3.5).
 
 ## 4.7 Troubleshooting
 
