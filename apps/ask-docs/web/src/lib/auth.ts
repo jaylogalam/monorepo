@@ -4,11 +4,10 @@ import { BetterAuthReactAdapter } from "@neon/auth/react/adapters"
 type Result<T> = Promise<{ data: T | null; error: { message?: string } | null }>
 
 /**
- * Neon Auth enables the jwt and emailOTP client plugins at runtime, but the
- * type `createAuthClient` returns omits them.
+ * Neon Auth enables the emailOTP client plugin at runtime, but the type
+ * `createAuthClient` returns omits it.
  */
 type Plugins = {
-  token(): Result<{ token: string }>
   emailOtp: {
     verifyEmail(args: { email: string; otp: string }): Result<unknown>
   }
@@ -23,6 +22,8 @@ export const authClient = createAuthClient(import.meta.env.VITE_NEON_AUTH_URL, {
 
 /** Short-lived JWT the server checks against Neon Auth's JWKS. */
 export async function getJwt(): Promise<string | null> {
-  const { data } = await authClient.token()
-  return data?.token ?? null
+  // Neon Auth replaces `session.token` with the JWT it receives in the
+  // `set-auth-jwt` header; `authClient.token()` returns the session, not a JWT.
+  const { data } = await authClient.getSession()
+  return data?.session.token ?? null
 }

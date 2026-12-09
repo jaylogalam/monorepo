@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import { Navigate, useNavigate } from "react-router"
 
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
@@ -26,13 +26,27 @@ export function SignInPage() {
   const [code, setCode] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    document.title = "Sign in – AskDocs"
+  }, [])
+
+  useEffect(() => {
+    formRef.current?.querySelector("input")?.focus()
+  }, [step])
 
   if (session) return <Navigate to="/" replace />
 
   async function signIn() {
-    const { error } = await authClient.signIn.email({ email, password })
+    // Neon Auth throws on a failed sign-in instead of returning `error`, and
+    // reports an unverified email as code `email_not_confirmed` (status 422).
+    const error = await authClient.signIn
+      .email({ email, password })
+      .then((result) => result.error)
+      .catch((e: { code?: string }) => e)
     if (!error) return navigate("/", { replace: true })
-    if (error.status === 403) {
+    if (error.code === "email_not_confirmed") {
       // Unverified email: Neon Auth has sent a new code.
       setStep("verify")
       return
@@ -51,10 +65,10 @@ export function SignInPage() {
   }
 
   async function verify() {
-    const { error } = await authClient.emailOtp.verifyEmail({
-      email,
-      otp: code.trim(),
-    })
+    const error = await authClient.emailOtp
+      .verifyEmail({ email, otp: code.trim() })
+      .then((result) => result.error)
+      .catch((e: unknown) => e)
     if (error) return setError("That code is wrong or has expired")
     await signIn()
   }
@@ -79,11 +93,27 @@ export function SignInPage() {
         ? "Create an account"
         : "Check your email"
 
+  const submitLabel =
+    step === "sign-in"
+      ? busy
+        ? "Signing in…"
+        : "Sign in"
+      : step === "sign-up"
+        ? busy
+          ? "Creating account…"
+          : "Sign up"
+        : busy
+          ? "Verifying…"
+          : "Verify"
+  const invalid = error !== null
+
   return (
-    <div className="flex min-h-svh items-center justify-center p-6">
+    <main className="flex min-h-svh items-center justify-center p-6">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>{title}</CardTitle>
+          <CardTitle>
+            <h1>{title}</h1>
+          </CardTitle>
           <CardDescription>
             {step === "verify"
               ? `Enter the code we sent to ${email}.`
@@ -91,76 +121,90 @@ export function SignInPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="flex flex-col gap-4" onSubmit={onSubmit}>
-            {error && (
-              <Alert variant="destructive">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
-            {step === "verify" ? (
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="code">Verification code</Label>
-                <Input
-                  id="code"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  required
-                />
-              </div>
-            ) : (
-              <>
-                <div className="flex flex-col gap-2">
-                  <Label htmlFor="email">Email</Label>
+          <form ref={formRef} onSubmit={onSubmit}>
+            <div className="flex flex-col gap-4">
+              {error && (
+                <Alert id="form-error" variant="destructive">
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              )}
+              {step === "verify" ? (
+                <div
+                  className="flex flex-col gap-2"
+                  data-invalid={invalid || undefined}
+                >
+                  <Label htmlFor="code">Verification code</Label>
                   <Input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    id="code"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
+                    aria-invalid={invalid || undefined}
+                    aria-describedby={invalid ? "form-error" : undefined}
                     required
                   />
                 </div>
-                <div className="flex flex-col gap-2">
-                  <Label htmlFor="password">Password</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    autoComplete={
-                      step === "sign-up" ? "new-password" : "current-password"
-                    }
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
-                </div>
-              </>
-            )}
-            <Button type="submit" disabled={busy}>
-              {step === "sign-in"
-                ? "Sign in"
-                : step === "sign-up"
-                  ? "Sign up"
-                  : "Verify"}
-            </Button>
-            {step !== "verify" && (
-              <Button
-                type="button"
-                variant="link"
-                onClick={() => {
-                  setError(null)
-                  setStep(step === "sign-in" ? "sign-up" : "sign-in")
-                }}
-              >
-                {step === "sign-in"
-                  ? "No account? Sign up"
-                  : "Have an account? Sign in"}
+              ) : (
+                <>
+                  <div
+                    className="flex flex-col gap-2"
+                    data-invalid={invalid || undefined}
+                  >
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      aria-invalid={invalid || undefined}
+                      aria-describedby={invalid ? "form-error" : undefined}
+                      required
+                    />
+                  </div>
+                  <div
+                    className="flex flex-col gap-2"
+                    data-invalid={invalid || undefined}
+                  >
+                    <Label htmlFor="password">Password</Label>
+                    <Input
+                      id="password"
+                      type="password"
+                      autoComplete={
+                        step === "sign-up" ? "new-password" : "current-password"
+                      }
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      aria-invalid={invalid || undefined}
+                      aria-describedby={invalid ? "form-error" : undefined}
+                      required
+                    />
+                  </div>
+                </>
+              )}
+              <Button type="submit" disabled={busy} aria-busy={busy}>
+                {submitLabel}
               </Button>
-            )}
+              {step !== "verify" && (
+                <Button
+                  type="button"
+                  variant="link"
+                  className="min-h-11 sm:min-h-0"
+                  onClick={() => {
+                    setError(null)
+                    setStep(step === "sign-in" ? "sign-up" : "sign-in")
+                  }}
+                >
+                  {step === "sign-in"
+                    ? "No account? Sign up"
+                    : "Have an account? Sign in"}
+                </Button>
+              )}
+            </div>
           </form>
         </CardContent>
       </Card>
-    </div>
+    </main>
   )
 }

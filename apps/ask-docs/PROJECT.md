@@ -21,7 +21,7 @@
 
 | # | Plan | PRD | Requirements | Status |
 | --- | --- | --- | --- | --- |
-| 001 | [Project setup and deployment](plans/001-project-setup-and-deployment.md) | 1.0 | FR-1, FR-2, FR-3, FR-28, NFR-4, NFR-11, NFR-13 | implemented; production checks pending |
+| 001 | [Project setup and deployment](plans/001-project-setup-and-deployment.md) | 1.0 | FR-1, FR-2, FR-3, FR-28, NFR-4, NFR-11, NFR-13 | implemented; production and Ask-page accessibility checks pending |
 
 ## 3.2 Requirements
 

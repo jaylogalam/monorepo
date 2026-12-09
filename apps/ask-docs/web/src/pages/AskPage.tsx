@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 
 import { ApiError, apiRequest } from "@/lib/api-client"
@@ -11,6 +12,10 @@ type Me = { id: string; email: string; role: "admin" | "member" }
 export function AskPage() {
   const [me, setMe] = useState<Me | null>(null)
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    document.title = "Ask – AskDocs"
+  }, [])
 
   useEffect(() => {
     apiRequest<Me>("/me")
@@ -26,16 +31,22 @@ export function AskPage() {
   }
 
   return (
-    <div className="flex min-h-svh flex-col gap-4 p-6">
-      <header className="flex items-center justify-between gap-4">
+    <main className="flex min-h-svh flex-col gap-4 p-6">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-medium">Ask</h1>
-        <div className="flex items-center gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3 text-sm">
           {me && (
-            <span>
-              {me.email} · {me.role}
-            </span>
+            <>
+              <span className="break-all">{me.email}</span>
+              <Badge variant="secondary">{me.role}</Badge>
+            </>
           )}
-          <Button variant="outline" size="sm" onClick={signOut}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="min-h-11 sm:min-h-0"
+            onClick={signOut}
+          >
             Sign out
           </Button>
         </div>
@@ -45,6 +56,6 @@ export function AskPage() {
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
-    </div>
+    </main>
   )
 }
