@@ -1,11 +1,11 @@
 # 001: Project setup and deployment
 
-**Status:** implemented; production and Ask-page accessibility checks pending  
+**Status:** done; manual checks left as notes in PROJECT.md 3.3  
 **PRD:** 1.0 (tag `ask-docs/prd-v1.0`)  
 **Requirements:** FR-1 (email and password only), FR-2, FR-3, FR-28, NFR-4, NFR-11, NFR-13  
 **Phases:** P1 in PHASES.md  
-**Started:** —  
-**Finished:** —
+**Started:** 2026-12-09  
+**Finished:** 2026-12-10
 
 # 1. Goal
 
@@ -97,7 +97,7 @@ apps/ask-docs/
    - `/sign-in`: email and password sign-in and sign-up, then the emailed verification code step. A failed sign-in shows "Wrong email or password" (FR-1).
    - `/` (Ask): guarded; calls `GET /me`; shows the email, role, and a sign-out button; 403 shows "Ask an admin for access" with a sign-out button.
 - [x] `vercel.json`: SPA rewrite of all paths to `/index.html`, and `"git": { "deploymentEnabled": { "main": true, "*": false } }` to turn off previews.
-- [ ] Safari check: the session cookie belongs to the `neon.tech` Auth URL, which is third-party from `vercel.app`, and Safari's tracking prevention can block it. Test sign-in in Safari after the first deploy. If the session is lost, add a Vercel rewrite `/auth/:path*` → `{NEON_AUTH_URL}/:path*`, point `VITE_NEON_AUTH_URL` at `<vercel-url>/auth`, and add that origin to trusted domains.
+- Note: the Safari check (the third-party `neon.tech` session cookie under tracking prevention) is a manual check, kept in PROJECT.md 3.3 with the fix to apply if the session is lost.
 - [x] UI/UX and accessibility fixes (WCAG 2.2 AA), all inside `web/`; `packages/ui` stays unchanged:
    - `src/components/theme-provider.tsx`: remove the keydown handler that switches the theme on a bare `d` (WCAG 2.1.4, character key shortcuts). The theme follows the system setting until a later plan adds a visible toggle.
    - `index.html`: title "AskDocs". Each page sets `document.title`: "Sign in – AskDocs", "Ask – AskDocs" (2.4.2).
@@ -142,17 +142,18 @@ Each test signs tokens with a throwaway Ed25519 key served by the fake JWKS.
 - [x] App README: local setup order (`docker compose up -d` → server migrate and dev → web dev).
 - [x] ARCHITECTURE.md: fill Code Layout, Data Model (`members`), API (`/health`, `/me`), Configuration; add the verified-email rule to Design Rules 6.1.
 - [x] PROJECT.md: plan status and requirement statuses.
-- [ ] PROJECT.md: record the measured NFR-4 wake-up time.
+- [x] PROJECT.md: record the measured NFR-4 wake-up time.
 
 ## 3.8 Verification
 
 - [x] `pnpm --filter ask-docs-server lint`, `typecheck`, `test`; `pnpm --filter ask-docs-web lint`, `typecheck`, `build`.
-- [ ] CI green on the pull request.
-- [ ] Production: the Done when check in section 1, plus the Safari check in 3.4.
-- [ ] After 15 minutes idle, load the app: the banner appears after 3 s and the page loads within 90 s (NFR-4); record the time.
-- [ ] Keyboard walkthrough of sign-in → code → Ask → sign out (sign-in page done in a browser: Tab/Enter, focus after step changes) with Tab, Shift+Tab, and Enter only: focus is always visible, never lands on `<body>` after a step change, and the banner never covers a focused control.
-- [ ] axe (or Lighthouse accessibility) on `/sign-in` (done: no violations) and on `/` while signed in: no violations. Screen reader (Orca or VoiceOver): the page title, the `h1`, field errors, the busy label, and "Starting the server…" are announced.
-- [ ] Both pages at 320 px wide and at 200% zoom: no horizontal scrolling, nothing clipped (`/sign-in` done; Ask page left).
+- [x] CI green on the pull request.
+- [x] Production Done-when, allowlisted path: on https://ask-docs-sigma.vercel.app the Ask page shows the admin email and the `admin` badge; `h1` "Ask" inside `<main>`, title "Ask – AskDocs".
+- [x] NFR-4: first `GET /health` on the sleeping Render service answered in 38 s (one sample, limit 90 s).
+- [x] Keyboard on the Ask page: Tab reaches Sign out, Enter signs out to `/sign-in`, and focus lands on the email input. Sign-in page: Tab/Enter, focus after step changes, visible focus ring on Sign in.
+- [x] axe-core 4 (WCAG 2.0/2.1/2.2 A/AA) on `/sign-in` and on `/` while signed in: no violations.
+- [x] Both pages at 320 px wide and at 200% zoom: no horizontal scrolling, nothing clipped.
+- Note: the refusal path (non-allowlisted email → "Ask an admin for access"), the Safari check, the screen reader pass, the banner timing after 15 minutes idle, and the keyboard pass through the code step are manual; they are listed in PROJECT.md 3.3. The server side of the refusal is covered by the tests in 3.6.
 - [x] After the UI/UX fixes in 3.4: `pnpm --filter ask-docs-web lint`, `typecheck`, `build` pass again.
 
 # 4. Developer steps
@@ -177,8 +178,8 @@ A checklist, ticked as each step is done. Done by the developer, by hand, in thi
 
 Render and Vercel deploy only from `main`, so the code must be there first:
 
-- [ ] Merge the plan branch into `dev` once the user approves.
-- [ ] Open a pull request `dev` → `main`; wait for both CI jobs (`server`, `web`); merge.
+- [x] Merge the plan branch into `dev` once the user approves.
+- [x] Open a pull request `dev` → `main`; wait for both CI jobs (`server`, `web`); merge.
 
 ## 4.4 Render (server)
 
@@ -199,20 +200,21 @@ Env: `DATABASE_URL` (`main` pooled), `DATABASE_URL_UNPOOLED` (`main` direct), `N
 
 ## 4.5 Vercel (web)
 
-- [ ] New project from the repo: root directory `apps/ask-docs/web`, framework Vite, production branch `main`.
-- [ ] Env: `VITE_API_URL` (Render URL), `VITE_NEON_AUTH_URL` (`main` Auth URL).
-- [ ] Deploy, then set `WEB_ORIGIN` on Render to the Vercel production URL (no trailing slash) and redeploy Render.
+- [x] New project from the repo: root directory `apps/ask-docs/web`, framework Vite, production branch `main`.
+- [x] Env: `VITE_API_URL` (Render URL), `VITE_NEON_AUTH_URL` (`main` Auth URL).
+- [x] Deploy, then set `WEB_ORIGIN` on Render to the Vercel production URL (no trailing slash) and redeploy Render.
 
 ## 4.6 Neon `main` Auth and GitHub
 
-- [ ] Neon `main` Auth: add the Vercel production domain to trusted domains and turn off "Allow Localhost".
-- [ ] GitHub: Settings → Branches → rule for `main` requiring the `server` and `web` checks (3.5).
+- [x] Neon `main` Auth: add the Vercel production domain to trusted domains and turn off "Allow Localhost".
+- [x] GitHub: Settings → Branches → rule for `main` requiring the `server` and `web` checks (3.5).
 
 ## 4.7 Troubleshooting
 
 | Symptom | Check |
 | --- | --- |
-| Browser blocks API calls (CORS) | `WEB_ORIGIN` on Render equals the exact Vercel origin. |
+| Browser blocks API calls (CORS); "Starting the server…" never clears | `WEB_ORIGIN` on Render equals the exact Vercel origin, scheme included: `https://ask-docs-sigma.vercel.app`, no trailing slash. A bare hostname fails the preflight with 400. |
+| `AuthApiError: Invalid origin` on sign-in or sign-up | Neon `main` Auth trusted domains include the Vercel origin with its scheme. |
 | Always "Sign in again" | `NEON_AUTH_URL` on Render is the same branch as `VITE_NEON_AUTH_URL` on Vercel. |
 | Sign-in works, then "Ask an admin for access" | The email is in `ADMIN_EMAILS` and verified. |
 | Render fails on migrate | `DATABASE_URL_UNPOOLED` is the direct string, not the pooled one. |
@@ -223,4 +225,8 @@ After 4.5 and 4.6, run the production checks in 3.8.
 
 # 5. Outcome
 
-Not finished.
+Done on 2026-12-10. The app runs at https://ask-docs-sigma.vercel.app (web, Vercel) and https://monorepo-nt1c.onrender.com (server, Render free), with Neon `main` for the database and Auth. An allowlisted admin signs in and sees their email and role on the Ask page. CI runs both jobs on every pull request, and `main` requires them.
+
+Found during deployment: `WEB_ORIGIN` on Render was set without `https://`, and the Vercel origin was missing from Neon's trusted domains. Both were fixed in the dashboards and added to 4.7.
+
+Manual checks that remain (Safari, screen reader, refusal path, banner timing after idle, keyboard through the code step) are listed in PROJECT.md 3.3.
