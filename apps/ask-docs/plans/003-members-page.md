@@ -15,7 +15,7 @@ Done when: in production, the admin opens Members → adds a second email → th
 
 # 2. Before starting
 
-Plan 002 must be merged into `dev`: this plan calls its `/members` endpoints and relies on its contract (`MemberOut` with `id`, `email`, `role`, `signed_in`, `operator`, `created_at`; 403 "Admins only" for members; the 409, 404, and 422 messages in its API table). That includes plan 002's CORS change (its 3.4): P1 allows only `GET, POST, PUT, DELETE` and the `Authorization` header, so without it the browser's preflight blocks `PATCH /members/{id}` and any JSON body. No open decision blocks this plan, and it needs no new account or secret.
+Plan 002 is built first, on the same branch (`ask-docs/002-members-api`, shared by both P2 plans): this plan calls its `/members` endpoints and relies on its contract (`MemberOut` with `id`, `email`, `role`, `signed_in`, `operator`, `created_at`; 403 "Admins only" for members; the 409, 404, and 422 messages in its API table). That includes plan 002's CORS change (its 3.4): P1 allows only `GET, POST, PUT, DELETE` and the `Authorization` header, so without it the browser's preflight blocks `PATCH /members/{id}` and any JSON body. No open decision blocks this plan, and it needs no new account or secret.
 
 # 3. Implementation
 
@@ -133,7 +133,7 @@ packages/ui/src/components/   # + table, alert-dialog, skeleton, spinner (new fi
 
 ## 4.1 Merge and deploy (after 3.8)
 
-- [ ] After the user approves, merge `ask-docs/003-members-page` into `dev` with `git merge --no-ff`.
+- [ ] After plan 002's 3.8 and this plan's 3.8 pass and the user approves, merge `ask-docs/002-members-api` (both plans) into `dev` with `git merge --no-ff`.
 - [ ] Open a pull request `dev` → `main` (it carries plans 002 and 003); wait for both CI jobs (`server`, `web`); merge. Render and Vercel deploy from `main`.
 
 ## 4.2 Production check
