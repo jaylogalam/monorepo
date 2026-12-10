@@ -160,7 +160,99 @@ Each goal is met when its requirements are done.
 | G-4 Library and access | Admins manage documents and users without the operator's help. | FR-1 to FR-11, FR-13 to FR-18, FR-29, NFR-3, NFR-11 |
 | G-5 Free and resilient | The app costs nothing and keeps searching when quotas run out. | FR-19, FR-22, FR-26 to FR-28, NFR-4, NFR-7 to NFR-9, NFR-12 |
 
-# 4. Glossary
+# 4. Main Flows
+
+## 4.1 Sign-in and access
+
+```mermaid
+sequenceDiagram
+  participant B as Web app
+  participant A as Neon Auth
+  participant S as Server
+  participant P as Postgres
+  B->>A: sign in (password or Google)
+  A-->>B: session JWT
+  B->>S: GET /me with JWT
+  S->>A: fetch JWKS (cached)
+  S->>P: find member by user ID or email
+  alt on allowlist or operator admin
+    S-->>B: user and role
+  else not allowed
+    S-->>B: 403 "Ask an admin for access"
+  end
+```
+
+Covers: FR-1 to FR-3, FR-6, NFR-11.
+
+## 4.2 Upload and indexing
+
+```mermaid
+flowchart TD
+  U[Admin uploads file] --> V{Type, size, count, duplicate}
+  V -. rejected .-> R[Show reason]
+  V --> F[Store file, create job]
+  F --> W[Worker picks oldest job]
+  W --> X[Parse to sections]
+  X -. no text or unreadable .-> FL[Mark failed with reason]
+  X --> C[Chunk]
+  C --> E[Embed next batch]
+  E -. quota used up .-> Q[Wait for reset]
+  Q --> E
+  E --> M{More batches}
+  M -- yes --> E
+  M -- no --> SW[Swap in new chunks, mark ready]
+```
+
+Covers: FR-7 to FR-10, FR-13, FR-15, FR-16, FR-18, FR-19.
+
+## 4.3 Asking a question
+
+```mermaid
+sequenceDiagram
+  participant B as Web app
+  participant S as Server
+  participant E as Gemini embeddings
+  participant P as Postgres
+  participant L as Gemini or Groq
+  B->>S: POST /ask (SSE)
+  S->>E: embed question
+  alt embedding quota used up
+    S->>P: full-text search only
+  else
+    S->>P: vector and full-text search
+  end
+  S-->>B: passages
+  alt below threshold
+    S-->>B: "Not in the documents"
+  else member over daily limit or no model available
+    S-->>B: notice with reset time
+  else
+    S->>L: question and passages
+    L-->>S: answer tokens
+    S-->>B: tokens, then citations
+  end
+```
+
+Covers: FR-20 to FR-27, NFR-1, NFR-2.
+
+## 4.4 Waking the server
+
+```mermaid
+sequenceDiagram
+  participant B as Web app
+  participant S as Server
+  B->>S: request
+  alt no response within 3 s
+    B->>B: show "Starting the server…"
+    B->>S: GET /health until 200
+  end
+  S-->>B: response
+  B->>B: hide banner, finish request
+```
+
+Covers: FR-28, NFR-4.
+
+# 5. Glossary
 
 | Term | Meaning |
 | --- | --- |
@@ -173,7 +265,7 @@ Each goal is met when its requirements are done.
 | Text layer | The selectable text inside a PDF; scanned PDFs contain only images of text. |
 | Question set | 25 questions with known answers about the demo documents, used to measure answer quality. |
 
-# 5. Revision History
+# 6. Revision History
 
 | Version | Date       | Change        | Affects | Reason |
 | ------- | ---------- | ------------- | ------- | ------ |

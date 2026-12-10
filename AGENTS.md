@@ -12,8 +12,6 @@ This is specifically for code implementations and changes. Edit files and code o
 
 ## 3. Commit Changes
 
-Make every change on its own branch from `dev`: one branch per plan, `<app>/NNN-<short-name>` (named after the plan file), holding both the plan and its implementation. Merge it into `dev` with `git merge --no-ff` only once its checks pass and the user approves the merge.
-
 Before every commit:
 
 1. Review all changes thoroughly: read the full diff of what you are about to commit, and check that it is correct, complete, and only touches the project's files.

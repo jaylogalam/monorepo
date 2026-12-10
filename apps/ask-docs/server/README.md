@@ -27,4 +27,4 @@ Run from the repo root with `pnpm --filter ask-docs-server <script>`:
 | `test` | pytest against the compose Postgres; tokens come from a fake JWKS. |
 | `migrate` | `alembic upgrade head` using `DATABASE_URL_UNPOOLED`. |
 
-Layout: see ARCHITECTURE.md, Code Layout.
+Layout: see the `server/` folder.

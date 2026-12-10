@@ -1,30 +1,35 @@
 # Project doc templates
 
-Format and structure of every app's docs in `apps/<app>/`. The template sets each doc's file name, location, sections, order, and ID scheme; a skill only decides how content is gathered (an interview, a codebase analysis). Where a skill's format differs, the template wins: fold extra content into the matching section, or leave it out.
+Format and structure of the four docs every app in `apps/<app>/` starts with. Together they give an overview of the system being built and guide the work: short, easy to read, and with one source of truth for each fact. Detailed docs come later, as the work needs them.
 
-| Template | Copy to | When |
-| --- | --- | --- |
-| [PRD.md](PRD.md) | `apps/<app>/PRD.md` | A new app or release, version 1.0 |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | `apps/<app>/ARCHITECTURE.md` | With the PRD |
-| [PROJECT.md](PROJECT.md) | `apps/<app>/PROJECT.md` | With the PRD |
-| [PHASES.md](PHASES.md) | `apps/<app>/PHASES.md` | With the first plan; each plan appends its phases |
-| [plan.md](plan.md) | `apps/<app>/plans/NNN-<name>.md` | Each increment, numbered in order; a new app starts with `001-project-setup-and-deployment.md` |
+The template sets each doc's file name, location, sections, order, and ID scheme; a skill only decides how content is gathered (an interview, a codebase analysis). Where a skill's format differs, the template wins: fold extra content into the matching section, or leave it out.
 
-Keeping docs current (versions, tags, closing plans): section 4 of `AGENTS.md`.
+| Order | Template | Copy to | Holds |
+| --- | --- | --- | --- |
+| 1 | [PRD.md](PRD.md) | `apps/<app>/PRD.md` | What the app does and why, its requirements, and its main flows |
+| 2 | [ARCHITECTURE.md](ARCHITECTURE.md) | `apps/<app>/ARCHITECTURE.md` | How it is built: decisions, stack, parts, limits, deployment, failures, and risks |
+| 3 | [PHASES.md](PHASES.md) | `apps/<app>/PHASES.md` | The build order as small features, and which run in parallel |
+| 4 | [PROJECT.md](PROJECT.md) | `apps/<app>/PROJECT.md` | Where the project stands: open decisions, requirement status, and manual checks |
+
+# Starting a project
+
+1. Write the four docs in order, PRD → ARCHITECTURE → PHASES → PROJECT, with the grill-me agent skill; each doc builds on the ones before it. Before PHASES, ask the user which SDLC the team uses and how big each phase is, each with a suggested answer (PHASES.md template comment).
+2. A new app also needs a row in the root `README.md` and its own `README.md`.
+3. Build P1 first: project setup and the walking skeleton deployment, with the frontend left as the framework template and a connection check for every service.
+4. Keep the docs current as the work goes: the PRD bumps its version when requirements change, ARCHITECTURE.md follows the agreed design, and PROJECT.md records status after every phase.
 
 # Filling a template
 
 1. Copy it, replace every `<…>` placeholder, and fill each section.
 2. Delete every HTML comment. Comments stay only in the templates, so finished docs are cheap to read; before writing or changing a section, read its comment here.
 3. Never add, remove, rename, or reorder sections, or change an ID scheme.
-4. A new app also needs a row in the root `README.md` and its own `README.md`.
-5. A new app writes PRD.md, ARCHITECTURE.md, and PROJECT.md first, then its first plan, `plans/001-project-setup-and-deployment.md`, with PHASES.md: project setup and the walking skeleton deployment, built by P1.
+4. Each fact lives in one doc; the others refer to it by ID or section.
 
 # Writing style
 
 ## Length
 
-Sizes limit how long each item is, not how many there are. Requirements, rules, parts, modules, and other facts the app needs are never cut or merged to fit; write one per behavior. Only the narrative sections have a target count. When an item grows past its size, move the detail to Design Rules or a plan.
+Sizes limit how long each item is, not how many there are. Requirements, parts, phases, and other facts the app needs are never cut or merged to fit; write one per behavior. Only the narrative sections have a target count. When an item grows past its size, leave the detail for the detailed docs.
 
 | Doc | Section | Size |
 | --- | --- | --- |
@@ -38,32 +43,20 @@ Sizes limit how long each item is, not how many there are. Requirements, rules, 
 | PRD | Scope (2.1 to 2.4) | 1 or 2 sentences per item. |
 | PRD | Functional | 10 to 25 words per row. |
 | PRD | Non-functional | One sentence per row. |
+| PRD | Main Flows | One diagram per core flow, labels of 2 to 6 words, one Covers line each. |
 | PRD | Glossary | One sentence per term. |
+| ARCHITECTURE | Decisions | One row per decision, one sentence per cell. |
 | ARCHITECTURE | Tech Stack | One row per layer. |
-| ARCHITECTURE | Code Layout | Two levels deep, a comment of under 10 words per folder. |
 | ARCHITECTURE | System Overview | One bullet of 1 or 2 sentences per part. |
-| ARCHITECTURE | Components | One row per module, one sentence for its role. |
-| ARCHITECTURE | Main Flows | One diagram per core flow, labels of 2 to 6 words, one Covers line each. |
-| ARCHITECTURE | Design Rules | 1 or 2 sentences per rule. |
-| ARCHITECTURE | Data Model | One ER diagram; one row per table, key columns only. |
-| ARCHITECTURE | API | One row per endpoint group; one line per stream event and error code. |
-| ARCHITECTURE | Security | 1 or 2 sentences per rule. |
 | ARCHITECTURE | Limits and Quotas | One row per limit, one sentence per cell. |
-| ARCHITECTURE | Configuration | One row per setting or group of related settings. |
 | ARCHITECTURE | Deployment | One row per environment; 1 or 2 sentences per rule; release steps as a numbered list. |
 | ARCHITECTURE | Failure Modes | One row per situation, 1 or 2 sentences per cell. |
 | ARCHITECTURE | Observability | One row per signal; one line on what is never recorded; alerts. |
-| ARCHITECTURE | Testing | One line on good tests; one row per seam; one line each on untested parts and CI. |
-| ARCHITECTURE | Decisions | One row per decision, one sentence per cell. |
 | ARCHITECTURE | Risks | One row per risk, one sentence per cell. |
-| PROJECT | Open Decisions | One row per open item; 2 to 4 short options separated by semicolons. |
-| PROJECT | Requirements | One row per range of IDs that share status, plan, and notes. |
 | PHASES | Each phase | One-sentence description; one sentence per output and per test. |
-| plan | Goal | 1 or 2 sentences and one Done when line. |
-| plan | Before starting | 2 to 4 sentences. |
-| plan | Implementation | A checklist: one `- [ ]` per task, grouped in subsections; grows as the plan changes. |
-| plan | Developer steps | One subsection per step; none, or "None.", when there are no manual steps. |
-| plan | Outcome | 3 to 8 sentences or bullets. |
+| PROJECT | Open Decisions | One row per open item; 2 to 4 short options separated by semicolons. |
+| PROJECT | Requirements | One row per range of IDs that share status and notes. |
+| PROJECT | Manual checks | One bullet per check, 1 to 3 sentences. |
 
 ## Tone
 
@@ -77,15 +70,15 @@ Sizes limit how long each item is, not how many there are. Requirements, rules, 
 
 ## Level of detail
 
-1. The PRD describes behavior the user can observe, never implementation: no endpoints, tables, libraries, or code names. Tools appear only in Constraints, when fixed. Modules, endpoints, tables, and settings go in ARCHITECTURE.md.
+1. The PRD describes behavior the user can observe, never implementation: no endpoints, tables, libraries, or code names. Tools appear only in Constraints, when fixed, and Main Flows name only the app's parts.
 2. One behavior per functional requirement, with its failure case in the same row.
 3. Every non-functional requirement has a measurable target, and says how it is measured when that isn't obvious.
 4. An undecided choice reads "Not decided yet (Qn)", an unknown value "to be set (Qn)"; a guess ends in "(estimate)".
 5. Every assumption says what changes if it is wrong, naming the affected item.
-6. Diagrams show step order and failure branches (dotted `-. error .->` edges in flowcharts, `alt` blocks in sequence diagrams), not data formats or retries; those go in Design Rules and API.
-7. Each value is written once: Design Rules name the setting, Configuration gives its default.
+6. Diagrams show step order and failure branches (dotted `-. error .->` edges in flowcharts, `alt` blocks in sequence diagrams), not data formats or retries.
+7. Each value is written once, in the doc that owns it; the others refer to it.
 8. Every test names its input and the result a user or client can observe.
-9. Every risk mitigation names the requirement, decision, or phase task it relies on.
+9. Every risk mitigation names the requirement, decision, or phase it relies on.
 
 # Checks before committing a doc
 
@@ -94,7 +87,7 @@ Sizes limit how long each item is, not how many there are. Requirements, rules, 
 3. Every goal is in Goal Coverage, and every ID a doc cites exists.
 4. Every "Not decided yet" and "to be set" has an Open Decisions row, and every row is referenced.
 5. Nothing appears in both Non-goals and Out of Scope.
-6. Every module named in Design Rules, Limits and Quotas, or Testing has a Components row, and every setting they name a Configuration row.
-7. Every Mermaid diagram renders: `npx -y @mermaid-js/mermaid-cli -i <doc>.md -o out.md` (delete the output afterwards).
-8. `pnpm exec prettier --check <doc>.md` passes. The root `.prettierrc` sets `proseWrap: never` for Markdown, which keeps wide tables unpadded.
-9. No HTML comments remain.
+6. Every Mermaid diagram renders: `npx -y @mermaid-js/mermaid-cli -i <doc>.md -o out.md` (delete the output afterwards).
+7. `pnpm exec prettier --check <doc>.md` passes. The root `.prettierrc` sets `proseWrap: never` for Markdown, which keeps wide tables unpadded.
+8. No HTML comments remain.
+9. Every FR and NFR belongs to at least one phase in PHASES.md and has a row in PROJECT.md Requirements.

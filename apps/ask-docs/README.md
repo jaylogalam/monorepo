@@ -4,20 +4,56 @@ A web app where a company's staff ask questions about its internal documents and
 
 ## Docs
 
-- [PRD.md](PRD.md): what the app does and why.
-- [ARCHITECTURE.md](ARCHITECTURE.md): how it is built.
-- [PROJECT.md](PROJECT.md): status, open decisions, and plans.
-- [PHASES.md](PHASES.md) and [plans/](plans/): build order and each increment's plan.
+Four overview docs, written in this order, guide the build. Detailed docs come later.
+
+1. [PRD.md](PRD.md): what the app does and why, and its main flows.
+2. [ARCHITECTURE.md](ARCHITECTURE.md): how it is built.
+3. [PHASES.md](PHASES.md): build order as small features, and which run in parallel.
+4. [PROJECT.md](PROJECT.md): open decisions, requirement status, and manual checks.
 
 ## Parts
 
-| Part    | Folder    | Package                   |
-| ------- | --------- | ------------------------- |
+| Part    | Folder    | Package           |
+| ------- | --------- | ----------------- |
 | Web app | `web/`    | `ask-docs-web`    |
 | Server  | `server/` | `ask-docs-server` |
 
-## Local setup
+## Run it locally
 
-1. `docker compose up -d` (Postgres with pgvector on port 5432).
-2. Server: copy `server/.env.example` to `server/.env`, then `pnpm --filter ask-docs-server migrate` and `pnpm --filter ask-docs-server dev`. See [server/README.md](server/README.md).
-3. Web: copy `web/.env.example` to `web/.env`, then `pnpm --filter ask-docs-web dev`. See [web/README.md](web/README.md).
+You need Docker, [uv](https://docs.astral.sh/uv/), pnpm, and the Neon Auth URL of the `dev` branch. Run every command from the repo root unless a step says otherwise.
+
+### 1. Start the database
+
+From `apps/ask-docs/`, start Postgres (with pgvector) on port 5432:
+
+```bash
+docker compose up -d
+```
+
+### 2. Start the server
+
+Copy `server/.env.example` to `server/.env`. The database URLs already point at the local Postgres; fill in:
+
+- `NEON_AUTH_URL`: the Neon Auth URL of the `dev` branch.
+- `ADMIN_EMAILS`: your email, so you sign in as an admin.
+
+Then create the tables and start the server on http://localhost:8000:
+
+```bash
+pnpm --filter ask-docs-server migrate
+pnpm --filter ask-docs-server dev
+```
+
+### 3. Start the web app
+
+In a second terminal, copy `web/.env.example` to `web/.env` and set `VITE_NEON_AUTH_URL` to the same Neon Auth URL. Then start the web app:
+
+```bash
+pnpm --filter ask-docs-web dev
+```
+
+### 4. Sign in
+
+Open http://localhost:5173, sign up with the email from `ADMIN_EMAILS`, and enter the code sent to it. The Ask page shows your email and "admin".
+
+For tests, linting, and other commands, see [server/README.md](server/README.md) and [web/README.md](web/README.md).
