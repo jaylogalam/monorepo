@@ -10,7 +10,7 @@
 | Database | Neon Postgres with pgvector (Constraints 5, Q3) | Postgres 17+, pgvector 0.8+ |
 | File storage | Neon Object Storage through boto3; MinIO locally and in CI (Q7, Q15) | S3 API |
 | Auth | Neon Auth (Managed Better Auth); server checks JWTs against JWKS (Q6) | Not pinned |
-| Embeddings | Gemini embedding API through `google-genai` (Q4) | Model not decided yet (Q20) |
+| Embeddings | Gemini embedding API through `google-genai` (Q4, Q20) | `gemini-embedding-2` at 768 dimensions |
 | Answer model | Gemini 3.5 Flash-Lite; fallback Groq `openai/gpt-oss-120b` through `openai` (Q5) | Pinned model IDs |
 | RAG pipeline | Plain code, no framework (Q9) | — |
 | Answer streaming | Server-Sent Events (Q18) | — |
@@ -75,7 +75,7 @@ Requests flow from the browser to the server; the server alone calls the databas
 | Server | `auth` | Checks the JWT against the JWKS and loads the user's role. | `current_user(request) -> User` |
 | Server | `members` | Keeps the allowlist and roles, and seeds the operator's admins. | `add(email)`, `remove(email)`, `set_role(user_id, role)` |
 | Server | `documents` | Validates uploads, stores files, and handles replace and delete. | `upload(file)`, `replace(doc_id, file)`, `delete(doc_id)` |
-| Server | `storage` | Wraps the S3 API. Runs against MinIO in tests. | `put(key, data)`, `delete(key)`, `signed_url(key)` |
+| Server | `storage` | Wraps the S3 API. Runs against MinIO in tests. | `put(key, data)`, `get(key)`, `delete(key)`, `signed_url(key)` |
 | Server | `parsing` | Extracts text with its page or heading for each file type. | `parse(data, file_type) -> list[Section]` |
 | Server | `chunking` | Splits sections into chunks within page and heading bounds. | `chunk(sections) -> list[Chunk]` |
 | Server | `embeddings` | Calls the embedding provider in batches. Fake in tests; test seam. | `embed_documents(texts)`, `embed_query(text)` |
@@ -194,7 +194,7 @@ Covers: FR-28, NFR-4.
 1. The file type comes from the file's content signature and extension together; a mismatch is rejected.
 2. A duplicate is a file whose SHA-256 hash matches a current document's file.
 3. A replacement creates a new version row; the document's current version changes only when the new version's job finishes.
-4. Deleting a document deletes its rows, chunks, and stored files in one transaction plus a storage delete; a failed storage delete is logged and retried at the next start.
+4. Deleting a document deletes its rows, chunks, and jobs in one transaction that also writes each stored file's key to `storage_deletes`; the files are then deleted from storage, and keys left in `storage_deletes` by a failed delete are retried at the next start.
 
 ## 6.3 parsing
 
@@ -216,9 +216,10 @@ Covers: FR-28, NFR-4.
 ## 6.6 ingest
 
 1. One worker loop runs inside the server process and handles one job at a time, oldest first.
-2. A job moves through queued, parsing, embedding, and ready or failed; the state and the number of embedded chunks are saved after each batch.
-3. At start, the worker resets jobs left in parsing to queued and continues jobs in embedding from the saved batch.
-4. On a 429 from the embedding provider for the daily quota, the job waits until 00:00 PT; for the per-minute quota, it waits for the provider's retry time.
+2. A version's status moves from queued to indexing to ready or failed, and to waiting_for_quota and back while the daily quota is used up. Its job records the stage (queued, parsing, embedding); parsing saves every chunk with an empty vector, and each batch fills the next 100 empty vectors in one transaction.
+3. At start, the worker resets jobs left in parsing to queued, deleting their chunks, and continues jobs in embedding from the first chunk without a vector.
+4. After each batch, the worker checks that its job still exists; a job deleted with its document stops without writing.
+5. On a 429 from the embedding provider for the daily quota, the job waits until 00:00 PT; for the per-minute quota, it waits for the provider's retry time.
 
 ## 6.7 retrieval
 
@@ -245,7 +246,16 @@ Covers: FR-28, NFR-4.
 
 # 7. Data Model
 
-`members`: the allowlist and roles.
+```mermaid
+erDiagram
+  documents ||--|{ document_versions : has
+  documents |o--|| document_versions : "current version"
+  document_versions ||--o| jobs : "indexed by"
+  document_versions ||--o{ chunks : "split into"
+  members ||--o{ usage : "answers counted in"
+```
+
+`members`: the allowlist and roles. Added in P1.
 
 | Column | Type | Notes |
 | --- | --- | --- |
@@ -255,14 +265,109 @@ Covers: FR-28, NFR-4.
 | `role` | text | Not null, `admin` or `member`. |
 | `created_at` | timestamptz | Not null, default `now()`. |
 
+`documents`: one row per library entry. Added in P3.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid | Primary key, default `gen_random_uuid()`. |
+| `title` | text | Not null. The uploaded file name without its extension. |
+| `current_version_id` | uuid | Not null, references `document_versions.id`, deferrable; set in the upload transaction and switched when a replacement is ready. |
+| `created_at` | timestamptz | Not null, default `now()`. The upload date shown in the list. |
+
+`document_versions`: one row per uploaded file. Added in P3.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid | Primary key, default `gen_random_uuid()`. |
+| `document_id` | uuid | Not null, references `documents.id` on delete cascade. |
+| `file_type` | text | Not null, `pdf`, `docx`, `txt`, or `md`. |
+| `size_bytes` | bigint | Not null. |
+| `page_count` | int | PDFs only; null for other types. |
+| `sha256` | text | Not null, indexed. Compared against current versions for duplicates (Design Rules 6.2.2). |
+| `storage_key` | text | Not null, unique, `documents/<document_id>/<version_id>`. |
+| `status` | text | Not null, `queued`, `indexing`, `waiting_for_quota`, `ready`, or `failed`. |
+| `error` | text | The reason shown when `failed`; null otherwise. |
+| `created_at` | timestamptz | Not null, default `now()`. |
+
+A partial unique index on `document_id` where `status` is `queued`, `indexing`, or `waiting_for_quota` allows one unfinished version per document (added in P6).
+
+`storage_deletes`: stored files whose delete has not succeeded yet. Added in P3.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `storage_key` | text | Primary key. |
+| `created_at` | timestamptz | Not null, default `now()`. |
+
+`jobs`: indexing work, one per unfinished version. Added in P4.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid | Primary key, default `gen_random_uuid()`. |
+| `version_id` | uuid | Not null, unique, references `document_versions.id` on delete cascade. |
+| `stage` | text | Not null, `queued`, `parsing`, or `embedding`. |
+| `resume_after` | timestamptz | Set while waiting for a quota reset or a retry time; null otherwise. |
+| `created_at` | timestamptz | Not null, default `now()`. The worker takes the oldest first. |
+| `updated_at` | timestamptz | Not null, set on every stage change and batch. |
+
+A job is deleted when its version becomes `ready` or `failed`; a retry creates a new one.
+
+`chunks`: searchable pieces of a version. Added in P4.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid | Primary key, default `gen_random_uuid()`. |
+| `version_id` | uuid | Not null, references `document_versions.id` on delete cascade. |
+| `ordinal` | int | Not null, unique with `version_id`. Order within the version. |
+| `content` | text | Not null. |
+| `page` | int | PDF page; null for other types. |
+| `heading` | text | Heading path; null for PDFs and TXT. |
+| `embedding` | vector(768) | Null until its batch is embedded. HNSW index with `vector_cosine_ops`. |
+| `tsv` | tsvector | Generated from `content` with the `english` configuration, stored. GIN index. |
+
+`usage`: daily counts. Added in P8.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `day` | date | Not null. The day in Pacific Time. |
+| `provider` | text | `gemini_embedding`, `gemini_llm`, or `groq` for a provider call; null for a member's answer. |
+| `member_id` | uuid | References `members.id` on delete cascade, for a member's answer; null for a provider call. |
+| `count` | int | Not null, default 0. |
+
+Exactly one of `provider` and `member_id` is set; `(day, provider, member_id)` is unique with nulls not distinct.
+
 The `vector` extension is created by migration `0001_baseline`.
 
 # 8. API
 
-| Endpoint | Auth | Response |
+Every endpoint except `GET /health` needs a Bearer JWT and returns 401 `{"detail": "Sign in again"}` without a valid one and 403 `{"detail": "Ask an admin for access"}` for a user not in `members`. "Admin" endpoints return 403 to members. Errors are `{"detail": "<message>"}`.
+
+| Endpoint | Auth | Request | Response | Added in |
+| --- | --- | --- | --- | --- |
+| `GET /health` | None; no database call | — | 200 `{"status": "ok"}` | P1 |
+| `GET /me` | Any user | — | 200 `{"id", "email", "role"}` | P1 |
+| `GET /members` | Admin | — | 200 `[{"id", "email", "role", "signed_in"}]` | P2 |
+| `POST /members` | Admin | `{"email", "role"}`; role defaults to `member` | 201 member; 409 "Already on the allowlist"; 422 invalid email | P2 |
+| `PATCH /members/{id}` | Admin | `{"role"}` | 200 member; 404; 409 "There must be at least one admin" | P2 |
+| `DELETE /members/{id}` | Admin | — | 204; 404; 409 "There must be at least one admin" | P2 |
+| `GET /documents` | Any user | — | 200 `[{"id", "title", "file_type", "size_bytes", "page_count", "created_at", "status", "error", "chunks_total", "chunks_embedded", "pending"}]`; `pending` holds the unfinished replacement's `status`, `error`, and counts, or null | P3; counts P4; `pending` P6 |
+| `POST /documents` | Admin | multipart `file` | 201 document; 413 "Files must be 20 MB or smaller"; 415 with the reason; 409 "The library is full (1,000 documents)" or "Already uploaded as <title>" | P3 |
+| `DELETE /documents/{id}` | Admin | — | 204; 404 | P3 |
+| `GET /documents/{id}/file` | Any user | — | 200 `{"url", "expires_at"}` for the current version, valid for 5 minutes; 404 | P3 |
+| `POST /documents/{id}/retry` | Admin | — | 202; 404; 409 "Only failed documents can be retried" | P4 |
+| `PUT /documents/{id}/file` | Admin | multipart `file` | 202 version; the `POST /documents` errors; 409 "A replacement is already indexing" | P6 |
+| `POST /ask` | Any user | `{"question"}`, not empty | 200 `text/event-stream` with the events below; 422 empty question | P5 |
+| `GET /usage` | Admin | — | 200 `{"day", "providers": [{"provider", "used", "limit", "remaining"}], "members": [{"member_id", "email", "answers"}]}` | P8 |
+
+`POST /ask` events, in order:
+
+| Event | Data | Added in |
 | --- | --- | --- |
-| `GET /health` | None; no database call | 200 `{"status": "ok"}` |
-| `GET /me` | Bearer JWT | 200 `{"id", "email", "role"}`; 401 `{"detail": "Sign in again"}`; 403 `{"detail": "Ask an admin for access"}` |
+| `notice` | `{"message"}`: a quota or availability notice (FR-22, FR-26, FR-27); may come before or after `passages`. | P5 |
+| `passages` | `[{"n", "document_id", "title", "page", "heading", "text"}]`, up to 8. | P5 |
+| `token` | `{"text"}`, one per streamed piece of the answer. | P7 |
+| `citations` | `[{"n", "document_id", "title", "page", "heading"}]`. | P7 |
+| `not_in_documents` | `{}`. | P7 |
+| `done` | `{}`, always last. | P5 |
 
 # 9. Security
 
@@ -283,7 +388,7 @@ The `vector` extension is created by migration `0001_baseline`.
 | Member answers, 30 a day | `quotas` | Passages with "Daily question limit reached; resets at 00:00 PT". |
 | Gemini Flash-Lite, 500 requests a day and 15 a minute | `llm` | Falls back to Groq. |
 | Groq, 100 requests a day and 10 a minute | `llm` | Passages with "Answers are unavailable until 00:00 PT". |
-| Gemini embeddings, 1,000 requests a day and 100 a minute | `embeddings` | Search uses full text only; indexing waits for the reset. |
+| Gemini embeddings, 1,000 requests a day and 100 a minute | `embeddings` | Search uses full text only; indexing waits for the reset. Whether a 100-text batch counts as one request or 100 is measured in P4. |
 | Server memory, 512 MB | `ingest` | One document at a time keeps memory bounded (NFR-12). |
 | Database 1 GB, file storage 5 GB | `documents` | The 1,000-document limit keeps usage below both (NFR-8). |
 
@@ -291,14 +396,21 @@ The `vector` extension is created by migration `0001_baseline`.
 
 Server environment (`server/.env.example`):
 
-| Variable | Meaning |
-| --- | --- |
-| `DATABASE_URL` | Pooled connection used at runtime (`postgresql+psycopg://`). |
-| `DATABASE_URL_UNPOOLED` | Direct connection used by migrations. |
-| `NEON_AUTH_URL` | Neon Auth URL of the branch; its origin is the expected JWT issuer and audience. |
-| `ADMIN_EMAILS` | Comma-separated operator admins, seeded at start. |
-| `WEB_ORIGIN` | The one origin CORS allows. |
-| `LOG_LEVEL` | Default `INFO`. |
+| Variable | Meaning | Added in |
+| --- | --- | --- |
+| `DATABASE_URL` | Pooled connection used at runtime (`postgresql+psycopg://`). | P1 |
+| `DATABASE_URL_UNPOOLED` | Direct connection used by migrations. | P1 |
+| `NEON_AUTH_URL` | Neon Auth URL of the branch; its origin is the expected JWT issuer and audience. | P1 |
+| `ADMIN_EMAILS` | Comma-separated operator admins, seeded at start. | P1 |
+| `WEB_ORIGIN` | The one origin CORS allows. | P1 |
+| `LOG_LEVEL` | Default `INFO`. | P1 |
+| `S3_ENDPOINT_URL` | Object storage endpoint; MinIO (`http://localhost:9000`) locally and in CI. | P3 |
+| `S3_BUCKET` | Bucket holding the original files. | P3 |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Object storage credentials. | P3 |
+| `S3_REGION` | Region used to sign links, as the storage provider requires. | P3 |
+| `GEMINI_API_KEY` | Gemini embeddings and answers; unset in CI, where tests use fakes. | P4 |
+| `ANSWER_THRESHOLD` | Minimum cosine similarity of the best passage before a model is called; 0.6 until Q19 sets it. | P7 |
+| `GROQ_API_KEY` | Groq fallback; unset in CI. | P8 |
 
 Web environment (`web/.env.example`): `VITE_API_URL` (server URL) and `VITE_NEON_AUTH_URL` (Neon Auth URL of the branch).
 
@@ -388,6 +500,7 @@ CI: on pull requests that change `apps/ask-docs/**`, GitHub Actions runs Ruff, m
 | Q16 | CI | GitHub Actions with service containers. | Same images as local development, and no Neon key in CI. | 2026-12-09 |
 | Q17 | Monitoring | JSON logs and a usage table, no error tracker. | Render logs suffice for one server, and quota is the main concern. | 2026-12-09 |
 | Q18 | Answer streaming | Server-Sent Events. | Works through Render's proxy without WebSockets. | 2026-12-09 |
+| Q20 | Embedding model | `gemini-embedding-2` at 768 dimensions. | Its free-tier limits are measured and match this table; 768 halves storage against 1,536. | 2026-12-10 |
 
 # 17. Risks
 

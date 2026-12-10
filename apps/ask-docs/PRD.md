@@ -91,7 +91,7 @@ Deferred to a later release:
 1. Free quotas stay near their 9 December 2026 levels (Gemini Flash-Lite 500 requests a day, Gemini embeddings 1,000 a day, Groq 100 a day). If wrong: the daily question capacity (NFR-7) and the per-member limit (FR-27) shrink.
 2. Documents and questions are in English. If wrong: exact-term matching (FR-21) misses word forms and needs a setting per language.
 3. Neon Auth's free plan supports Google sign-in. If wrong: the operator registers a Google OAuth client (Q21), or Google sign-in (FR-1) is dropped.
-4. A subset of the GitLab Handbook stands in for company documents in the demo and the question set. If wrong: the "Not in the documents" threshold (Q19) is tuned on unrepresentative data.
+4. About 50 Markdown pages from the GitLab Handbook stand in for company documents in the demo and the question set. If wrong: the "Not in the documents" threshold (Q19) is tuned on unrepresentative data.
 5. An admin keeps the Documents page open while documents index. If wrong: indexing pauses until someone opens the app (FR-17).
 
 # 3. Project Requirements
