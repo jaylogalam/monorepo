@@ -3,7 +3,7 @@
 **Status:** draft  
 **PRD:** 1.0 (tag `ask-docs/prd-v1.0`)  
 **Requirements:** FR-4, FR-5, FR-6 (server side: admin-only endpoints)  
-**Phases:** P2 in PHASES.md, outputs 1 to 4 and tests 1 to 6; outputs 5 and 6 (navigation bar, Members page) go in plan 003 (`003-members-page.md`), on this same branch  
+**Phases:** P2 in PHASES.md, outputs 1 to 4 and tests 1 to 6; outputs 5 and 6 (navigation bar, Members page) go in plan 003 (`003-members-page.md`), implemented on the same branch  
 **Started:** —  
 **Finished:** —
 
@@ -15,7 +15,7 @@ Done when: as an admin, `POST /members` with `New@X.com` → 201 `new@x.com`, ro
 
 # 2. Before starting
 
-P1 is done. The `members` table, `current_member`, operator admin seeding, and the pytest setup (fake JWKS, token factory, Postgres) exist. Nothing is blocked: Q19 to Q21 don't touch this plan, and it needs no new service, account, or secret. The work runs on branch `ask-docs/002-members-api` from `dev`, which also holds plan 003; this plan is built first. The plan doesn't deploy: P2 ships to production with plan 003.
+P1 is done. The `members` table, `current_member`, operator admin seeding, and the pytest setup (fake JWKS, token factory, Postgres) exist. Nothing is blocked: Q19 to Q21 don't touch this plan, and it needs no new service, account, or secret. The plan lives on `dev`; its implementation runs on branch `ask-docs/002-members-api` from `dev`, which also carries plan 003's implementation, built after this one. The plan doesn't deploy: P2 ships to production with plan 003.
 
 # 3. Implementation
 
@@ -159,7 +159,7 @@ Cases in `test_members.py`. Each names its input and the result a client observe
 
 ## 4.1 Merge
 
-- [ ] None for this plan: the branch also holds plan 003, so it merges into `dev` once, after both plans pass (plan 003, 4.1). P2 ships to production as a whole (PHASES.md, Order).
+- [ ] None for this plan: the branch also carries plan 003's implementation, so it merges into `dev` once, after both plans pass (plan 003, 4.1). P2 ships to production as a whole (PHASES.md, Order).
 
 # 5. Outcome
 
