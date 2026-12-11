@@ -35,7 +35,8 @@ flowchart LR
   P20 --> P23[P23 Member daily limit]
   P22 --> P24[P24 Usage dashboard]
   P23 --> P24
-  P3 & P6 & P7 & P8 & P11 & P13 & P14 & P15 & P17 & P18 & P19 & P21 & P24 --> P25[P25 Release check]
+  P2 --> P26[P26 Password reset]
+  P3 & P6 & P7 & P8 & P11 & P13 & P14 & P15 & P17 & P18 & P19 & P21 & P24 & P26 --> P25[P25 Release check]
 ```
 
 # 2. Phases
@@ -433,3 +434,21 @@ flowchart LR
 **Tests:** no new automated tests; the question-set run is manual.
 
 **Done when:** on an awake production server, the question set meets NFR-1, NFR-2, NFR-5, and NFR-6, and the measurements meet NFR-7 to NFR-10.
+
+## P26: Password reset
+
+**Description:** A user who forgot their password gets a code by email and sets a new password.  
+**Requirements:** FR-30
+
+**Outputs:**
+
+1. The Sign-in page has a "Forgot password?" link to a page that sends a 6-digit code to the entered email.
+2. A reset page takes the code and a new password, then returns to sign-in with "Password changed. Sign in with your new password."
+
+**Tests:**
+
+1. A registered and an unregistered email → the same "A code was sent to <email>" notice.
+2. A wrong or expired code → refused with the reason; the password stays unchanged.
+3. A valid code and new password → the old password fails and the new one signs in.
+
+**Done when:** in production, a user resets their password with the emailed code and signs in with the new one.

@@ -15,3 +15,7 @@ Run from the repo root with `pnpm --filter ask-docs-web <script>`: `dev` (port 5
 Add shared components with `pnpm dlx shadcn@latest add <name> -c apps/ask-docs/web`.
 
 Deployed on Vercel from `main` (`vercel.json` rewrites all paths to the SPA and turns off preview deployments).
+
+## Auth prototype
+
+A mock-backed prototype of the sign-in, sign-up, verification, password reset, and refusal screens is designed in [`src/features/auth/DESIGN.md`](src/features/auth/DESIGN.md). Once built, it runs under `/dev/auth/*` with `dev` only; production builds don't register those routes.

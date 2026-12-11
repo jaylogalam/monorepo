@@ -129,6 +129,7 @@ Deferred to a later release:
 | FR-27 | Answers | A member can get 30 answers a day; past that the app shows passages with "Daily question limit reached; resets at 00:00 PT". |
 | FR-28 | Answers | While the server is waking up, the app shows "Starting the server…" until it responds, then sends the pending request. |
 | FR-29 | Admin | The admin can see today's request counts per provider and per user, and each provider's remaining daily quota. |
+| FR-30 | Access | The user can reset a forgotten password with a code sent to their email; the request reveals nothing about whether the email has an account. |
 
 ## 3.2 Non-functional Requirements
 
@@ -157,7 +158,7 @@ Each goal is met when its requirements are done.
 | G-1 Find passages | A member finds the answering passage from a question in plain words. | FR-20, FR-21, NFR-1, NFR-2 |
 | G-2 Cited answers | Every answer names its sources, and each opens the original. | FR-12, FR-23, FR-24, NFR-5 |
 | G-3 No unsupported answers | Questions the documents don't cover get "Not in the documents". | FR-25, NFR-6 |
-| G-4 Library and access | Admins manage documents and users without the operator's help. | FR-1 to FR-11, FR-13 to FR-18, FR-29, NFR-3, NFR-11 |
+| G-4 Library and access | Admins manage documents and users without the operator's help. | FR-1 to FR-11, FR-13 to FR-18, FR-29, FR-30, NFR-3, NFR-11 |
 | G-5 Free and resilient | The app costs nothing and keeps searching when quotas run out. | FR-19, FR-22, FR-26 to FR-28, NFR-4, NFR-7 to NFR-9, NFR-12 |
 
 # 4. Main Flows
@@ -267,6 +268,7 @@ Covers: FR-28, NFR-4.
 
 # 6. Revision History
 
-| Version | Date       | Change        | Affects | Reason |
-| ------- | ---------- | ------------- | ------- | ------ |
-| 1.0     | 2026-12-09 | Initial plan. | All     | —      |
+| Version | Date | Change | Affects | Reason |
+| --- | --- | --- | --- | --- |
+| 1.0 | 2026-12-09 | Initial plan. | All | — |
+| 1.1 | 2026-12-11 | Add FR-30 password reset. | FR-30, G-4 | Users who forget their password need a way back in without an admin. |

@@ -27,6 +27,7 @@
 | FR-26 to FR-27 | not started |  |
 | FR-28 | done | Banner timing after idle not yet watched in production (3.2). |
 | FR-29 | not started |  |
+| FR-30 | not started | Auth prototype screens designed in `web/src/features/auth/DESIGN.md`. |
 | NFR-1 to NFR-3 | not started |  |
 | NFR-4 | done | Measured wake-up in production after idle: 38 s (one sample, under the 90 s limit). |
 | NFR-5 | not started |  |
