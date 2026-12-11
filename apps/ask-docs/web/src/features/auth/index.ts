@@ -1,0 +1,1 @@
+export { authPrototypeRoute } from "./routes"

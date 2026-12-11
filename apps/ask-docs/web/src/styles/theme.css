@@ -1,0 +1,70 @@
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-sans-condensed/500.css";
+@import "@fontsource/ibm-plex-sans-condensed/600.css";
+
+/* AskDocs "card catalog" tokens. Loaded after @workspace/ui/globals.css. */
+
+/* Plain rules: they must beat the shared utilities, which inline Inter. */
+html,
+body,
+.font-sans {
+  font-family: "IBM Plex Sans Variable", sans-serif;
+}
+
+.font-heading {
+  font-family: "IBM Plex Sans Condensed", "IBM Plex Sans Variable", sans-serif;
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(1.18);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+:root {
+  --radius: 0.3rem;
+  --background: #f3f5f7;
+  --foreground: #2b3038;
+  --card: #ffffff;
+  --card-foreground: #2b3038;
+  --popover: #ffffff;
+  --popover-foreground: #2b3038;
+  --primary: #1f3a68;
+  --primary-foreground: #ffffff;
+  --secondary: #e6ebf1;
+  --secondary-foreground: #2b3038;
+  --muted: #e6ebf1;
+  --muted-foreground: #565e6c;
+  --accent: #e6ebf1;
+  --accent-foreground: #1f3a68;
+  --destructive: #b3261e;
+  --border: #c9d3de;
+  --input: #c9d3de;
+  --ring: #1f3a68;
+}
+
+.dark {
+  --background: #11161f;
+  --foreground: #e6eaf0;
+  --card: #18202c;
+  --card-foreground: #e6eaf0;
+  --popover: #18202c;
+  --popover-foreground: #e6eaf0;
+  --primary: #8fb0e6;
+  --primary-foreground: #11161f;
+  --secondary: #222c3a;
+  --secondary-foreground: #e6eaf0;
+  --muted: #222c3a;
+  --muted-foreground: #a3acba;
+  --accent: #222c3a;
+  --accent-foreground: #8fb0e6;
+  --destructive: #f2867e;
+  --border: #2c3644;
+  --input: #2c3644;
+  --ring: #8fb0e6;
+}

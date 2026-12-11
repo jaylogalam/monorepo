@@ -22,7 +22,10 @@ features/auth/
   pages/              one file per screen
   components/         auth-only components
   mocks/              mock auth client, fixtures, scenario store, toolbar
-  hooks/              useMockAuth, useResendCooldown, useMockServerWaking
+  hooks/              useMockAuth, useResendCooldown, useMockServerWaking, useSession
+  AuthPrototypeShell.tsx  frame for every page: wake-up banner, outlet, scenario toolbar
+  copy.ts             interface text shared by pages
+  paths.ts            route paths
   routes.tsx          the /dev/auth/* route tree
   index.ts            public exports (routes only)
 ```
@@ -45,7 +48,7 @@ Tokens override the shadcn variables (`--background`, `--foreground`, `--primary
 | Ruled line | `#C9D3DE` | `#2C3644` | `--border`, `--input`              |
 | Stamp red  | `#B3261E` | `#F2867E` | `--destructive`                    |
 
-Every text pair must meet 4.5:1, checked in both modes before the prototype is approved.
+Every text pair meets 4.5:1 in both modes (lowest: Pencil on Ruled-line tint, 5.45:1 light).
 
 ## 2.2 Type
 

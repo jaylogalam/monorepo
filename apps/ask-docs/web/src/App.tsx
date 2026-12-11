@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 
+import { authPrototypeRoute } from "@/features/auth"
 import { useServerWaking } from "@/lib/api-client"
 import { authClient } from "@/lib/auth"
 import { AskPage } from "@/pages/AskPage"
@@ -39,6 +40,7 @@ export function App() {
             </RequireSession>
           }
         />
+        {import.meta.env.DEV && authPrototypeRoute}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

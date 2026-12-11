@@ -18,4 +18,4 @@ Deployed on Vercel from `main` (`vercel.json` rewrites all paths to the SPA and 
 
 ## Auth prototype
 
-A mock-backed prototype of the sign-in, sign-up, verification, password reset, and refusal screens is designed in [`src/features/auth/DESIGN.md`](src/features/auth/DESIGN.md). Once built, it runs under `/dev/auth/*` with `dev` only; production builds don't register those routes.
+A mock-backed prototype of the sign-in, sign-up, verification, password reset, and refusal screens lives in `src/features/auth/` (design in [`DESIGN.md`](src/features/auth/DESIGN.md)). Run `dev` and open `/dev/auth/sign-in`; the Scenarios button switches the fake responses. Production builds don't register the `/dev/auth/*` routes. App-wide design tokens are in `src/styles/theme.css`.
