@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
-    "dev": "turbo dev",
+    "dev": "sh -c 'turbo dev ${1:+--filter=\"./apps/$1/**\"}' --",
     "lint": "turbo lint",
     "format": "turbo format",
     "typecheck": "turbo typecheck"

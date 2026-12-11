@@ -22,6 +22,8 @@ Four overview docs, written in this order, guide the build. Detailed docs come l
 
 You need Docker, [uv](https://docs.astral.sh/uv/), pnpm, and the Neon Auth URL of the `dev` branch. Run every command from the repo root unless a step says otherwise.
 
+After the one-time setup in steps 2 and 3 (env files and migrations), `pnpm dev ask-docs` from the repo root starts the database, the server, and the web app together. The steps below run each part on its own.
+
 ### 1. Start the database
 
 From `apps/ask-docs/`, start Postgres (with pgvector) on port 5432:
