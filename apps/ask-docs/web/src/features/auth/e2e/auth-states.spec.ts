@@ -5,12 +5,12 @@ import {
   codeErrors,
   formErrors,
   passwordChanged,
-} from "../src/features/auth/copy"
+} from "../copy"
 import type {
   Scenario,
   SessionUser,
-} from "../src/features/auth/mocks/scenarioStore"
-import { authPaths, withEmail } from "../src/features/auth/paths"
+} from "../mocks/scenarioStore"
+import { authPaths, withEmail } from "../paths"
 
 const email = "ada@example.test"
 const password = "correct-horse"

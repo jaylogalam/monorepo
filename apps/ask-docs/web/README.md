@@ -28,7 +28,7 @@ A mock-backed prototype of the sign-in, sign-up, verification, password reset, a
 
 ### Viewing UI states
 
-`e2e/auth-states.spec.ts` holds one Playwright test per prototype state (wrong password, expired code, server waking, admin Ask page, and so on), each run in light and dark. Each test seeds the scenario, fills the form, and stops on that screen.
+`src/features/auth/e2e/auth-states.spec.ts` holds one Playwright test per prototype state (wrong password, expired code, server waking, admin Ask page, and so on), each run in light and dark. Each test seeds the scenario, fills the form, and stops on that screen.
 
 - `states` opens Playwright UI mode: pick a state from the list to play it in Chromium and step through its timeline.
 - `test:states` runs them all headless and fails when a state no longer renders.

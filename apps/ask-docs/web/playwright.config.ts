@@ -2,10 +2,11 @@ import { defineConfig, devices } from "@playwright/test"
 
 const baseURL = "http://localhost:5173"
 
-// Each test in e2e/ drives the /dev/auth prototype into one UI state.
+// Each test in src/features/*/e2e/ drives the /dev/auth prototype into one UI state.
 // `pnpm --filter ask-docs-web states` lists them in Playwright UI mode.
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./src",
+  testMatch: "**/e2e/**/*.spec.ts",
   fullyParallel: true,
   reporter: "list",
   use: { baseURL },
