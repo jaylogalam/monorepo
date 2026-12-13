@@ -1,34 +1,33 @@
 import { useState, type FormEvent } from "react"
 import { Navigate, useSearchParams } from "react-router"
 
-import { FieldGroup } from "@workspace/ui/components/field"
+import { FieldGroup } from "@/components/ui/field"
 
-import { AuthHeading } from "../components/AuthHeading"
+import { PageHeading } from "@/components/PageHeading"
+
 import { AuthLayout } from "../components/AuthLayout"
 import { AuthSwitchLink } from "../components/AuthSwitchLink"
 import { CodeField } from "../components/CodeField"
-import { FormAlert } from "../components/FormAlert"
+import { FormAlert, Toasts } from "../components/FormAlert"
 import { PasswordField } from "../components/PasswordField"
 import { ResendCodeButton } from "../components/ResendCodeButton"
 import { SubmitButton } from "../components/SubmitButton"
-import { codeErrors, formErrors, passwordRule } from "../copy"
-import { useMockAuth } from "../hooks/useMockAuth"
-import { authPaths } from "../paths"
+import { useResetPassword } from "../hooks"
 
 export function ResetPasswordPage() {
   const email = useSearchParams()[0].get("email")
-  const auth = useMockAuth()
+  const auth = useResetPassword()
   const [code, setCode] = useState("")
   const [password, setPassword] = useState("")
   const [errors, setErrors] = useState<{ code?: string; password?: string }>({})
 
-  if (!email) return <Navigate to={authPaths.forgot} replace />
+  if (!email) return <Navigate to="/forgot" replace />
 
   function onSubmit(event: FormEvent) {
     event.preventDefault()
     const next = {
       code: code.length === 6 ? undefined : "Enter all 6 digits",
-      password: password.length >= 8 ? undefined : passwordRule,
+      password: password.length >= 8 ? undefined : "At least 8 characters",
     }
     setErrors(next)
     if (next.code || next.password) return
@@ -36,18 +35,22 @@ export function ResetPasswordPage() {
   }
 
   const locked = auth.error === "too-many-tries"
-  const codeError = (auth.error && codeErrors[auth.error]) || errors.code
-  const formError = auth.error && formErrors[auth.error]
+  const codeError = auth.codeError || errors.code
+  const formError = auth.formError
 
   return (
-    <AuthLayout title="Reset password">
-      <AuthHeading title="Set a new password" />
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
-        <FormAlert variant="notice">
-          A code was sent to <strong>{email}</strong>. Enter it below to set a
-          new password. It expires in 5 minutes.
-        </FormAlert>
-        {formError && <FormAlert variant="error">{formError}</FormAlert>}
+    <AuthLayout
+      title="Reset password"
+      description="Enter the 6-digit code from your email and choose a new password."
+    >
+      <PageHeading title="Reset password" />
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        <Toasts>
+          <FormAlert variant="notice">
+            A code was sent to {email}. It expires in 5 minutes.
+          </FormAlert>
+          {formError && <FormAlert variant="error">{formError}</FormAlert>}
+        </Toasts>
         <FieldGroup>
           <CodeField
             value={code}
@@ -71,9 +74,11 @@ export function ResetPasswordPage() {
         >
           Change password
         </SubmitButton>
-        <ResendCodeButton onResend={() => auth.resendCode(email)} />
       </form>
-      <AuthSwitchLink to={authPaths.signIn}>Back to sign in</AuthSwitchLink>
+      <div className="flex items-center justify-between pt-1">
+        <ResendCodeButton onResend={() => auth.resendCode(email)} />
+        <AuthSwitchLink to="/sign-in">Back to sign in</AuthSwitchLink>
+      </div>
     </AuthLayout>
   )
 }

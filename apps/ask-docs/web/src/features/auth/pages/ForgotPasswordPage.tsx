@@ -1,19 +1,18 @@
 import { useState, type FormEvent } from "react"
 
-import { FieldGroup } from "@workspace/ui/components/field"
+import { FieldGroup } from "@/components/ui/field"
 
-import { AuthHeading } from "../components/AuthHeading"
+import { PageHeading } from "@/components/PageHeading"
+
 import { AuthLayout } from "../components/AuthLayout"
-import { AuthSwitchLink } from "../components/AuthSwitchLink"
+import { AuthPrompt } from "../components/AuthSwitchLink"
 import { EmailField } from "../components/EmailField"
-import { FormAlert } from "../components/FormAlert"
+import { FormAlert, Toasts } from "../components/FormAlert"
 import { SubmitButton } from "../components/SubmitButton"
-import { formErrors } from "../copy"
-import { useMockAuth } from "../hooks/useMockAuth"
-import { authPaths } from "../paths"
+import { useForgotPassword } from "../hooks"
 
 export function ForgotPasswordPage() {
-  const auth = useMockAuth()
+  const auth = useForgotPassword()
   const [email, setEmail] = useState("")
   const [error, setError] = useState<string>()
 
@@ -24,15 +23,20 @@ export function ForgotPasswordPage() {
     if (!next) auth.sendResetCode(email)
   }
 
-  const formError = auth.error && formErrors[auth.error]
+  const formError = auth.formError
 
   return (
-    <AuthLayout title="Forgot password">
-      <AuthHeading title="Forgot your password?">
-        Enter your email and we'll send a code to set a new one.
-      </AuthHeading>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
-        {formError && <FormAlert variant="error">{formError}</FormAlert>}
+    <AuthLayout
+      title="Forgot password"
+      description="We'll send a 6-digit reset code to your work email so you can choose a new password."
+    >
+      <PageHeading title="Forgot password?">
+        Enter your work email and we'll send you a reset code.
+      </PageHeading>
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        <Toasts>
+          {formError && <FormAlert variant="error">{formError}</FormAlert>}
+        </Toasts>
         <FieldGroup>
           <EmailField value={email} onChange={setEmail} error={error} />
         </FieldGroup>
@@ -40,7 +44,9 @@ export function ForgotPasswordPage() {
           Send code
         </SubmitButton>
       </form>
-      <AuthSwitchLink to={authPaths.signIn}>Back to sign in</AuthSwitchLink>
+      <AuthPrompt prompt="Remembered your password?" to="/sign-in">
+        Back to sign in
+      </AuthPrompt>
     </AuthLayout>
   )
 }

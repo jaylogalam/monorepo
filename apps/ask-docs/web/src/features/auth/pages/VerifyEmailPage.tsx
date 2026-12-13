@@ -1,27 +1,26 @@
 import { useState, type FormEvent } from "react"
 import { Navigate, useLocation, useSearchParams } from "react-router"
 
-import { FieldGroup } from "@workspace/ui/components/field"
+import { FieldGroup } from "@/components/ui/field"
 
-import { AuthHeading } from "../components/AuthHeading"
+import { PageHeading } from "@/components/PageHeading"
+
 import { AuthLayout } from "../components/AuthLayout"
 import { AuthSwitchLink } from "../components/AuthSwitchLink"
 import { CodeField } from "../components/CodeField"
-import { FormAlert } from "../components/FormAlert"
+import { FormAlert, Toasts } from "../components/FormAlert"
 import { ResendCodeButton } from "../components/ResendCodeButton"
 import { SubmitButton } from "../components/SubmitButton"
-import { codeErrors, formErrors } from "../copy"
-import { useMockAuth } from "../hooks/useMockAuth"
-import { authPaths } from "../paths"
+import { useVerifyEmail } from "../hooks"
 
 export function VerifyEmailPage() {
   const email = useSearchParams()[0].get("email")
   const location = useLocation()
-  const auth = useMockAuth()
+  const auth = useVerifyEmail()
   const [code, setCode] = useState("")
   const [missing, setMissing] = useState<string>()
 
-  if (!email) return <Navigate to={authPaths.signIn} replace />
+  if (!email) return <Navigate to="/sign-in" replace />
 
   function onSubmit(event: FormEvent) {
     event.preventDefault()
@@ -34,21 +33,27 @@ export function VerifyEmailPage() {
   }
 
   const locked = auth.error === "too-many-tries"
-  const codeError = (auth.error && codeErrors[auth.error]) || missing
-  const formError = auth.error && formErrors[auth.error]
+  const codeError = auth.codeError || missing
+  const formError = auth.formError
 
   return (
-    <AuthLayout title="Check your email">
-      <AuthHeading title="Check your email">
-        We sent a 6-digit code to <strong>{email}</strong>.
-      </AuthHeading>
+    <AuthLayout
+      title="Check your email"
+      description="One quick verification step before you open the company library."
+    >
+      <PageHeading title="Check your email">
+        We sent a 6-digit verification code to{" "}
+        <span className="font-medium text-foreground">{email}</span>.
+      </PageHeading>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
-        {location.state?.notice === "unverified" && (
-          <FormAlert variant="notice">
-            This account isn't verified yet. We sent a new code.
-          </FormAlert>
-        )}
-        {formError && <FormAlert variant="error">{formError}</FormAlert>}
+        <Toasts>
+          {location.state?.notice === "unverified" && (
+            <FormAlert variant="notice">
+              This account isn't verified yet. We sent a new code.
+            </FormAlert>
+          )}
+          {formError && <FormAlert variant="error">{formError}</FormAlert>}
+        </Toasts>
         <FieldGroup>
           <CodeField
             value={code}
@@ -60,9 +65,11 @@ export function VerifyEmailPage() {
         <SubmitButton busy={auth.busy} busyLabel="Verifying…" disabled={locked}>
           Verify
         </SubmitButton>
-        <ResendCodeButton onResend={() => auth.resendCode(email)} />
       </form>
-      <AuthSwitchLink to={authPaths.signIn}>Back to sign in</AuthSwitchLink>
+      <div className="flex items-center justify-between pt-1">
+        <ResendCodeButton onResend={() => auth.resendCode(email)} />
+        <AuthSwitchLink to="/sign-in">Use a different email</AuthSwitchLink>
+      </div>
     </AuthLayout>
   )
 }

@@ -1,20 +1,21 @@
 import { useState, type FormEvent } from "react"
 
-import { FieldGroup } from "@workspace/ui/components/field"
+import { FieldGroup } from "@/components/ui/field"
 
-import { AuthHeading } from "../components/AuthHeading"
+import { Divider } from "@/components/Divider"
+import { PageHeading } from "@/components/PageHeading"
+
 import { AuthLayout } from "../components/AuthLayout"
-import { AuthSwitchLink } from "../components/AuthSwitchLink"
+import { AuthPrompt } from "../components/AuthSwitchLink"
 import { EmailField } from "../components/EmailField"
-import { FormAlert } from "../components/FormAlert"
+import { FormAlert, Toasts } from "../components/FormAlert"
+import { GoogleButton } from "../components/GoogleButton"
 import { PasswordField } from "../components/PasswordField"
 import { SubmitButton } from "../components/SubmitButton"
-import { formErrors, passwordRule } from "../copy"
-import { useMockAuth } from "../hooks/useMockAuth"
-import { authPaths } from "../paths"
+import { useSignUp } from "../hooks"
 
 export function SignUpPage() {
-  const auth = useMockAuth()
+  const auth = useSignUp()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
@@ -25,23 +26,28 @@ export function SignUpPage() {
     event.preventDefault()
     const next = {
       email: email.includes("@") ? undefined : "Enter your email address",
-      password: password.length >= 8 ? undefined : passwordRule,
+      password: password.length >= 8 ? undefined : "At least 8 characters",
     }
     setErrors(next)
     if (next.email || next.password) return
     auth.signUp(email, password)
   }
 
-  const formError = auth.error && formErrors[auth.error]
+  const formError = auth.formError
   const taken = auth.error === "email-taken"
 
   return (
-    <AuthLayout title="Create an account">
-      <AuthHeading title="Create an account">
-        Use the email an admin added to the allowlist.
-      </AuthHeading>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
-        {formError && <FormAlert variant="error">{formError}</FormAlert>}
+    <AuthLayout
+      title="Create account"
+      description="Create your account using your allowlisted company email to search handbooks, policies, and guides."
+    >
+      <PageHeading title="Create account">
+        Sign up with your work email address.
+      </PageHeading>
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        <Toasts>
+          {formError && <FormAlert variant="error">{formError}</FormAlert>}
+        </Toasts>
         <FieldGroup>
           <EmailField
             value={email}
@@ -59,12 +65,14 @@ export function SignUpPage() {
           />
         </FieldGroup>
         <SubmitButton busy={auth.busy} busyLabel="Creating account…">
-          Sign up
+          Create account
         </SubmitButton>
       </form>
-      <AuthSwitchLink to={authPaths.signIn}>
-        Already have an account? Sign in
-      </AuthSwitchLink>
+      <Divider />
+      <GoogleButton />
+      <AuthPrompt prompt="Already have an account?" to="/sign-in">
+        Sign in
+      </AuthPrompt>
     </AuthLayout>
   )
 }

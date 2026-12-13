@@ -1,22 +1,19 @@
-import { Button } from "@workspace/ui/components/button"
+import { CircleUserIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
 
 /** Placeholder for P8; not wired to anything. */
 export function GoogleButton() {
   return (
-    <div className="flex flex-col gap-1.5">
-      <Button
-        type="button"
-        variant="outline"
-        size="lg"
-        className="w-full"
-        disabled
-        aria-describedby="google-hint"
-      >
-        Continue with Google
-      </Button>
-      <p id="google-hint" className="text-center text-sm text-muted-foreground">
-        Coming soon
-      </p>
-    </div>
+    <Button
+      type="button"
+      variant="outline"
+      size="lg"
+      className="w-full gap-2.5 bg-card hover:bg-accent dark:bg-card"
+      disabled
+    >
+      <CircleUserIcon className="text-primary" aria-hidden="true" />
+      Continue with Google
+    </Button>
   )
 }

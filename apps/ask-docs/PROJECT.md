@@ -20,14 +20,14 @@
 
 | ID | Status | Notes |
 | --- | --- | --- |
-| FR-1 | in progress | Email and password done; Google sign-in blocked by Q21. |
-| FR-2 to FR-3 | done | Admin sign-in checked in production; the refusal is covered by server tests and is a manual check in production (3.2). |
+| FR-1 | in progress | Email and password screens in `web/src/features/auth/` call Neon Auth; "Wrong email or password" checked against the Neon `dev` branch. Sign-up through the code step not yet checked in production (3.2). Google sign-in blocked by Q21. |
+| FR-2 to FR-3 | in progress | Server side done and covered by server tests. The web app sends a 403 from `GET /me` to "Ask an admin for access" and shows the role on the signed-in placeholder at `/`; not yet checked in production (3.2). |
 | FR-4 to FR-24 | not started |  |
 | FR-25 | not started | Blocked by Q19. |
 | FR-26 to FR-27 | not started |  |
-| FR-28 | done | Banner timing after idle not yet watched in production (3.2). |
+| FR-28 | in progress | The banner is rendered app-wide from `useServerWaking`; timing after idle not yet watched in production (3.2). |
 | FR-29 | not started |  |
-| FR-30 | not started | Auth prototype screens designed in `web/src/features/auth/DESIGN.md`. |
+| FR-30 | in progress | Forgot and reset call Neon Auth's email code (`emailOtp`); a wrong code is refused against the Neon `dev` branch. A full reset not yet checked; P26 tests not written. |
 | NFR-1 to NFR-3 | not started |  |
 | NFR-4 | done | Measured wake-up in production after idle: 38 s (one sample, under the 90 s limit). |
 | NFR-5 | not started |  |

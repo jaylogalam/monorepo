@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 
 import {
@@ -6,15 +6,13 @@ import {
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@workspace/ui/components/field"
+} from "@/components/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@workspace/ui/components/input-group"
-
-import { passwordRule } from "../copy"
+} from "@/components/ui/input-group"
 
 export function PasswordField({
   value,
@@ -23,6 +21,7 @@ export function PasswordField({
   label = "Password",
   autoComplete,
   showRule,
+  labelAside,
 }: {
   value: string
   onChange: (value: string) => void
@@ -31,6 +30,8 @@ export function PasswordField({
   autoComplete: "current-password" | "new-password"
   /** Show the length rule as helper text (sign-up and reset). */
   showRule?: boolean
+  /** Sits opposite the label (the sign-in "Forgot password?" link). */
+  labelAside?: ReactNode
 }) {
   const [visible, setVisible] = useState(false)
   const rule = showRule && !error
@@ -42,7 +43,12 @@ export function PasswordField({
 
   return (
     <Field data-invalid={!!error}>
-      <FieldLabel htmlFor="password">{label}</FieldLabel>
+      <div className="flex items-center justify-between">
+        <FieldLabel htmlFor="password" className="text-xs">
+          {label}
+        </FieldLabel>
+        {labelAside}
+      </div>
       <InputGroup>
         <InputGroupInput
           id="password"
@@ -66,7 +72,9 @@ export function PasswordField({
         </InputGroupAddon>
       </InputGroup>
       {rule && (
-        <FieldDescription id="password-rule">{passwordRule}</FieldDescription>
+        <FieldDescription id="password-rule">
+          At least 8 characters
+        </FieldDescription>
       )}
       {error && <FieldError id="password-error">{error}</FieldError>}
     </Field>

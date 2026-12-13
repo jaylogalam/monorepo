@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 
-import { Button } from "@workspace/ui/components/button"
-import { Spinner } from "@workspace/ui/components/spinner"
+import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
 
 export function SubmitButton({
   busy,
@@ -18,7 +18,7 @@ export function SubmitButton({
     <Button
       type="submit"
       size="lg"
-      className="w-full"
+      className="mt-2 w-full"
       disabled={busy || disabled}
     >
       {busy && (

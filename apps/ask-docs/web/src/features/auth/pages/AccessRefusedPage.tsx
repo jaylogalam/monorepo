@@ -1,25 +1,46 @@
-import { Button } from "@workspace/ui/components/button"
+import { LogOutIcon } from "lucide-react"
+import { useSearchParams } from "react-router"
 
-import { AuthHeading } from "../components/AuthHeading"
+import { Button } from "@/components/ui/button"
+
+import { PageHeading } from "@/components/PageHeading"
+
 import { AuthLayout } from "../components/AuthLayout"
-import { useMockAuth } from "../hooks/useMockAuth"
+import { useSignOut } from "../hooks"
 
 export function AccessRefusedPage() {
-  const auth = useMockAuth()
+  const signOut = useSignOut()
+  const email = useSearchParams()[0].get("email")
   return (
-    <AuthLayout title="Access needed">
-      <AuthHeading title="Ask an admin for access">
-        Your email isn't on the allowlist yet. Once an admin adds it, sign in
-        again.
-      </AuthHeading>
-      <Button
-        variant="outline"
-        size="lg"
-        className="w-full"
-        onClick={auth.signOut}
-      >
-        Sign out
-      </Button>
+    <AuthLayout
+      title="Access needed"
+      description="AskDocs is restricted to allowlisted company members."
+    >
+      <div className="flex flex-col gap-5 rounded-lg border bg-card p-8">
+        <PageHeading title="Ask an admin for access">
+          {email ? (
+            <>
+              You signed in as{" "}
+              <span className="font-medium text-foreground">{email}</span>, but
+              that email isn't on the AskDocs allowlist yet.
+            </>
+          ) : (
+            "Your email isn't on the AskDocs allowlist yet."
+          )}{" "}
+          Ask a workspace admin to add your address under Members.
+        </PageHeading>
+        <div className="pt-2">
+          <Button
+            variant="outline"
+            size="lg"
+            className="bg-card dark:bg-card"
+            onClick={signOut}
+          >
+            <LogOutIcon aria-hidden="true" />
+            Sign out
+          </Button>
+        </div>
+      </div>
     </AuthLayout>
   )
 }

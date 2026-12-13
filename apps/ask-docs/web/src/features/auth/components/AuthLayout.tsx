@@ -1,13 +1,18 @@
 import { useEffect, type ReactNode } from "react"
 
-import { BrandPanel, Wordmark } from "./BrandPanel"
+import { Wordmark } from "@/components/Wordmark"
+
+import { BrandPanel } from "./BrandPanel"
 
 /** Split screen: brand panel on the left, the form slot on the right. */
 export function AuthLayout({
   title,
+  description,
   children,
 }: {
   title: string
+  /** Line shown under the promise in the brand panel. */
+  description: string
   children: ReactNode
 }) {
   useEffect(() => {
@@ -15,11 +20,16 @@ export function AuthLayout({
   }, [title])
 
   return (
-    <div className="grid flex-1 md:grid-cols-[5fr_6fr]">
-      <BrandPanel />
-      <main className="flex items-center justify-center p-6 pb-20 sm:p-10">
-        <div className="flex w-full max-w-sm flex-col gap-6">
-          <Wordmark className="text-primary md:hidden" />
+    <div className="grid flex-1 grid-cols-1 lg:grid-cols-2">
+      <BrandPanel description={description} />
+      <main className="auth-dots flex flex-col items-center justify-center px-6 py-8 sm:px-8 sm:py-12">
+        <div className="flex w-full max-w-md flex-col gap-6">
+          <header className="flex flex-col gap-1 lg:hidden">
+            <Wordmark />
+            <p className="text-sm text-muted-foreground">
+              Ask your documents. Get answers you can check.
+            </p>
+          </header>
           {children}
         </div>
       </main>

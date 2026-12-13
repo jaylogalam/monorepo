@@ -1,30 +1,27 @@
 import { useContext } from "react"
 import { OTPInputContext, REGEXP_ONLY_DIGITS } from "input-otp"
 
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
-import { InputOTP } from "@workspace/ui/components/input-otp"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { InputOTP } from "@/components/ui/input-otp"
 
 const LENGTH = 6
 
-/** One stamped index tab; the digit presses in when typed. */
-function Tab({ index }: { index: number }) {
+/** One digit box; filled boxes take the primary border. */
+function Slot({ index }: { index: number }) {
   const { slots } = useContext(OTPInputContext)
   const { char, isActive } = slots[index] ?? {}
   return (
     <div
       data-active={isActive}
-      className="flex size-12 items-center justify-center rounded-md border border-input bg-card font-heading text-2xl font-semibold shadow-xs in-data-[invalid=true]:border-destructive data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring/30 sm:size-14"
+      data-filled={!!char}
+      className="flex h-14 items-center justify-center rounded border border-input bg-card font-mono text-[22px] in-data-[disabled=true]:cursor-not-allowed in-data-[disabled=true]:border-destructive in-data-[disabled=true]:bg-muted in-data-[disabled=true]:text-muted-foreground in-data-[invalid=true]:border-destructive data-[active=true]:border-ring data-[active=true]:ring-1 data-[active=true]:ring-ring data-[filled=true]:border-primary"
     >
-      {char && (
-        <span key={char} className="motion-safe:animate-[stamp_150ms_ease-out]">
-          {char}
-        </span>
-      )}
+      {char ?? <span className="text-muted-foreground/60">·</span>}
     </div>
   )
 }
 
-/** Six-digit code as a row of index tabs. Pasting fills every tab. */
+/** Six-digit code as a row of digit boxes. Pasting fills every tab. */
 export function CodeField({
   value,
   onChange,
@@ -38,7 +35,9 @@ export function CodeField({
 }) {
   return (
     <Field data-invalid={!!error} data-disabled={disabled}>
-      <FieldLabel htmlFor="code">6-digit code</FieldLabel>
+      <FieldLabel htmlFor="code" className="text-xs">
+        6-digit code
+      </FieldLabel>
       <InputOTP
         id="code"
         maxLength={LENGTH}
@@ -49,11 +48,11 @@ export function CodeField({
         disabled={disabled}
         aria-invalid={!!error}
         aria-describedby={error ? "code-error" : undefined}
-        containerClassName="gap-2"
+        containerClassName="grid grid-cols-6 gap-2.5"
         onChange={onChange}
       >
         {Array.from({ length: LENGTH }, (_, i) => (
-          <Tab key={i} index={i} />
+          <Slot key={i} index={i} />
         ))}
       </InputOTP>
       {error && <FieldError id="code-error">{error}</FieldError>}

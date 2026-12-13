@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/libre-baskerville/400.css";
+@import "@fontsource/libre-baskerville/700.css";
+@import "@fontsource/pt-sans/400.css";
+@import "@fontsource/pt-sans/700.css";
+@import "@fontsource/pt-mono/400.css";
+
+@custom-variant dark (&:is(.dark *));
+@source "../**/*.{ts,tsx}";
+
+/* AskDocs "reading room" look: tokens, fonts, radii, and the shadcn component overrides. */
+
+@theme inline {
+  --font-sans: "PT Sans", sans-serif;
+  --font-heading: "Libre Baskerville", serif;
+  --font-mono: "PT Mono", monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-on-destructive: var(--on-destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-container: var(--primary-container);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  /* The shadcn components use pill radii (2xl to 4xl); AskDocs keeps them at 8-12 px. */
+  --radius-xl: 0.75rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.5rem;
+  --radius-4xl: 0.5rem;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #faf8f5;
+  --foreground: #1a1c1f;
+  --card: #ffffff;
+  --card-foreground: #1a1c1f;
+  --popover: #ffffff;
+  --popover-foreground: #1a1c1f;
+  --primary: #3b5f7d;
+  --primary-foreground: #ffffff;
+  --primary-container: #2d4b65;
+  --on-destructive: #ffffff;
+  --secondary: #ede9e0;
+  --secondary-foreground: #1a1c1f;
+  --muted: #ede9e0;
+  --muted-foreground: #4a4e54;
+  --accent: #f4f1ea;
+  --accent-foreground: #1a1c1f;
+  --destructive: #984636;
+  --success: #166534;
+  --warning: #92400e;
+  --border: #d4cfc4;
+  --input: #d4cfc4;
+  --ring: #3b5f7d;
+}
+
+.dark {
+  --background: #111317;
+  --foreground: #e6e4df;
+  --card: #0c0e11;
+  --card-foreground: #e6e4df;
+  --popover: #1e2025;
+  --popover-foreground: #e6e4df;
+  --primary: #a6caed;
+  --primary-foreground: #06334f;
+  --primary-container: #7fa9d3;
+  --on-destructive: #5c190d;
+  --secondary: #1e2025;
+  --secondary-foreground: #e6e4df;
+  --muted: #1e2025;
+  --muted-foreground: #b8bcc4;
+  --accent: #181a1f;
+  --accent-foreground: #e6e4df;
+  --destructive: #ffb4a5;
+  --success: #86efac;
+  --warning: #fbba73;
+  --border: #32353d;
+  --input: #32353d;
+  --ring: #a6caed;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* shadcn component overrides, by slot. Unlayered, so they beat the components' utilities. */
+[data-slot="button"] {
+  letter-spacing: 0.1px;
+}
+[data-slot="button"].bg-primary:hover {
+  background-color: var(--primary-container);
+}
+[data-slot="button"][class*="bg-destructive/10"] {
+  background-color: var(--destructive);
+  color: var(--on-destructive);
+}
+[data-slot="button"][class*="bg-destructive/10"]:hover {
+  opacity: 0.9;
+}
+
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="select-trigger"],
+[data-slot="input-group"] {
+  background-color: var(--card);
+  border-color: var(--input);
+}
+[data-slot="input"],
+[data-slot="input-group"] {
+  height: 2.5rem;
+}
+[data-slot="input"] {
+  padding-inline: 0.875rem;
+}
+[data-slot="input"][aria-invalid="true"],
+[data-slot="input-group"]:has([aria-invalid="true"]) {
+  border-color: var(--destructive);
+}
+[data-slot="input"]:focus-visible,
+[data-slot="textarea"]:focus-visible,
+[data-slot="select-trigger"]:focus-visible,
+[data-slot="input-group"]:has(:focus-visible) {
+  --tw-ring-shadow: 0 0 0 1px var(--ring);
+  --tw-ring-color: var(--ring);
+}
+
+/* Role and status tags are plain mono text, not pills. */
+[data-slot="badge"] {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: "PT Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-slot="card"] {
+  border: 1px solid var(--border);
+  box-shadow: none;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* Faint dot grid with a soft top glow behind the form column. */
+.auth-dots {
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      color-mix(in srgb, var(--primary) 5%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      color-mix(in srgb, var(--primary) 11%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 100%,
+    24px 24px;
+  background-position:
+    0 0,
+    12px 12px;
+}

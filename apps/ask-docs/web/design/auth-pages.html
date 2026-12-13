@@ -1,0 +1,4683 @@
+<!-- 6. Access Refused -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Access refused — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            AskDocs is restricted to allowlisted company members.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div
+          class="bg-light-surface-container-lowest border-light-outline-variant flex w-full max-w-md flex-col gap-5 rounded-lg border p-8"
+        >
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-md text-light-on-surface">
+              Ask an admin for access
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant text-pretty"
+            >
+              You signed in as
+              <span class="font-label text-label-lg text-light-on-surface"
+                >jordan.patel@contractor.com</span
+              >, but that email isn&#39;t on the AskDocs allowlist yet. Ask a
+              workspace admin to add your address under Members.
+            </p>
+          </div>
+
+          <div class="pt-2">
+            <button
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              type="button"
+              class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low inline-flex cursor-pointer items-center justify-center gap-2 rounded border px-4 py-2.5"
+            >
+              <i
+                data-lucide="log-out"
+                class="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              ></i>
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Sign out</span
+              >
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      if (window.lucide) lucide.createIcons()
+    </script>
+  </body>
+</html>
+
+<!-- 4. Forgot Password -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forgot password — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            We&#39;ll send a 6-digit reset code to your work email so you can
+            choose a new password.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Forgot password?
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+            >
+              Enter your work email and we&#39;ll send you a reset code.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-4">
+            <label
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Email</span
+              >
+              <input
+                type="email"
+                placeholder="name@company.com"
+                class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary w-full rounded border px-3.5 py-2.5 focus:ring-1 focus:outline-none"
+              />
+            </label>
+
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded px-4 py-2.5"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Send code</span
+              >
+            </button>
+          </form>
+
+          <p
+            class="font-body text-body-md text-light-on-surface-variant text-center"
+          >
+            Remembered your password?
+            <a
+              href="#"
+              class="font-label text-label-lg text-light-primary hover:underline"
+              >Back to sign in</a
+            >
+          </p>
+        </div>
+      </main>
+    </div>
+    <script>
+      if (window.lucide) lucide.createIcons()
+    </script>
+  </body>
+</html>
+
+<!-- 5. Reset Password -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reset password — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            Enter the 6-digit code from your email and choose a new password.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Reset password
+            </h2>
+          </div>
+
+          <form class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface"
+                >6-digit code</span
+              >
+              <div class="grid grid-cols-6 gap-2.5">
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="6"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-12 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="3"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-12 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="9"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-12 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="1"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-12 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="5"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-12 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="2"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-12 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <label
+              data-component-id="input-field-password"
+              data-component-type="input-field"
+              data-component-variant="password"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >New password</span
+              >
+              <input
+                type="password"
+                placeholder="At least 8 characters"
+                class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary w-full rounded border px-3.5 py-2.5 focus:ring-1 focus:outline-none"
+              />
+              <span class="font-body text-body-sm text-light-on-surface-variant"
+                >At least 8 characters</span
+              >
+            </label>
+
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded px-4 py-2.5"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Change password</span
+              >
+            </button>
+          </form>
+
+          <div class="flex items-center justify-between pt-1">
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant tabular-nums"
+              >Resend code in 0:54</span
+            >
+            <a
+              href="#"
+              class="font-label text-label-md text-light-primary hover:underline"
+              >Back to sign in</a
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- Top-right Toast -->
+    <div
+      aria-live="polite"
+      class="fixed top-6 right-6 z-50 w-80 max-w-[calc(100vw-3rem)]"
+    >
+      <div
+        id="toast-info"
+        role="status"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-light-primary flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="mail"
+          class="text-light-primary mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span class="font-body text-body-sm flex-1"
+          >A code was sent to name@company.com. It expires in 5 minutes.</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-info"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      if (window.lucide) lucide.createIcons()
+      document.querySelectorAll("[data-toast-dismiss]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(
+            btn.getAttribute("data-toast-dismiss")
+          )
+          if (el) el.hidden = true
+        })
+      })
+    </script>
+  </body>
+</html>
+
+<!-- 3a. Verify Email — Locked & Errors -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify email (Error &amp; Locked States) — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            Verification error states: wrong code, expired code, and locked
+            input after too many attempts.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Check your email
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+            >
+              We sent a 6-digit verification code to
+              <span class="font-label text-label-lg text-light-on-surface"
+                >sarah.chen@company.com</span
+              >.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface"
+              >Verification code</span
+            >
+            <div
+              class="grid grid-cols-6 gap-2.5"
+              role="group"
+              aria-label="6-digit verification code locked"
+            >
+              <input
+                type="text"
+                disabled
+                value="9"
+                class="text-mono-lg bg-light-surface-container border-light-error text-light-on-surface-variant h-14 cursor-not-allowed rounded border text-center font-mono opacity-60"
+              />
+              <input
+                type="text"
+                disabled
+                value="1"
+                class="text-mono-lg bg-light-surface-container border-light-error text-light-on-surface-variant h-14 cursor-not-allowed rounded border text-center font-mono opacity-60"
+              />
+              <input
+                type="text"
+                disabled
+                value="0"
+                class="text-mono-lg bg-light-surface-container border-light-error text-light-on-surface-variant h-14 cursor-not-allowed rounded border text-center font-mono opacity-60"
+              />
+              <input
+                type="text"
+                disabled
+                value="4"
+                class="text-mono-lg bg-light-surface-container border-light-error text-light-on-surface-variant h-14 cursor-not-allowed rounded border text-center font-mono opacity-60"
+              />
+              <input
+                type="text"
+                disabled
+                value="7"
+                class="text-mono-lg bg-light-surface-container border-light-error text-light-on-surface-variant h-14 cursor-not-allowed rounded border text-center font-mono opacity-60"
+              />
+              <input
+                type="text"
+                disabled
+                value="2"
+                class="text-mono-lg bg-light-surface-container border-light-error text-light-on-surface-variant h-14 cursor-not-allowed rounded border text-center font-mono opacity-60"
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled
+            class="bg-light-surface-container-high text-light-on-surface-variant inline-flex w-full cursor-not-allowed items-center justify-center rounded px-4 py-2.5 opacity-60"
+          >
+            <span class="font-label text-label-lg">Verify</span>
+          </button>
+
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              class="font-label text-label-md text-light-primary cursor-pointer hover:underline"
+            >
+              Resend code
+            </button>
+            <a
+              href="#"
+              class="font-label text-label-md text-light-primary hover:underline"
+              >Use a different email</a
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- Top-right Toasts -->
+    <div
+      aria-live="polite"
+      class="fixed top-6 right-6 z-50 flex w-80 max-w-[calc(100vw-3rem)] flex-col gap-2.5"
+    >
+      <div
+        id="toast-locked"
+        role="alert"
+        data-component-id="alert-error"
+        data-component-type="alert"
+        data-component-variant="error"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-light-error flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="lock"
+          class="text-light-error mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span
+          data-design-text-token="body-md"
+          class="font-body text-body-sm flex-1"
+          >Too many tries. Code entry is locked for 15 minutes. Request a new
+          code below.</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-locked"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div
+        id="toast-wrong-code"
+        role="alert"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-light-error flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="alert-circle"
+          class="text-light-error mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span class="font-body text-body-sm flex-1"
+          >Wrong code. Check your email and try again.</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-wrong-code"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div
+        id="toast-expired-code"
+        role="alert"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-warning flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="clock"
+          class="text-warning mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span class="font-body text-body-sm flex-1"
+          >This code has expired. Request a new code.</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-expired-code"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      if (window.lucide) lucide.createIcons()
+      document.querySelectorAll("[data-toast-dismiss]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(
+            btn.getAttribute("data-toast-dismiss")
+          )
+          if (el) el.hidden = true
+        })
+      })
+    </script>
+  </body>
+</html>
+
+<!-- 3. Verify Email -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify email — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            One quick verification step before you open the company library.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Check your email
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+            >
+              We sent a 6-digit verification code to
+              <span class="font-label text-label-lg text-light-on-surface"
+                >sarah.chen@company.com</span
+              >.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-light-on-surface"
+                >Verification code</span
+              >
+              <div
+                class="grid grid-cols-6 gap-2.5"
+                role="group"
+                aria-label="6-digit verification code"
+              >
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="4"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-primary text-light-on-surface focus:ring-light-primary h-14 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="8"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-primary text-light-on-surface focus:ring-light-primary h-14 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value="2"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-primary text-light-on-surface focus:ring-light-primary h-14 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value
+                  placeholder="·"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-14 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value
+                  placeholder="·"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-14 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="1"
+                  value
+                  placeholder="·"
+                  class="text-mono-lg bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface focus:border-light-primary focus:ring-light-primary h-14 rounded border text-center font-mono focus:ring-1 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container inline-flex w-full cursor-pointer items-center justify-center rounded px-4 py-2.5"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Verify</span
+              >
+            </button>
+          </form>
+
+          <div class="flex items-center justify-between pt-1">
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant tabular-nums"
+              >Resend code in 0:42</span
+            >
+            <a
+              href="#"
+              class="font-label text-label-md text-light-primary hover:underline"
+              >Use a different email</a
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      if (window.lucide) lucide.createIcons()
+    </script>
+  </body>
+</html>
+
+<!-- 2. Sign Up -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create account — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            Create your account using your allowlisted company email to search
+            handbooks, policies, and guides.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Create account
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+            >
+              Sign up with your work email address.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-4">
+            <label
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Email</span
+              >
+              <input
+                type="email"
+                placeholder="name@company.com"
+                class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary w-full rounded border px-3.5 py-2.5 focus:ring-1 focus:outline-none"
+              />
+            </label>
+
+            <label
+              data-component-id="input-field-password"
+              data-component-type="input-field"
+              data-component-variant="password"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Password</span
+              >
+              <input
+                type="password"
+                placeholder="Create a password"
+                aria-describedby="pw-helper"
+                class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary w-full rounded border px-3.5 py-2.5 focus:ring-1 focus:outline-none"
+              />
+              <span
+                id="pw-helper"
+                data-design-text-token="body-sm"
+                class="font-body text-body-sm text-light-on-surface-variant"
+                >At least 8 characters</span
+              >
+            </label>
+
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded px-4 py-2.5"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Create account</span
+              >
+            </button>
+          </form>
+
+          <div class="relative flex items-center py-1">
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant px-3"
+              >or</span
+            >
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+          </div>
+
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded border px-4 py-2.5"
+          >
+            <i
+              data-lucide="circle-user"
+              class="text-light-primary h-4 w-4 shrink-0"
+              aria-hidden="true"
+            ></i>
+            <span
+              data-design-text-token="label-lg"
+              class="font-label text-label-lg"
+              >Continue with Google</span
+            >
+          </button>
+
+          <p
+            class="font-body text-body-md text-light-on-surface-variant text-center"
+          >
+            Already have an account?
+            <a
+              href="#"
+              class="font-label text-label-lg text-light-primary hover:underline"
+              >Sign in</a
+            >
+          </p>
+        </div>
+      </main>
+    </div>
+    <script>
+      if (window.lucide) lucide.createIcons()
+    </script>
+  </body>
+</html>
+
+<!-- 2a. Sign Up — Creating Account -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creating account — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            Create your account using your allowlisted company email to search
+            handbooks, policies, and guides.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Create account
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+            >
+              Sign up with your work email address.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface"
+                >Email</span
+              >
+              <input
+                type="email"
+                value="sarah.chen@company.com"
+                disabled
+                class="bg-light-surface-container-low border-light-outline-variant text-body-md text-light-on-surface-variant w-full cursor-not-allowed rounded border px-3.5 py-2.5"
+              />
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface"
+                >Password</span
+              >
+              <input
+                type="password"
+                value="••••••••••••"
+                disabled
+                class="bg-light-surface-container-low border-light-outline-variant text-body-md text-light-on-surface-variant w-full cursor-not-allowed rounded border px-3.5 py-2.5"
+              />
+              <span class="font-body text-body-sm text-light-on-surface-variant"
+                >At least 8 characters</span
+              >
+            </label>
+
+            <button
+              data-component-id="button-primary-busy"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              disabled
+              class="bg-light-primary-container text-light-on-primary-container mt-2 inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded px-4 py-2.5 opacity-80"
+            >
+              <i
+                data-lucide="loader-2"
+                class="h-4 w-4 shrink-0 animate-spin"
+                aria-hidden="true"
+              ></i>
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Creating account…</span
+              >
+            </button>
+          </form>
+
+          <div class="relative flex items-center py-1">
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant px-3"
+              >or</span
+            >
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+          </div>
+
+          <button
+            type="button"
+            disabled
+            class="bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant inline-flex w-full cursor-not-allowed items-center justify-center gap-2.5 rounded border px-4 py-2.5 opacity-60"
+          >
+            <i
+              data-lucide="circle-user"
+              class="h-4 w-4 shrink-0"
+              aria-hidden="true"
+            ></i>
+            <span class="font-label text-label-lg">Continue with Google</span>
+          </button>
+
+          <p
+            class="font-body text-body-md text-light-on-surface-variant text-center"
+          >
+            Already have an account?
+            <span class="font-label text-label-lg text-light-on-surface-variant"
+              >Sign in</span
+            >
+          </p>
+        </div>
+      </main>
+    </div>
+    <script>
+      if (window.lucide) lucide.createIcons()
+    </script>
+  </body>
+</html>
+
+<!-- 1b. Sign In — Password Changed -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in (Password Changed) — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            Search company policies, handbooks, and technical manuals in one
+            place—with every answer grounded in cited passages.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Sign in
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+            >
+              Enter your work email and password to continue.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-4">
+            <label
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Email</span
+              >
+              <input
+                type="email"
+                value="sarah.chen@company.com"
+                class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary w-full rounded border px-3.5 py-2.5 focus:ring-1 focus:outline-none"
+              />
+            </label>
+
+            <label
+              data-component-id="input-field-password"
+              data-component-type="input-field"
+              data-component-variant="password"
+              class="flex flex-col gap-1.5"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Password</span
+                >
+                <a
+                  href="#"
+                  class="font-label text-label-md text-light-primary hover:underline"
+                  >Forgot password?</a
+                >
+              </div>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  placeholder="Enter your new password"
+                  class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary w-full rounded border py-2.5 pr-10 pl-3.5 focus:ring-1 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  aria-label="Show password"
+                  class="text-light-on-surface-variant hover:text-light-on-surface absolute right-2.5 cursor-pointer"
+                >
+                  <i
+                    data-lucide="eye"
+                    class="h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </div>
+            </label>
+
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded px-4 py-2.5"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Sign in</span
+              >
+            </button>
+          </form>
+
+          <div class="relative flex items-center py-1">
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant px-3"
+              >or</span
+            >
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+          </div>
+
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded border px-4 py-2.5"
+          >
+            <i
+              data-lucide="circle-user"
+              class="text-light-primary h-4 w-4 shrink-0"
+              aria-hidden="true"
+            ></i>
+            <span
+              data-design-text-token="label-lg"
+              class="font-label text-label-lg"
+              >Continue with Google</span
+            >
+          </button>
+
+          <p
+            class="font-body text-body-md text-light-on-surface-variant text-center"
+          >
+            New to AskDocs?
+            <a
+              href="#"
+              class="font-label text-label-lg text-light-primary hover:underline"
+              >Create account</a
+            >
+          </p>
+        </div>
+      </main>
+    </div>
+    <!-- Top-right Toast -->
+    <div
+      aria-live="polite"
+      class="fixed top-6 right-6 z-50 w-80 max-w-[calc(100vw-3rem)]"
+    >
+      <div
+        id="toast-status"
+        role="status"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-success flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="check-circle-2"
+          class="text-success mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span class="font-body text-body-sm flex-1"
+          >Password changed. Sign in with your new password.</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-status"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      if (window.lucide) lucide.createIcons()
+      document.querySelectorAll("[data-toast-dismiss]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(
+            btn.getAttribute("data-toast-dismiss")
+          )
+          if (el) el.hidden = true
+        })
+      })
+    </script>
+  </body>
+</html>
+
+<!-- 1a. Sign In — Error -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in (Error) — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            Search company policies, handbooks, and technical manuals in one
+            place—with every answer grounded in cited passages.
+          </p>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Sign in
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+            >
+              Enter your work email and password to continue.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-4">
+            <label
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Email</span
+              >
+              <input
+                type="email"
+                value="sarah.chen@company.com"
+                aria-invalid="true"
+                class="bg-light-surface-container-lowest border-light-error text-body-md text-light-on-surface focus:border-light-error focus:ring-light-error w-full rounded border px-3.5 py-2.5 focus:ring-1 focus:outline-none"
+              />
+            </label>
+
+            <label
+              data-component-id="input-field-password"
+              data-component-type="input-field"
+              data-component-variant="password"
+              class="flex flex-col gap-1.5"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Password</span
+                >
+                <a
+                  href="#"
+                  class="font-label text-label-md text-light-primary hover:underline"
+                  >Forgot password?</a
+                >
+              </div>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  value="••••••••"
+                  aria-invalid="true"
+                  class="bg-light-surface-container-lowest border-light-error text-body-md text-light-on-surface focus:border-light-error focus:ring-light-error w-full rounded border py-2.5 pr-10 pl-3.5 focus:ring-1 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  aria-label="Show password"
+                  class="text-light-on-surface-variant hover:text-light-on-surface absolute right-2.5 cursor-pointer"
+                >
+                  <i
+                    data-lucide="eye"
+                    class="h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </div>
+            </label>
+
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded px-4 py-2.5"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Sign in</span
+              >
+            </button>
+          </form>
+
+          <div class="relative flex items-center py-1">
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant px-3"
+              >or</span
+            >
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+          </div>
+
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded border px-4 py-2.5"
+          >
+            <i
+              data-lucide="circle-user"
+              class="text-light-primary h-4 w-4 shrink-0"
+              aria-hidden="true"
+            ></i>
+            <span
+              data-design-text-token="label-lg"
+              class="font-label text-label-lg"
+              >Continue with Google</span
+            >
+          </button>
+
+          <p
+            class="font-body text-body-md text-light-on-surface-variant text-center"
+          >
+            New to AskDocs?
+            <a
+              href="#"
+              class="font-label text-label-lg text-light-primary hover:underline"
+              >Create account</a
+            >
+          </p>
+        </div>
+      </main>
+    </div>
+    <!-- Top-right Toast -->
+    <div
+      aria-live="polite"
+      class="fixed top-6 right-6 z-50 w-80 max-w-[calc(100vw-3rem)]"
+    >
+      <div
+        id="toast-error"
+        role="alert"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-light-error flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="alert-circle"
+          class="text-light-error mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span class="font-body text-body-sm flex-1"
+          >Wrong email or password</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-error"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      if (window.lucide) lucide.createIcons()
+      document.querySelectorAll("[data-toast-dismiss]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(
+            btn.getAttribute("data-toast-dismiss")
+          )
+          if (el) el.hidden = true
+        })
+      })
+    </script>
+  </body>
+</html>
+
+<!-- 1c. Sign In (Mobile 375) -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in (Mobile) — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="flex min-h-[884px] flex-col justify-between px-6 py-8"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <header
+        class="border-light-outline-variant flex flex-col gap-3 border-b pb-6"
+      >
+        <div class="flex items-center gap-2">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Ask your documents. Get answers you can check.
+        </p>
+      </header>
+
+      <main class="my-auto flex flex-col gap-5 py-8">
+        <div>
+          <h1
+            class="font-headline text-display-lg-mobile text-light-on-surface"
+          >
+            Sign in
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Enter your work email and password.
+          </p>
+        </div>
+
+        <form class="flex flex-col gap-4">
+          <label
+            data-component-id="input-field-text"
+            data-component-type="input-field"
+            data-component-variant="text"
+            class="flex flex-col gap-1.5"
+          >
+            <span
+              data-design-text-token="label-md"
+              class="font-label text-label-md text-light-on-surface"
+              >Email</span
+            >
+            <input
+              type="email"
+              placeholder="name@company.com"
+              class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary w-full rounded border px-3.5 py-2.5 focus:ring-1 focus:outline-none"
+            />
+          </label>
+
+          <label
+            data-component-id="input-field-password"
+            data-component-type="input-field"
+            data-component-variant="password"
+            class="flex flex-col gap-1.5"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Password</span
+              >
+              <a
+                href="#"
+                class="font-label text-label-md text-light-primary hover:underline"
+                >Forgot password?</a
+              >
+            </div>
+            <div class="relative flex items-center">
+              <input
+                type="password"
+                value="••••••••••••"
+                class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary w-full rounded border py-2.5 pr-10 pl-3.5 focus:ring-1 focus:outline-none"
+              />
+              <button
+                type="button"
+                aria-label="Show password"
+                class="text-light-on-surface-variant absolute right-2.5 cursor-pointer"
+              >
+                <i
+                  data-lucide="eye"
+                  class="h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+          </label>
+
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="submit"
+            class="bg-light-primary text-light-on-primary mt-1 inline-flex w-full cursor-pointer items-center justify-center rounded px-4 py-2.5"
+          >
+            <span
+              data-design-text-token="label-lg"
+              class="font-label text-label-lg"
+              >Sign in</span
+            >
+          </button>
+        </form>
+
+        <div class="relative flex items-center py-1">
+          <div class="border-light-outline-variant flex-grow border-t"></div>
+          <span
+            class="font-body text-body-sm text-light-on-surface-variant px-3"
+            >or</span
+          >
+          <div class="border-light-outline-variant flex-grow border-t"></div>
+        </div>
+
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded border px-4 py-2.5"
+        >
+          <i
+            data-lucide="circle-user"
+            class="text-light-primary h-4 w-4 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span
+            data-design-text-token="label-lg"
+            class="font-label text-label-lg"
+            >Continue with Google</span
+          >
+        </button>
+      </main>
+
+      <footer class="pt-4 text-center">
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          New to AskDocs?
+          <a
+            href="#"
+            class="font-label text-label-lg text-light-primary hover:underline"
+            >Create account</a
+          >
+        </p>
+      </footer>
+    </div>
+    <script>
+      if (window.lucide) lucide.createIcons()
+    </script>
+  </body>
+</html>
+
+<!-- 1. Sign In -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="grid min-h-[1024px] grid-cols-1 lg:grid-cols-2"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <!-- Left Brand Panel -->
+      <aside
+        class="bg-light-surface-container-low border-light-outline-variant flex flex-col justify-between border-b px-12 py-12 lg:border-r lg:border-b-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            data-lucide="book-open"
+            class="text-light-primary h-6 w-6 shrink-0"
+            aria-hidden="true"
+          ></i>
+          <span class="font-headline text-title-lg text-light-primary"
+            >AskDocs</span
+          >
+        </div>
+
+        <div class="my-auto flex max-w-md flex-col gap-6 py-12">
+          <h1
+            class="font-headline text-display-lg text-light-on-surface text-balance"
+          >
+            Ask your documents. Get answers you can check.
+          </h1>
+          <p
+            class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+          >
+            Search company policies, handbooks, and technical manuals in one
+            place—with every answer grounded in cited passages.
+          </p>
+          <div
+            class="bg-light-surface-container-lowest border-light-outline-variant flex flex-col gap-2 rounded-lg border p-5"
+          >
+            <div class="flex items-center gap-2">
+              <span
+                class="bg-light-primary-tint text-light-on-primary-tint text-mono-sm rounded-sm px-2 py-0.5 font-mono"
+                >1</span
+              >
+              <span class="font-label text-label-md text-light-on-surface"
+                >Parental Leave Policy.pdf</span
+              >
+              <span class="font-body text-body-sm text-light-on-surface-variant"
+                >p. 12</span
+              >
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              &#34;Full-time employees are eligible for up to 16 weeks of paid
+              parental leave...&#34;
+            </p>
+          </div>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Internal knowledge library · Restricted to company staff
+        </p>
+      </aside>
+
+      <!-- Right Form Column -->
+      <main
+        class="bg-light-surface flex items-center justify-center px-8 py-12"
+      >
+        <div class="flex w-full max-w-md flex-col gap-6">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">
+              Sign in
+            </h2>
+            <p
+              class="font-body text-body-md text-light-on-surface-variant mt-1"
+            >
+              Enter your work email and password to continue.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-4">
+            <label
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Email</span
+              >
+              <input
+                type="email"
+                placeholder="name@company.com"
+                class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary w-full rounded border px-3.5 py-2.5 focus:ring-1 focus:outline-none"
+              />
+            </label>
+
+            <label
+              data-component-id="input-field-password"
+              data-component-type="input-field"
+              data-component-variant="password"
+              class="flex flex-col gap-1.5"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Password</span
+                >
+                <a
+                  href="#"
+                  class="font-label text-label-md text-light-primary hover:underline"
+                  >Forgot password?</a
+                >
+              </div>
+              <div class="relative flex items-center">
+                <input
+                  type="password"
+                  value="••••••••••••"
+                  class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary w-full rounded border py-2.5 pr-10 pl-3.5 focus:ring-1 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  aria-label="Show password"
+                  class="text-light-on-surface-variant hover:text-light-on-surface absolute right-2.5 cursor-pointer"
+                >
+                  <i
+                    data-lucide="eye"
+                    class="h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </div>
+            </label>
+
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container duration-state-change mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded px-4 py-2.5 transition-colors"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Sign in</span
+              >
+            </button>
+          </form>
+
+          <div class="relative flex items-center py-1">
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+            <span
+              class="font-body text-body-sm text-light-on-surface-variant px-3"
+              >or</span
+            >
+            <div class="border-light-outline-variant flex-grow border-t"></div>
+          </div>
+
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low duration-state-change inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded border px-4 py-2.5 transition-colors"
+          >
+            <i
+              data-lucide="circle-user"
+              class="text-light-primary h-4 w-4 shrink-0"
+              aria-hidden="true"
+            ></i>
+            <span
+              data-design-text-token="label-lg"
+              class="font-label text-label-lg"
+              >Continue with Google</span
+            >
+          </button>
+
+          <p
+            class="font-body text-body-md text-light-on-surface-variant text-center"
+          >
+            New to AskDocs?
+            <a
+              href="#"
+              class="font-label text-label-lg text-light-primary hover:underline"
+              >Create account</a
+            >
+          </p>
+        </div>
+      </main>
+    </div>
+    <script>
+      if (window.lucide) lucide.createIcons()
+    </script>
+  </body>
+</html>

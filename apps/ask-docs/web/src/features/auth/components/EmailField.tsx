@@ -1,5 +1,5 @@
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 
 export function EmailField({
   value,
@@ -14,11 +14,14 @@ export function EmailField({
 }) {
   return (
     <Field data-invalid={!!error} data-disabled={disabled}>
-      <FieldLabel htmlFor="email">Email</FieldLabel>
+      <FieldLabel htmlFor="email" className="text-xs">
+        Email
+      </FieldLabel>
       <Input
         id="email"
         type="email"
         autoComplete="email"
+        placeholder="name@company.com"
         value={value}
         disabled={disabled}
         aria-invalid={!!error}

@@ -1,6 +1,4 @@
-import { Button } from "@workspace/ui/components/button"
-
-import { useResendCooldown } from "../hooks/useResendCooldown"
+import { useResendCooldown } from "../hooks"
 
 /** "Resend code" with a countdown; the first code was just sent. */
 export function ResendCodeButton({
@@ -14,16 +12,21 @@ export function ResendCodeButton({
     if (await onResend()) restart()
   }
 
+  if (remaining > 0) {
+    const clock = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`
+    return (
+      <span className="text-[13px] text-muted-foreground tabular-nums">
+        Resend code in {clock}
+      </span>
+    )
+  }
   return (
-    <Button
+    <button
       type="button"
-      variant="ghost"
-      size="lg"
-      className="w-full"
-      disabled={remaining > 0}
       onClick={resend}
+      className="cursor-pointer text-xs font-medium text-primary hover:underline"
     >
-      {remaining > 0 ? `Resend code in ${remaining}s` : "Resend code"}
-    </Button>
+      Resend code
+    </button>
   )
 }

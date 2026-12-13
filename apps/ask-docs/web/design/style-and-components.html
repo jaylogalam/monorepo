@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Component Sheet — AskDocs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              success: "#166534",
+              "on-success": "#FFFFFF",
+              "success-container": "#DCFCE7",
+              "on-success-container": "#14532D",
+              warning: "#92400E",
+              "on-warning": "#FFFFFF",
+              "warning-container": "#FEF3C7",
+              "on-warning-container": "#78350F",
+              highlight: "#FEF08A",
+              "on-highlight": "#1A1C1F",
+              "light-primary": "#3B5F7D",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#2D4B65",
+              "light-on-primary-container": "#FFFFFF",
+              "light-primary-tint": "#EBF2F8",
+              "light-on-primary-tint": "#214764",
+              "light-secondary": "#515F74",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#D1E1F9",
+              "light-on-secondary-container": "#1D2B3D",
+              "light-tertiary": "#683D00",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#FFDCBC",
+              "light-on-tertiary-container": "#492900",
+              "light-error": "#984636",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD3",
+              "light-on-error-container": "#792F21",
+              "light-background": "#FAF8F5",
+              "light-on-background": "#1A1C1F",
+              "light-surface": "#FAF8F5",
+              "light-surface-dim": "#E8E4DC",
+              "light-surface-bright": "#FFFFFF",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#F4F1EA",
+              "light-surface-container": "#EDE9E0",
+              "light-surface-container-high": "#E6E1D6",
+              "light-surface-container-highest": "#DFD9CC",
+              "light-on-surface": "#1A1C1F",
+              "light-surface-variant": "#E6E1D6",
+              "light-on-surface-variant": "#4A4E54",
+              "light-outline": "#737780",
+              "light-outline-variant": "#D4CFC4",
+              "light-inverse-surface": "#2F3034",
+              "light-inverse-on-surface": "#F4F1EA",
+              "light-inverse-primary": "#A6CAED",
+              "dark-primary": "#A6CAED",
+              "dark-on-primary": "#06334F",
+              "dark-primary-container": "#3B5F7D",
+              "dark-on-primary-container": "#EBF2F8",
+              "dark-primary-tint": "#182836",
+              "dark-on-primary-tint": "#A6CAED",
+              "dark-secondary": "#B8C8DF",
+              "dark-on-secondary": "#223144",
+              "dark-secondary-container": "#3B4A5E",
+              "dark-on-secondary-container": "#D4E4FC",
+              "dark-tertiary": "#FBBA73",
+              "dark-on-tertiary": "#492900",
+              "dark-tertiary-container": "#6B3F00",
+              "dark-on-tertiary-container": "#FFDCBC",
+              "dark-error": "#FFB4A5",
+              "dark-on-error": "#5C190D",
+              "dark-error-container": "#792F21",
+              "dark-on-error-container": "#FFDAD3",
+              "dark-background": "#111317",
+              "dark-on-background": "#E6E4DF",
+              "dark-surface": "#111317",
+              "dark-surface-dim": "#0C0E11",
+              "dark-surface-bright": "#282A2D",
+              "dark-surface-container-lowest": "#0C0E11",
+              "dark-surface-container-low": "#181A1F",
+              "dark-surface-container": "#1E2025",
+              "dark-surface-container-high": "#25282E",
+              "dark-surface-container-highest": "#2F3238",
+              "dark-on-surface": "#E6E4DF",
+              "dark-surface-variant": "#282A2D",
+              "dark-on-surface-variant": "#B8BCC4",
+              "dark-outline": "#8C919A",
+              "dark-outline-variant": "#32353D",
+              "dark-inverse-surface": "#E6E4DF",
+              "dark-inverse-on-surface": "#1A1C1F",
+              "dark-inverse-primary": "#3B5F7D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "10px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "48px",
+              "page-margin": "32px",
+            },
+            fontFamily: {
+              display: ['"Libre Baskerville"', "sans-serif"],
+              headline: ['"Libre Baskerville"', "sans-serif"],
+              title: ['"PT Sans"', "sans-serif"],
+              body: ['"PT Sans"', "sans-serif"],
+              label: ['"PT Sans"', "sans-serif"],
+              mono: ['"PT Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "16px",
+                { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "13px",
+                { lineHeight: "19px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-lg": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "2px", fontWeight: "400" },
+              ],
+              "mono-sm": [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "200ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      }
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body.bg-light-surface,
+      main.bg-light-surface {
+        background-image:
+          radial-gradient(
+            ellipse 80% 50% at 50% 0%,
+            rgba(59, 95, 125, 0.05),
+            transparent 70%
+          ),
+          radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="mx-auto flex min-h-[1024px] max-w-5xl flex-col px-8 pt-12 pb-28"
+      data-stitch-vh="min-h-[1024px]===min-h-screen"
+    >
+      <header
+        class="flex flex-col justify-between gap-4 pb-8 sm:flex-row sm:items-end"
+      >
+        <div>
+          <div class="mb-3 flex items-center gap-2">
+            <i
+              data-lucide="book-open"
+              class="text-light-primary h-5 w-5 shrink-0"
+              aria-hidden="true"
+            ></i>
+            <span class="font-headline text-title-md text-light-primary"
+              >AskDocs</span
+            >
+            <span class="text-light-outline-variant">/</span>
+            <span
+              class="text-mono-sm text-light-on-surface-variant font-mono tracking-wider uppercase"
+              >UI Specimen</span
+            >
+          </div>
+          <h1 class="font-headline text-display-lg text-light-on-surface">
+            Component Sheet
+          </h1>
+          <p
+            class="font-body text-body-md text-light-on-surface-variant mt-1.5 max-w-2xl"
+          >
+            Core interface primitives for document search, citation
+            verification, and library administration.
+          </p>
+        </div>
+        <div
+          class="text-mono-sm text-light-on-surface-variant border-light-outline-variant bg-light-surface-container-lowest flex shrink-0 items-center gap-2 rounded-sm border px-3 py-1.5 font-mono"
+        >
+          <span>Warm Paper &amp; Steel Blue</span>
+        </div>
+      </header>
+
+      <main class="flex flex-col">
+        <!-- 01 Buttons -->
+        <section
+          class="border-light-outline-variant flex flex-col gap-6 border-t py-8 lg:flex-row lg:items-start lg:gap-12"
+        >
+          <div class="shrink-0 lg:w-60">
+            <span class="text-mono-sm text-light-on-surface-variant font-mono"
+              >01 / ACTIONS</span
+            >
+            <h2 class="font-headline text-title-lg text-light-on-surface mt-1">
+              Buttons
+            </h2>
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant mt-1"
+            >
+              Primary, secondary, quiet text, destructive, and disabled states.
+            </p>
+          </div>
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container duration-state-change inline-flex cursor-pointer items-center justify-center gap-2 rounded px-4 py-2 transition-colors"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Sign in</span
+              >
+            </button>
+            <button
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              type="button"
+              class="bg-light-primary text-light-on-primary hover:bg-light-primary-container duration-state-change inline-flex cursor-pointer items-center justify-center gap-2 rounded px-4 py-2 transition-colors"
+            >
+              <i
+                data-lucide="file-up"
+                class="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              ></i>
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Upload documents</span
+              >
+            </button>
+            <button
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              type="button"
+              class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low duration-state-change inline-flex cursor-pointer items-center justify-center gap-2 rounded border px-4 py-2 transition-colors"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Open</span
+              >
+            </button>
+            <button
+              data-component-id="button-tertiary"
+              data-component-type="button"
+              data-component-variant="tertiary"
+              type="button"
+              class="text-light-primary hover:bg-light-primary-tint duration-state-change inline-flex cursor-pointer items-center justify-center gap-2 rounded px-3 py-2 transition-colors"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Sign out</span
+              >
+            </button>
+            <button
+              data-component-id="button-destructive"
+              data-component-type="button"
+              data-component-variant="destructive"
+              type="button"
+              class="bg-light-error text-light-on-error duration-state-change inline-flex cursor-pointer items-center justify-center gap-2 rounded px-4 py-2 transition-opacity hover:opacity-90"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Delete</span
+              >
+            </button>
+            <button
+              data-component-id="button-primary-disabled"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              disabled
+              class="bg-light-surface-container-high text-light-on-surface-variant inline-flex cursor-not-allowed items-center justify-center gap-2 rounded px-4 py-2 opacity-60"
+            >
+              <span
+                data-design-text-token="label-lg"
+                class="font-label text-label-lg"
+                >Creating account…</span
+              >
+            </button>
+          </div>
+        </section>
+
+        <!-- 02 Inputs -->
+        <section
+          class="border-light-outline-variant flex flex-col gap-6 border-t py-8 lg:flex-row lg:items-start lg:gap-12"
+        >
+          <div class="shrink-0 lg:w-60">
+            <span class="text-mono-sm text-light-on-surface-variant font-mono"
+              >02 / FORMS</span
+            >
+            <h2 class="font-headline text-title-lg text-light-on-surface mt-1">
+              Inputs
+            </h2>
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant mt-1"
+            >
+              Standard text fields and icon-prefixed search filters.
+            </p>
+          </div>
+          <div
+            class="grid max-w-2xl min-w-0 flex-1 grid-cols-1 gap-5 sm:grid-cols-2"
+          >
+            <label
+              data-component-id="input-field-text"
+              data-component-type="input-field"
+              data-component-variant="text"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Work email</span
+              >
+              <input
+                type="email"
+                value="sarah.chen@company.com"
+                class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary w-full rounded border px-3.5 py-2 focus:ring-1 focus:outline-none"
+              />
+            </label>
+            <label
+              data-component-id="input-field-icon"
+              data-component-type="input-field"
+              data-component-variant="with-icon"
+              class="flex flex-col gap-1.5"
+            >
+              <span
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface"
+                >Filter documents</span
+              >
+              <div class="relative flex items-center">
+                <i
+                  data-lucide="search"
+                  class="text-light-on-surface-variant pointer-events-none absolute left-3 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                ></i>
+                <input
+                  type="search"
+                  placeholder="Search by title…"
+                  class="bg-light-surface-container-lowest border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary w-full rounded border py-2 pr-3.5 pl-9 focus:ring-1 focus:outline-none"
+                />
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- 03 Badges -->
+        <section
+          class="border-light-outline-variant flex flex-col gap-6 border-t py-8 lg:flex-row lg:items-start lg:gap-12"
+        >
+          <div class="shrink-0 lg:w-60">
+            <span class="text-mono-sm text-light-on-surface-variant font-mono"
+              >03 / METADATA</span
+            >
+            <h2 class="font-headline text-title-lg text-light-on-surface mt-1">
+              Status &amp; Role Tags
+            </h2>
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant mt-1"
+            >
+              Typographic labels for workspace roles and document indexing
+              state.
+            </p>
+          </div>
+          <div class="flex min-w-0 flex-1 flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-6">
+              <span
+                class="text-mono-sm text-light-on-surface-variant w-16 font-mono"
+                >Roles</span
+              >
+              <span
+                data-component-id="badge-role-admin"
+                data-component-type="badge"
+                data-component-variant="status"
+                class="text-mono-sm text-light-primary font-mono tracking-wider uppercase"
+                >admin</span
+              >
+              <span
+                data-component-id="badge-role-member"
+                data-component-type="badge"
+                data-component-variant="status"
+                class="text-mono-sm text-light-on-surface-variant font-mono tracking-wider uppercase"
+                >member</span
+              >
+            </div>
+            <div class="flex flex-wrap items-center gap-6">
+              <span
+                class="text-mono-sm text-light-on-surface-variant w-16 font-mono"
+                >Indexing</span
+              >
+              <span
+                data-component-id="badge-success"
+                data-component-type="badge"
+                data-component-variant="success"
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-success"
+                >Ready</span
+              >
+              <span
+                data-component-id="badge-warning"
+                data-component-type="badge"
+                data-component-variant="warning"
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-warning tabular-nums"
+                >Indexing 64%</span
+              >
+              <span
+                data-component-id="badge-queued"
+                data-component-type="badge"
+                data-component-variant="status"
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-on-surface-variant"
+                >Queued</span
+              >
+              <span
+                data-component-id="badge-error"
+                data-component-type="badge"
+                data-component-variant="error"
+                data-design-text-token="label-md"
+                class="font-label text-label-md text-light-error"
+                >Failed</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 Citations & Passages -->
+        <section
+          class="border-light-outline-variant flex flex-col gap-6 border-t py-8 lg:flex-row lg:items-start lg:gap-12"
+        >
+          <div class="shrink-0 lg:w-60">
+            <span class="text-mono-sm text-light-on-surface-variant font-mono"
+              >04 / RETRIEVAL</span
+            >
+            <h2 class="font-headline text-title-lg text-light-on-surface mt-1">
+              Citations &amp; Passages
+            </h2>
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant mt-1 text-balance"
+            >
+              Inline source chips and highlighted excerpt cards.
+            </p>
+          </div>
+          <div class="flex min-w-0 flex-1 flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <div
+                data-component-id="chip-with-icon"
+                data-component-type="chip"
+                data-component-variant="with-icon"
+                class="bg-light-surface-container-lowest border-light-outline-variant inline-flex items-center gap-2 rounded border py-1.5 pr-3 pl-2"
+              >
+                <span
+                  class="bg-light-primary-tint text-light-on-primary-tint text-mono-sm inline-flex h-5 w-5 items-center justify-center rounded-sm font-mono"
+                  >1</span
+                >
+                <span
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Parental Leave Policy.pdf</span
+                >
+                <span
+                  data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >p. 12</span
+                >
+                <button
+                  type="button"
+                  class="text-light-primary ml-1 inline-flex cursor-pointer items-center gap-0.5 hover:underline"
+                >
+                  <span
+                    data-design-text-token="label-md"
+                    class="font-label text-label-md"
+                    >Open</span
+                  >
+                </button>
+              </div>
+              <div
+                data-component-id="chip-with-icon"
+                data-component-type="chip"
+                data-component-variant="with-icon"
+                class="bg-light-surface-container-lowest border-light-outline-variant inline-flex items-center gap-2 rounded border py-1.5 pr-3 pl-2"
+              >
+                <span
+                  class="bg-light-primary-tint text-light-on-primary-tint text-mono-sm inline-flex h-5 w-5 items-center justify-center rounded-sm font-mono"
+                  >2</span
+                >
+                <span
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Employee Handbook.docx</span
+                >
+                <span
+                  data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >§ Parental leave</span
+                >
+                <button
+                  type="button"
+                  class="text-light-primary ml-1 inline-flex cursor-pointer items-center gap-0.5 hover:underline"
+                >
+                  <span
+                    data-design-text-token="label-md"
+                    class="font-label text-label-md"
+                    >Open</span
+                  >
+                </button>
+              </div>
+            </div>
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="outlined"
+              class="bg-light-surface-container-lowest border-light-outline-variant flex max-w-2xl flex-col gap-2.5 rounded-md border p-4"
+            >
+              <header class="flex items-center justify-between gap-3">
+                <div class="flex min-w-0 items-center gap-2">
+                  <span
+                    class="bg-light-surface-container text-light-on-surface-variant text-mono-sm rounded-sm px-1.5 py-0.5 font-mono"
+                    >PDF</span
+                  >
+                  <h3
+                    data-design-text-token="title-sm"
+                    class="font-title text-title-sm text-light-on-surface"
+                  >
+                    Parental Leave Policy.pdf
+                  </h3>
+                  <span
+                    data-design-text-token="body-sm"
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >p. 12</span
+                  >
+                </div>
+                <button
+                  type="button"
+                  class="border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-primary-tint cursor-pointer rounded border px-3 py-1"
+                >
+                  <span
+                    data-design-text-token="label-md"
+                    class="font-label text-label-md"
+                    >Open</span
+                  >
+                </button>
+              </header>
+              <p
+                data-design-text-token="body-md"
+                class="font-body text-body-md text-light-on-surface-variant"
+              >
+                Full-time employees are eligible for up to
+                <mark class="bg-highlight text-on-highlight rounded-sm px-1"
+                  >16 weeks of paid parental leave</mark
+                >
+                following the birth or adoption of a child.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 05 Toasts -->
+        <section
+          class="border-light-outline-variant flex flex-col gap-6 border-t py-8 lg:flex-row lg:items-start lg:gap-12"
+        >
+          <div class="shrink-0 lg:w-60">
+            <span class="text-mono-sm text-light-on-surface-variant font-mono"
+              >05 / FEEDBACK</span
+            >
+            <h2 class="font-headline text-title-lg text-light-on-surface mt-1">
+              System Toasts
+            </h2>
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant mt-1 text-balance"
+            >
+              Top-right toast notifications for indexing status, confirmations,
+              limits, and errors.
+            </p>
+          </div>
+          <div class="flex min-w-0 flex-1 flex-col gap-3">
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Displayed as a stacked overlay in the top-right corner. Trigger
+              any variant below or dismiss directly.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                data-toast-trigger="toast-info"
+                class="border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md inline-flex cursor-pointer items-center gap-2 rounded border px-3 py-1.5"
+              >
+                <i
+                  data-lucide="info"
+                  class="text-light-primary h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                ></i>
+                <span>Info toast</span>
+              </button>
+              <button
+                type="button"
+                data-toast-trigger="toast-success"
+                class="border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md inline-flex cursor-pointer items-center gap-2 rounded border px-3 py-1.5"
+              >
+                <i
+                  data-lucide="check-circle-2"
+                  class="text-success h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                ></i>
+                <span>Success toast</span>
+              </button>
+              <button
+                type="button"
+                data-toast-trigger="toast-warning"
+                class="border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md inline-flex cursor-pointer items-center gap-2 rounded border px-3 py-1.5"
+              >
+                <i
+                  data-lucide="alert-triangle"
+                  class="text-warning h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                ></i>
+                <span>Warning toast</span>
+              </button>
+              <button
+                type="button"
+                data-toast-trigger="toast-error"
+                class="border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md inline-flex cursor-pointer items-center gap-2 rounded border px-3 py-1.5"
+              >
+                <i
+                  data-lucide="alert-circle"
+                  class="text-light-error h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                ></i>
+                <span>Error toast</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 Table Row -->
+        <section
+          class="border-light-outline-variant flex flex-col gap-6 border-t py-8 lg:flex-row lg:items-start lg:gap-12"
+        >
+          <div class="shrink-0 lg:w-60">
+            <span class="text-mono-sm text-light-on-surface-variant font-mono"
+              >06 / TABLES</span
+            >
+            <h2 class="font-headline text-title-lg text-light-on-surface mt-1">
+              Document Row
+            </h2>
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant mt-1"
+            >
+              Tabular library row with aligned metadata and row action.
+            </p>
+          </div>
+          <div
+            class="bg-light-surface-container-lowest border-light-outline-variant min-w-0 flex-1 overflow-x-auto rounded-md border"
+          >
+            <table class="w-full border-collapse text-left">
+              <thead
+                class="bg-light-surface-container-low border-light-outline-variant border-b"
+              >
+                <tr>
+                  <th
+                    class="font-label text-label-md text-light-on-surface-variant px-4 py-2.5"
+                  >
+                    Title
+                  </th>
+                  <th
+                    class="font-label text-label-md text-light-on-surface-variant px-4 py-2.5"
+                  >
+                    Type
+                  </th>
+                  <th
+                    class="font-label text-label-md text-light-on-surface-variant px-4 py-2.5"
+                  >
+                    Pages
+                  </th>
+                  <th
+                    class="font-label text-label-md text-light-on-surface-variant px-4 py-2.5"
+                  >
+                    Status
+                  </th>
+                  <th
+                    class="font-label text-label-md text-light-on-surface-variant px-4 py-2.5 text-right"
+                  >
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    class="font-title text-title-sm text-light-on-surface px-4 py-3"
+                  >
+                    Travel Policy.pdf
+                  </td>
+                  <td
+                    class="text-mono-sm text-light-on-surface-variant px-4 py-3 font-mono"
+                  >
+                    PDF
+                  </td>
+                  <td
+                    class="font-body text-body-md text-light-on-surface-variant px-4 py-3 tabular-nums"
+                  >
+                    14
+                  </td>
+                  <td class="font-label text-label-md text-success px-4 py-3">
+                    Ready
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button
+                      type="button"
+                      class="border-light-outline-variant text-light-primary hover:bg-light-primary-tint font-label text-label-md cursor-pointer rounded border px-3 py-1"
+                    >
+                      Open
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 07 Dialog -->
+        <section
+          class="border-light-outline-variant flex flex-col gap-6 border-t py-8 lg:flex-row lg:items-start lg:gap-12"
+        >
+          <div class="shrink-0 lg:w-60">
+            <span class="text-mono-sm text-light-on-surface-variant font-mono"
+              >07 / OVERLAYS</span
+            >
+            <h2 class="font-headline text-title-lg text-light-on-surface mt-1">
+              Confirmation Dialog
+            </h2>
+            <p
+              class="font-body text-body-sm text-light-on-surface-variant mt-1"
+            >
+              Modal confirmation for destructive actions.
+            </p>
+          </div>
+          <div class="max-w-lg min-w-0 flex-1">
+            <div
+              role="alertdialog"
+              class="bg-light-surface-container-lowest border-light-outline-variant flex flex-col gap-3 rounded-md border p-5 shadow-sm"
+            >
+              <h3 class="font-headline text-headline-sm text-light-on-surface">
+                Delete &#34;Travel Policy.pdf&#34;?
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                This document and its indexed passages will be permanently
+                removed.
+              </p>
+              <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button
+                  type="button"
+                  class="border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg cursor-pointer rounded border px-3.5 py-1.5"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  class="bg-light-error text-light-on-error font-label text-label-lg cursor-pointer rounded px-3.5 py-1.5"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Top-right Toast Stack -->
+    <div
+      aria-live="polite"
+      class="fixed top-6 right-6 z-50 flex w-80 max-w-[calc(100vw-3rem)] flex-col gap-2.5"
+    >
+      <div
+        id="toast-info"
+        role="status"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-light-primary flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="info"
+          class="text-light-primary mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span
+          data-design-text-token="body-sm"
+          class="font-body text-body-sm flex-1"
+          >Indexing pauses when no one has this page open.</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-info"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div
+        id="toast-success"
+        role="status"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-success flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="check-circle-2"
+          class="text-success mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span
+          data-design-text-token="body-sm"
+          class="font-body text-body-sm flex-1"
+          >Password changed. Sign in with your new password.</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-success"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div
+        id="toast-warning"
+        role="alert"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-warning flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="alert-triangle"
+          class="text-warning mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span
+          data-design-text-token="body-sm"
+          class="font-body text-body-sm flex-1"
+          >Answers are unavailable until 00:00 PT.</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-warning"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div
+        id="toast-error"
+        role="alert"
+        class="bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant border-l-light-error flex items-start gap-2.5 rounded-md border border-l-4 px-3.5 py-3 shadow-md"
+      >
+        <i
+          data-lucide="alert-circle"
+          class="text-light-error mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        ></i>
+        <span
+          data-design-text-token="body-sm"
+          class="font-body text-body-sm flex-1"
+          >Wrong email or password</span
+        >
+        <button
+          type="button"
+          data-toast-dismiss="toast-error"
+          aria-label="Dismiss notification"
+          class="text-light-on-surface-variant hover:text-light-on-surface shrink-0 cursor-pointer rounded p-0.5"
+        >
+          <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      if (window.lucide) lucide.createIcons()
+      document.querySelectorAll("[data-toast-dismiss]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(
+            btn.getAttribute("data-toast-dismiss")
+          )
+          if (el) el.hidden = true
+        })
+      })
+      document.querySelectorAll("[data-toast-trigger]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(
+            btn.getAttribute("data-toast-trigger")
+          )
+          if (el) el.hidden = false
+        })
+      })
+    </script>
+  </body>
+</html>
