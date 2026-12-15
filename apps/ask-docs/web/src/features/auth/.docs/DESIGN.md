@@ -175,7 +175,7 @@ App-wide pieces live in `src/components/`: `Wordmark`, `PageHeading` (`h1` and d
 
 ## 4.3 API (`features/auth/api/`)
 
-One file per call, named after the function it exports; hooks import them through `api/index.ts` only. Each call returns a `Result`, never throws.
+One file per call, named after the function it exports; hooks import them through `api/index.ts` only. Each call takes one request object, returns its data directly and throws on failure: Neon Auth's raw error, or an `Error` for a failed `GET /me`. Imports are limited to `authClient` from `src/lib/auth.ts` and `../types`.
 
 | File | Calls |
 | --- | --- |
@@ -186,10 +186,9 @@ One file per call, named after the function it exports; hooks import them throug
 | `resetPassword.ts` | Neon Auth `emailOtp.resetPassword` |
 | `signOut.ts` | Neon Auth `signOut` |
 | `getMe.ts` | Server `GET /me`: the member with their role, or refused on a 403 |
-| `toAuthErrorCode.ts` | Shared by the Neon Auth calls: maps a Neon Auth failure to an `AuthErrorCode` (not exported from `index.ts`) |
 | `index.ts` | Re-exports every call |
 
-The Neon Auth calls run through `attempt` from `src/lib/auth.ts`, which turns a returned or thrown Neon Auth error into a `NeonAuthFailure` (also defined there, with `has` and `isNetwork`). `useMember` reads the session straight from `authClient.useSession()` in `src/lib/auth.ts`.
+Mapping a thrown error to an `AuthErrorCode` is left to the callers. `useMember` reads the session straight from `authClient.useSession()` in `src/lib/auth.ts`.
 
 Neon Auth failures map to `AuthErrorCode` by their Better Auth code: `INVALID_EMAIL_OR_PASSWORD` → wrong credentials, `USER_ALREADY_EXISTS` → email taken, `EMAIL_NOT_VERIFIED` → the verify step, `INVALID_OTP` / `OTP_EXPIRED` / `TOO_MANY_ATTEMPTS` → the code errors, a failed fetch → network, anything else → "Something went wrong". Sending a code only ever fails on the network, so the forgot step never reveals which emails have accounts.
 

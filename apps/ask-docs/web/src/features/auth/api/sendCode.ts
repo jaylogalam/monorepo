@@ -1,19 +1,17 @@
-import { attempt, authClient, isNetwork } from "@/lib/auth"
+import { authClient } from "@/lib/auth"
 
-import type { CodePurpose, Result } from "../types"
+interface SendCodeRequest {
+  email: string
+  purpose: "email-verification" | "forget-password"
+}
 
 /**
- * Asks Neon Auth to email a code. Succeeds for every email unless the network
- * fails, so the form never reveals which emails have accounts.
+ * Asks Neon Auth to email a code. Ignores Neon Auth's own error so the form
+ * never reveals which emails have accounts; network failures throw.
  */
-export async function sendCode(
-  email: string,
-  purpose: CodePurpose
-): Promise<Result> {
-  const failure = await attempt(() =>
-    authClient.emailOtp.sendVerificationOtp({ email, type: purpose })
-  )
-  return failure && isNetwork(failure)
-    ? { ok: false, code: "network" }
-    : { ok: true, data: undefined }
+export async function sendCode({
+  email,
+  purpose,
+}: SendCodeRequest): Promise<void> {
+  await authClient.emailOtp.sendVerificationOtp({ email, type: purpose })
 }

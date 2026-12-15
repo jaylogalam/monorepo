@@ -1,18 +1,22 @@
-import { attempt, authClient } from "@/lib/auth"
+import { authClient } from "@/lib/auth"
 
-import { toAuthErrorCode } from "./toAuthErrorCode"
-import type { Result } from "../types"
-
-/** Sets a new password with the emailed reset code. */
-export async function resetPassword(
-  email: string,
-  code: string,
+interface ResetPasswordRequest {
+  email: string
+  code: string
   password: string
-): Promise<Result> {
-  const failure = await attempt(() =>
-    authClient.emailOtp.resetPassword({ email, otp: code, password })
-  )
-  return failure
-    ? { ok: false, code: toAuthErrorCode(failure) }
-    : { ok: true, data: undefined }
+}
+
+/** Sets a new password with the emailed reset code. Throws Neon Auth's error. */
+export async function resetPassword({
+  email,
+  code,
+  password,
+}: ResetPasswordRequest): Promise<void> {
+  const { error } = await authClient.emailOtp.resetPassword({
+    email,
+    otp: code,
+    password,
+  })
+
+  if (error) throw error
 }

@@ -1,18 +1,22 @@
-import { attempt, authClient } from "@/lib/auth"
+import { authClient } from "@/lib/auth"
 
-import { toAuthErrorCode } from "./toAuthErrorCode"
-import type { Result } from "../types"
+interface SignUpRequest {
+  name: string
+  email: string
+  password: string
+}
 
-/** Creates a Neon Auth account; Neon Auth emails a verification code. */
-export async function signUp(email: string, password: string): Promise<Result> {
-  const failure = await attempt(() =>
-    authClient.signUp.email({
-      email,
-      password,
-      name: email.split("@")[0] ?? email,
-    })
-  )
-  return failure
-    ? { ok: false, code: toAuthErrorCode(failure) }
-    : { ok: true, data: undefined }
+/** Creates a Neon Auth account; Neon Auth emails a verification code. Throws Neon Auth's error. */
+export async function signUp({
+  name,
+  email,
+  password,
+}: SignUpRequest): Promise<void> {
+  const { error } = await authClient.signUp.email({
+    email,
+    password,
+    name: name ? name : email.split("@")[0],
+  })
+
+  if (error) throw error
 }
