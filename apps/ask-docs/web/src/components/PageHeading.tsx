@@ -3,15 +3,17 @@ import { useEffect, useRef, type ReactNode } from "react"
 /** Page `h1` and description; takes focus when the page opens. */
 export function PageHeading({
   title,
+  autoFocus = true,
   children,
 }: {
   title: string
+  autoFocus?: boolean
   children?: ReactNode
 }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    ref.current?.focus()
-  }, [])
+    if (autoFocus) ref.current?.focus()
+  }, [autoFocus])
 
   return (
     <header className="flex flex-col gap-1">

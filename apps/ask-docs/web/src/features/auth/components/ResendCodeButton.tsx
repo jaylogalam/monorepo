@@ -1,32 +1,62 @@
-import { useResendCooldown } from "../hooks"
+import { useEffect, useState } from "react"
 
-/** "Resend code" with a countdown; the first code was just sent. */
+type ResendCodeButtonProps = {
+  onResend: () => Promise<boolean>
+  initialSeconds?: number
+  disabled?: boolean
+}
+
+function formatCountdown(seconds: number): string {
+  const mins = Math.floor(seconds / 60)
+  const secs = seconds % 60
+  return `${mins}:${secs.toString().padStart(2, "0")}`
+}
+
 export function ResendCodeButton({
   onResend,
-}: {
-  onResend: () => Promise<boolean>
-}) {
-  const { remaining, restart } = useResendCooldown(30)
+  initialSeconds = 60,
+  disabled,
+}: ResendCodeButtonProps) {
+  const [remaining, setRemaining] = useState(initialSeconds)
+  const [sending, setSending] = useState(false)
 
-  async function resend() {
-    if (await onResend()) restart()
+  const isCounting = remaining > 0
+
+  useEffect(() => {
+    if (!isCounting) return
+    const timer = setInterval(() => {
+      setRemaining((prev) => (prev > 1 ? prev - 1 : 0))
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [isCounting])
+
+  async function handleClick() {
+    if (sending || remaining > 0 || disabled) return
+    setSending(true)
+    try {
+      const ok = await onResend()
+      if (ok) setRemaining(initialSeconds)
+    } finally {
+      setSending(false)
+    }
   }
 
   if (remaining > 0) {
-    const clock = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`
     return (
-      <span className="text-[13px] text-muted-foreground tabular-nums">
-        Resend code in {clock}
+      <span className="text-sm text-muted-foreground tabular-nums">
+        Resend code in {formatCountdown(remaining)}
       </span>
     )
   }
+
   return (
     <button
       type="button"
-      onClick={resend}
-      className="cursor-pointer text-xs font-medium text-primary hover:underline"
+      disabled={sending || disabled}
+      onClick={handleClick}
+      className="cursor-pointer text-sm font-medium text-primary hover:underline disabled:cursor-not-allowed disabled:opacity-50"
     >
-      Resend code
+      {sending ? "Sending…" : "Resend code"}
     </button>
   )
 }

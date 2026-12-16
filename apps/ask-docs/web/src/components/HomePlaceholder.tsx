@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { useNavigate } from "react-router"
 import { LogOutIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -9,6 +10,7 @@ import { useSignOut, type SessionUser } from "@/features/auth"
 /** Stands in at `/` for a signed-in member until the Ask page exists. */
 export function HomePlaceholder({ user }: { user: SessionUser }) {
   const signOut = useSignOut()
+  const navigate = useNavigate()
 
   useEffect(() => {
     document.title = "AskDocs"
@@ -18,7 +20,15 @@ export function HomePlaceholder({ user }: { user: SessionUser }) {
     <div className="flex flex-1 flex-col">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-card px-6 py-3">
         <Wordmark />
-        <Button variant="outline" size="sm" onClick={signOut}>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() =>
+            signOut.mutate(undefined, {
+              onSuccess: () => navigate("/sign-in"),
+            })
+          }
+        >
           <LogOutIcon aria-hidden="true" />
           Sign out
         </Button>

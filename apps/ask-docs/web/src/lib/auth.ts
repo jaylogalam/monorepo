@@ -29,47 +29,71 @@ export const authClient = createAuthClient(import.meta.env.VITE_NEON_AUTH_URL, {
   }),
 }) as ReactBetterAuthClient & Plugins
 
-/** Short-lived JWT the server checks against Neon Auth's JWKS. */
-export async function getJwt(): Promise<string | null> {
-  // Neon Auth replaces `session.token` with the JWT it receives in the
-  // `set-auth-jwt` header; `authClient.token()` returns the session, not a JWT.
-  const { data } = await authClient.getSession()
-  return data?.session.token ?? null
-}
+const REFRESH_BUFFER_MS = 30_000
+const FALLBACK_TTL_MS = 60_000
 
-/**
- * A Neon Auth failure. Calls either return it as `error` or throw it; thrown
- * errors carry the normalized code in `code` and the raw Better Auth body in
- * `error`.
- */
-export type NeonAuthFailure = {
-  code?: string
-  message?: string
-  error?: { code?: string }
-}
+let cachedToken: string | null = null
+let cachedExpiresAtMs = 0
+let inFlightJwt: Promise<string | null> | null = null
 
-/** Runs a Neon Auth call and returns its failure, or null when it worked. */
-export async function attempt(
-  call: () => Promise<{ error: unknown }>
-): Promise<NeonAuthFailure | null> {
+function readJwtExpiryMs(token: string): number {
+  const payloadSegment = token.split(".")[1]
+  if (!payloadSegment) return Date.now() + FALLBACK_TTL_MS
+
   try {
-    const { error } = await call()
-    return (error as NeonAuthFailure | null) ?? null
-  } catch (error) {
-    return error as NeonAuthFailure
+    const base64 = payloadSegment.replace(/-/g, "+").replace(/_/g, "/")
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=")
+    const payload = JSON.parse(atob(padded)) as { exp?: unknown }
+    if (typeof payload.exp === "number" && Number.isFinite(payload.exp)) {
+      return payload.exp * 1000
+    }
+  } catch {
+    // Fall back to a short in-memory TTL if the token payload cannot be decoded.
   }
+
+  return Date.now() + FALLBACK_TTL_MS
 }
 
-/** True when the failure carries one of `codes`, normalized or raw. */
-export function has(failure: NeonAuthFailure, ...codes: string[]) {
-  return [failure.code, failure.error?.code].some(
-    (code) => code !== undefined && codes.includes(code.toUpperCase())
-  )
+export function clearJwtCache(): void {
+  cachedToken = null
+  cachedExpiresAtMs = 0
 }
 
-/** True when the request never reached Neon Auth. */
-export function isNetwork(failure: NeonAuthFailure) {
-  return (
-    failure instanceof TypeError || /fetch|network/i.test(failure.message ?? "")
-  )
+/** Short-lived JWT cached in memory until 30s before its `exp` claim. */
+export async function getJwt(options?: {
+  forceRefresh?: boolean
+}): Promise<string | null> {
+  if (
+    !options?.forceRefresh &&
+    cachedToken &&
+    Date.now() < cachedExpiresAtMs - REFRESH_BUFFER_MS
+  ) {
+    return cachedToken
+  }
+
+  if (inFlightJwt && !options?.forceRefresh) {
+    return inFlightJwt
+  }
+
+  const request = (async () => {
+    // Neon Auth replaces `session.token` with the JWT from `set-auth-jwt`.
+    const { data } = await authClient.getSession()
+    const token = data?.session.token ?? null
+    if (token) {
+      cachedToken = token
+      cachedExpiresAtMs = readJwtExpiryMs(token)
+    } else {
+      clearJwtCache()
+    }
+    return token
+  })()
+
+  inFlightJwt = request
+  try {
+    return await request
+  } finally {
+    if (inFlightJwt === request) {
+      inFlightJwt = null
+    }
+  }
 }

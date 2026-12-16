@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react"
 
-import { authClient, getJwt } from "@/lib/auth"
+import { authClient, clearJwtCache, getJwt } from "@/lib/auth"
 
 const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, "")
 const WAKE_AFTER_MS = 3_000
@@ -52,8 +52,8 @@ export async function apiRequest<T>(
   path: string,
   init: RequestInit = {}
 ): Promise<T> {
-  const send = async () => {
-    const token = await getJwt()
+  const send = async (forceRefresh = false) => {
+    const token = await getJwt({ forceRefresh })
     const headers = new Headers(init.headers)
     if (token) headers.set("Authorization", `Bearer ${token}`)
     return fetch(`${API_URL}${path}`, { ...init, headers })
@@ -78,7 +78,21 @@ export async function apiRequest<T>(
   }
 
   if (response.status === 401) {
+    clearJwtCache()
+    const refreshed = await getJwt({ forceRefresh: true })
+    if (refreshed) {
+      response = await send()
+    }
+  }
+
+  if (response.status === 401) {
+    clearJwtCache()
     await authClient.signOut()
+    try {
+      sessionStorage.removeItem("askdocs:pending-auth-email")
+    } catch {
+      // Ignore storage access errors in restricted browser contexts.
+    }
     window.location.assign("/sign-in")
     throw new ApiError(401, "Sign in again")
   }

@@ -1,52 +1,102 @@
-import { useState, type FormEvent } from "react"
-
-import { FieldGroup } from "@/components/ui/field"
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { Link, useNavigate } from "react-router"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { toast } from "sonner"
 
 import { PageHeading } from "@/components/PageHeading"
-
-import { AuthLayout } from "../components/AuthLayout"
-import { AuthPrompt } from "../components/AuthSwitchLink"
-import { EmailField } from "../components/EmailField"
-import { FormAlert, Toasts } from "../components/FormAlert"
-import { SubmitButton } from "../components/SubmitButton"
-import { useForgotPassword } from "../hooks"
+import { Button } from "@/components/ui/button"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
+import { sendPasswordResetCode } from "@/features/auth/api/auth-actions"
+import { savePendingEmail } from "@/features/auth/api/pending-email"
+import {
+  forgotPasswordSchema,
+  type ForgotPasswordValues,
+} from "@/features/auth/api/schemas"
+import { AuthLayout } from "@/features/auth/components/AuthLayout"
 
 export function ForgotPasswordPage() {
-  const auth = useForgotPassword()
-  const [email, setEmail] = useState("")
-  const [error, setError] = useState<string>()
+  const navigate = useNavigate()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ForgotPasswordValues>({
+    resolver: zodResolver(forgotPasswordSchema),
+    defaultValues: { email: "" },
+  })
 
-  function onSubmit(event: FormEvent) {
-    event.preventDefault()
-    const next = email.includes("@") ? undefined : "Enter your email address"
-    setError(next)
-    if (!next) auth.sendResetCode(email)
+  useEffect(() => {
+    document.title = "Forgot password — AskDocs"
+  }, [])
+
+  async function onSubmit(values: ForgotPasswordValues) {
+    const result = await sendPasswordResetCode(values.email)
+    if (result.ok) {
+      savePendingEmail(values.email)
+      void navigate("/reset", {
+        state: { email: values.email, codeSent: true },
+      })
+      return
+    }
+    toast.error(result.error.message, { id: "forgot-error" })
   }
 
-  const formError = auth.formError
-
   return (
-    <AuthLayout
-      title="Forgot password"
-      description="We'll send a 6-digit reset code to your work email so you can choose a new password."
-    >
+    <AuthLayout description="We'll send a 6-digit reset code to your work email so you can choose a new password.">
       <PageHeading title="Forgot password?">
-        Enter your work email and we'll send you a reset code.
+        Enter your work email and we&apos;ll send you a reset code.
       </PageHeading>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <Toasts>
-          {formError && <FormAlert variant="error">{formError}</FormAlert>}
-        </Toasts>
-        <FieldGroup>
-          <EmailField value={email} onChange={setEmail} error={error} />
-        </FieldGroup>
-        <SubmitButton busy={auth.busy} busyLabel="Sending code…">
-          Send code
-        </SubmitButton>
+
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+        className="flex flex-col gap-4"
+      >
+        <Field
+          data-invalid={Boolean(errors.email) || undefined}
+          className="gap-1.5"
+        >
+          <FieldLabel htmlFor="forgot-email">Email</FieldLabel>
+          <Input
+            id="forgot-email"
+            type="email"
+            autoComplete="email"
+            placeholder="name@company.com"
+            disabled={isSubmitting}
+            aria-invalid={Boolean(errors.email) || undefined}
+            {...register("email")}
+          />
+          {errors.email && <FieldError>{errors.email.message}</FieldError>}
+        </Field>
+
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="mt-2 h-10 w-full"
+        >
+          {isSubmitting ? (
+            <>
+              <Spinner />
+              <span>Sending code…</span>
+            </>
+          ) : (
+            "Send code"
+          )}
+        </Button>
       </form>
-      <AuthPrompt prompt="Remembered your password?" to="/sign-in">
-        Back to sign in
-      </AuthPrompt>
+
+      <p className="text-center text-sm text-muted-foreground">
+        Remembered your password?{" "}
+        <Link
+          to="/sign-in"
+          className="font-medium text-primary hover:underline"
+        >
+          Back to sign in
+        </Link>
+      </p>
     </AuthLayout>
   )
 }

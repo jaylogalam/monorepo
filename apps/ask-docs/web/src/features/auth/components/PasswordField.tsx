@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react"
+import { useState, type ComponentProps, type ReactNode } from "react"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 
 import {
@@ -14,69 +14,71 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 
-export function PasswordField({
-  value,
-  onChange,
-  error,
-  label = "Password",
-  autoComplete,
-  showRule,
-  labelAside,
-}: {
-  value: string
-  onChange: (value: string) => void
+type PasswordFieldProps = Omit<ComponentProps<"input">, "type" | "id"> & {
+  id: string
+  label: string
+  invalid?: boolean
   error?: string
-  label?: string
-  autoComplete: "current-password" | "new-password"
-  /** Show the length rule as helper text (sign-up and reset). */
-  showRule?: boolean
-  /** Sits opposite the label (the sign-in "Forgot password?" link). */
-  labelAside?: ReactNode
-}) {
+  helperText?: string
+  labelAction?: ReactNode
+}
+
+export function PasswordField({
+  id,
+  label,
+  disabled,
+  invalid,
+  error,
+  helperText,
+  labelAction,
+  ...inputProps
+}: PasswordFieldProps) {
   const [visible, setVisible] = useState(false)
-  const rule = showRule && !error
-  const describedBy = error
-    ? "password-error"
-    : rule
-      ? "password-rule"
-      : undefined
+  const hasError = Boolean(invalid || error)
+  const helperId = helperText ? `${id}-helper` : undefined
+  const errorId = error ? `${id}-error` : undefined
+  const describedBy =
+    [helperId, errorId].filter(Boolean).join(" ") || undefined
 
   return (
-    <Field data-invalid={!!error}>
-      <div className="flex items-center justify-between">
-        <FieldLabel htmlFor="password" className="text-xs">
-          {label}
-        </FieldLabel>
-        {labelAside}
+    <Field data-invalid={hasError || undefined} className="gap-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <FieldLabel htmlFor={id}>{label}</FieldLabel>
+        {labelAction}
       </div>
-      <InputGroup>
+
+      <InputGroup data-disabled={disabled || undefined}>
         <InputGroupInput
-          id="password"
+          id={id}
           type={visible ? "text" : "password"}
-          autoComplete={autoComplete}
-          value={value}
-          maxLength={128}
-          aria-invalid={!!error}
+          disabled={disabled}
+          aria-invalid={hasError || undefined}
           aria-describedby={describedBy}
-          onChange={(e) => onChange(e.target.value)}
+          {...inputProps}
         />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
-            size="icon-sm"
+            size="icon-xs"
+            disabled={disabled}
             aria-label={visible ? "Hide password" : "Show password"}
             aria-pressed={visible}
-            onClick={() => setVisible((v) => !v)}
+            onClick={() => setVisible((prev) => !prev)}
           >
-            {visible ? <EyeOffIcon /> : <EyeIcon />}
+            {visible ? (
+              <EyeOffIcon aria-hidden="true" />
+            ) : (
+              <EyeIcon aria-hidden="true" />
+            )}
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-      {rule && (
-        <FieldDescription id="password-rule">
-          At least 8 characters
+
+      {helperText && (
+        <FieldDescription id={helperId} className="text-xs">
+          {helperText}
         </FieldDescription>
       )}
-      {error && <FieldError id="password-error">{error}</FieldError>}
+      {error && <FieldError id={errorId}>{error}</FieldError>}
     </Field>
   )
 }

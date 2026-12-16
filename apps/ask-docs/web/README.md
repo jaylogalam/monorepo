@@ -10,7 +10,7 @@ cp .env.example .env    # VITE_API_URL and VITE_NEON_AUTH_URL (the dev branch)
 
 ## Commands
 
-Run from the repo root with `pnpm --filter ask-docs-web <script>`: `dev` (port 5173), `build`, `lint`, `typecheck`.
+Run from the repo root with `pnpm --filter ask-docs-web <script>`: `dev` (port 5173), `build`, `lint`, `typecheck`, `test:e2e` (headless Playwright), `test:e2e:ui` (interactive Playwright UI).
 
 Add shadcn components with `pnpm dlx shadcn@latest add <name> -c apps/ask-docs/web`; they land in `src/components/ui/`. Check that the `cn` import points to `@/lib/utils`: the CLI may write `from "cn"` instead.
 

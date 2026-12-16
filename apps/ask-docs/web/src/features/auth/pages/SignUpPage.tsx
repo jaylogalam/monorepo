@@ -1,78 +1,109 @@
-import { useState, type FormEvent } from "react"
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { Link, useNavigate } from "react-router"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { toast } from "sonner"
 
-import { FieldGroup } from "@/components/ui/field"
-
-import { Divider } from "@/components/Divider"
 import { PageHeading } from "@/components/PageHeading"
-
-import { AuthLayout } from "../components/AuthLayout"
-import { AuthPrompt } from "../components/AuthSwitchLink"
-import { EmailField } from "../components/EmailField"
-import { FormAlert, Toasts } from "../components/FormAlert"
-import { GoogleButton } from "../components/GoogleButton"
-import { PasswordField } from "../components/PasswordField"
-import { SubmitButton } from "../components/SubmitButton"
-import { useSignUp } from "../hooks"
+import { Button } from "@/components/ui/button"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
+import { signUpWithPassword } from "@/features/auth/api/auth-actions"
+import { savePendingEmail } from "@/features/auth/api/pending-email"
+import { signUpSchema, type SignUpValues } from "@/features/auth/api/schemas"
+import { AuthLayout } from "@/features/auth/components/AuthLayout"
+import { PasswordField } from "@/features/auth/components/PasswordField"
 
 export function SignUpPage() {
-  const auth = useSignUp()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>(
-    {}
-  )
+  const navigate = useNavigate()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<SignUpValues>({
+    resolver: zodResolver(signUpSchema),
+    defaultValues: { email: "", password: "" },
+  })
 
-  function onSubmit(event: FormEvent) {
-    event.preventDefault()
-    const next = {
-      email: email.includes("@") ? undefined : "Enter your email address",
-      password: password.length >= 8 ? undefined : "At least 8 characters",
+  useEffect(() => {
+    document.title = "Create account — AskDocs"
+  }, [])
+
+  async function onSubmit(values: SignUpValues) {
+    const result = await signUpWithPassword(values.email, values.password)
+    if (result.ok) {
+      savePendingEmail(values.email)
+      void navigate("/verify", { state: { email: values.email } })
+      return
     }
-    setErrors(next)
-    if (next.email || next.password) return
-    auth.signUp(email, password)
+    toast.error(result.error.message, { id: "sign-up-error" })
   }
 
-  const formError = auth.formError
-  const taken = auth.error === "email-taken"
-
   return (
-    <AuthLayout
-      title="Create account"
-      description="Create your account using your allowlisted company email to search handbooks, policies, and guides."
-    >
+    <AuthLayout description="Create your account using your allowlisted company email to search handbooks, policies, and guides.">
       <PageHeading title="Create account">
         Sign up with your work email address.
       </PageHeading>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <Toasts>
-          {formError && <FormAlert variant="error">{formError}</FormAlert>}
-        </Toasts>
-        <FieldGroup>
-          <EmailField
-            value={email}
-            onChange={setEmail}
-            error={
-              taken ? "An account with this email already exists" : errors.email
-            }
+
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+        className="flex flex-col gap-4"
+      >
+        <Field
+          data-invalid={Boolean(errors.email) || undefined}
+          className="gap-1.5"
+        >
+          <FieldLabel htmlFor="sign-up-email">Email</FieldLabel>
+          <Input
+            id="sign-up-email"
+            type="email"
+            autoComplete="email"
+            placeholder="name@company.com"
+            disabled={isSubmitting}
+            aria-invalid={Boolean(errors.email) || undefined}
+            {...register("email")}
           />
-          <PasswordField
-            value={password}
-            onChange={setPassword}
-            error={errors.password}
-            autoComplete="new-password"
-            showRule
-          />
-        </FieldGroup>
-        <SubmitButton busy={auth.busy} busyLabel="Creating account…">
-          Create account
-        </SubmitButton>
+          {errors.email && <FieldError>{errors.email.message}</FieldError>}
+        </Field>
+
+        <PasswordField
+          id="sign-up-password"
+          label="Password"
+          autoComplete="new-password"
+          placeholder="Create a password"
+          helperText="At least 8 characters"
+          disabled={isSubmitting}
+          error={errors.password?.message}
+          {...register("password")}
+        />
+
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="mt-2 h-10 w-full"
+        >
+          {isSubmitting ? (
+            <>
+              <Spinner />
+              <span>Creating account…</span>
+            </>
+          ) : (
+            "Create account"
+          )}
+        </Button>
       </form>
-      <Divider />
-      <GoogleButton />
-      <AuthPrompt prompt="Already have an account?" to="/sign-in">
-        Sign in
-      </AuthPrompt>
+
+      <p className="text-center text-sm text-muted-foreground">
+        Already have an account?{" "}
+        <Link
+          to="/sign-in"
+          className="font-medium text-primary hover:underline"
+        >
+          Sign in
+        </Link>
+      </p>
     </AuthLayout>
   )
 }

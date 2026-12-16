@@ -40,7 +40,7 @@
 | Answer streaming | Server-Sent Events (Q18) |
 | Hosting | Vercel (web), Render free web service (server) (Constraints 5, Q8) |
 | Local services | Docker Compose: `pgvector/pgvector`, MinIO (Q15) |
-| Checks | oxlint, `tsc` (web); Ruff, mypy, pytest (server); GitHub Actions (Q16) |
+| Checks | oxlint, `tsc`, Playwright (web); Ruff, mypy, pytest (server); GitHub Actions (Q16) |
 
 Library versions live in `web/package.json` and `server/pyproject.toml`.
 

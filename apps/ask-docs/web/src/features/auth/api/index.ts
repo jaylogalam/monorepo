@@ -1,7 +1,0 @@
-export { getMe } from "./getMe"
-export { resetPassword } from "./resetPassword"
-export { sendCode } from "./sendCode"
-export { signIn } from "./signIn"
-export { signOut } from "./signOut"
-export { signUp } from "./signUp"
-export { verifyEmail } from "./verifyEmail"
