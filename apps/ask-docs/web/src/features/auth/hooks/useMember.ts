@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 
 import { authClient } from "@/lib/auth"
 
@@ -9,28 +9,18 @@ import type { MemberState } from "../types"
 export function useMember(): MemberState {
   const { data: session, isPending } = authClient.useSession()
   const userId = session?.user.id
-  const email = session?.user.email ?? ""
-  const [me, setMe] = useState<{ userId: string; state: MemberState }>()
-
-  useEffect(() => {
-    if (!userId) return
-    let current = true
-    getMe().then((result): void => {
-      if (!current) return
-      const state: MemberState = !result.ok
-        ? { status: "error" }
-        : result.data.kind === "refused"
-          ? { status: "refused", email }
-          : { status: "member", user: result.data.user }
-      setMe({ userId, state })
-    })
-    return () => {
-      current = false
-    }
-  }, [userId, email])
+  const me = useQuery({
+    queryKey: ["me", userId],
+    queryFn: getMe,
+    enabled: !!userId,
+    retry: false,
+  })
 
   if (isPending) return { status: "loading" }
   if (!userId) return { status: "signed-out" }
-  if (me?.userId !== userId) return { status: "loading" }
-  return me.state
+  if (me.isError) return { status: "error" }
+  if (!me.data) return { status: "loading" }
+  if (me.data.kind === "refused")
+    return { status: "refused", email: session.user.email }
+  return { status: "member", user: me.data.user }
 }

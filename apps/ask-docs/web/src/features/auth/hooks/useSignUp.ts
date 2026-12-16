@@ -1,23 +1,18 @@
-import { useNavigate } from "react-router"
+import { useMutation } from "@tanstack/react-query"
 
-import * as api from "../api"
-import { rememberPassword } from "./signInFlow"
-import { useAuthRequest } from "./useAuthRequest"
+import { signUp } from "../api"
+import { rememberPassword } from "./useSignIn"
 
-/** Sign-up form: creates the account, then goes to the code step. */
+/** Creates the account and remembers the password for the verify step. */
 export function useSignUp() {
-  const request = useAuthRequest()
-  const navigate = useNavigate()
-  return {
-    ...request,
-    signUp: (email: string, password: string) =>
-      request.run(
-        async () => {
-          const result = await api.signUp(email, password)
-          if (result.ok) rememberPassword(email, password)
-          return result
-        },
-        () => navigate(`/verify?email=${encodeURIComponent(email)}`)
-      ),
-  }
+  return useMutation({
+    mutationFn: async (request: {
+      name: string
+      email: string
+      password: string
+    }) => {
+      await signUp(request)
+      rememberPassword(request.email, request.password)
+    },
+  })
 }

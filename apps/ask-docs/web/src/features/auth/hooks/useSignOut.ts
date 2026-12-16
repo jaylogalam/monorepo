@@ -1,14 +1,14 @@
-import { useNavigate } from "react-router"
+import { useMutation } from "@tanstack/react-query"
 
-import * as api from "../api"
-import { clearRememberedPassword } from "./signInFlow"
+import { signOut } from "../api"
+import { clearRememberedPassword } from "./useSignIn"
 
-/** Signs out of Neon Auth and returns to sign-in. */
+/** Signs out of Neon Auth and forgets the remembered password. */
 export function useSignOut() {
-  const navigate = useNavigate()
-  return async () => {
-    clearRememberedPassword()
-    await api.signOut()
-    navigate("/sign-in")
-  }
+  return useMutation({
+    mutationFn: async () => {
+      clearRememberedPassword()
+      await signOut()
+    },
+  })
 }

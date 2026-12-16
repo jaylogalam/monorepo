@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react"
-import { Navigate, useSearchParams } from "react-router"
+import { Navigate, useNavigate, useSearchParams } from "react-router"
 
 import { FieldGroup } from "@/components/ui/field"
 
@@ -12,11 +12,13 @@ import { FormAlert, Toasts } from "../components/FormAlert"
 import { PasswordField } from "../components/PasswordField"
 import { ResendCodeButton } from "../components/ResendCodeButton"
 import { SubmitButton } from "../components/SubmitButton"
-import { useResetPassword } from "../hooks"
+import { describeAuthError, useResetPassword, useSendCode } from "../hooks"
 
 export function ResetPasswordPage() {
   const email = useSearchParams()[0].get("email")
-  const auth = useResetPassword()
+  const resetPassword = useResetPassword()
+  const sendCode = useSendCode()
+  const navigate = useNavigate()
   const [code, setCode] = useState("")
   const [password, setPassword] = useState("")
   const [errors, setErrors] = useState<{ code?: string; password?: string }>({})
@@ -31,9 +33,29 @@ export function ResetPasswordPage() {
     }
     setErrors(next)
     if (next.code || next.password) return
-    auth.resetPassword(email!, code, password)
+    sendCode.reset()
+    resetPassword.mutate(
+      { email: email!, code, password },
+      {
+        onSuccess: () =>
+          navigate(`/sign-in?email=${encodeURIComponent(email!)}`, {
+            state: { notice: "password-changed" },
+          }),
+      }
+    )
   }
 
+  async function resend(): Promise<boolean> {
+    resetPassword.reset()
+    try {
+      await sendCode.mutateAsync({ email: email!, purpose: "forget-password" })
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  const auth = describeAuthError(resetPassword.error ?? sendCode.error)
   const locked = auth.error === "too-many-tries"
   const codeError = auth.codeError || errors.code
   const formError = auth.formError
@@ -68,7 +90,7 @@ export function ResetPasswordPage() {
           />
         </FieldGroup>
         <SubmitButton
-          busy={auth.busy}
+          busy={resetPassword.isPending}
           busyLabel="Changing password…"
           disabled={locked}
         >
@@ -76,7 +98,7 @@ export function ResetPasswordPage() {
         </SubmitButton>
       </form>
       <div className="flex items-center justify-between pt-1">
-        <ResendCodeButton onResend={() => auth.resendCode(email)} />
+        <ResendCodeButton onResend={resend} />
         <AuthSwitchLink to="/sign-in">Back to sign in</AuthSwitchLink>
       </div>
     </AuthLayout>

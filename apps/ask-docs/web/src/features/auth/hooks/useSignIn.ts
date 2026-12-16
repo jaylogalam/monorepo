@@ -1,17 +1,40 @@
-import { signInAndCheck } from "./signInFlow"
-import { useAuthRequest } from "./useAuthRequest"
-import { useFinishSignIn } from "./useFinishSignIn"
+import { useMutation } from "@tanstack/react-query"
 
-/** Sign-in form: Neon Auth, then the allowlist; navigates to the outcome. */
+import { getMe, signIn } from "../api"
+import type { SignInOutcome } from "../types"
+
+/**
+ * The password from sign-up or an unverified sign-in, kept in memory only, so
+ * the verify step can sign in without asking for it again.
+ */
+let pending: { email: string; password: string } | null = null
+
+export function rememberPassword(email: string, password: string) {
+  pending = { email, password }
+}
+
+export function clearRememberedPassword() {
+  pending = null
+}
+
+export function rememberedPasswordFor(email: string) {
+  return pending?.email === email ? pending.password : undefined
+}
+
+/** Neon Auth sign-in, then `GET /me` for the allowlist. */
 export function useSignIn() {
-  const request = useAuthRequest()
-  const finishSignIn = useFinishSignIn()
-  return {
-    ...request,
-    signIn: (email: string, password: string) =>
-      request.run(
-        () => signInAndCheck(email, password),
-        (outcome) => finishSignIn(email, outcome)
-      ),
-  }
+  return useMutation({
+    mutationFn: async (request: {
+      email: string
+      password: string
+    }): Promise<SignInOutcome> => {
+      if ((await signIn(request)) === "unverified") {
+        rememberPassword(request.email, request.password)
+        return { kind: "unverified" }
+      }
+      clearRememberedPassword()
+      const me = await getMe()
+      return { kind: me.kind === "member" ? "signed-in" : "refused" }
+    },
+  })
 }

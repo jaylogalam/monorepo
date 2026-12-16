@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react"
+import { useNavigate } from "react-router"
 
 import { FieldGroup } from "@/components/ui/field"
 
@@ -12,10 +13,11 @@ import { FormAlert, Toasts } from "../components/FormAlert"
 import { GoogleButton } from "../components/GoogleButton"
 import { PasswordField } from "../components/PasswordField"
 import { SubmitButton } from "../components/SubmitButton"
-import { useSignUp } from "../hooks"
+import { describeAuthError, useSignUp } from "../hooks"
 
 export function SignUpPage() {
-  const auth = useSignUp()
+  const signUp = useSignUp()
+  const navigate = useNavigate()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
@@ -30,11 +32,16 @@ export function SignUpPage() {
     }
     setErrors(next)
     if (next.email || next.password) return
-    auth.signUp(email, password)
+    signUp.mutate(
+      { name: "", email, password },
+      {
+        onSuccess: () => navigate(`/verify?email=${encodeURIComponent(email)}`),
+      }
+    )
   }
 
-  const formError = auth.formError
-  const taken = auth.error === "email-taken"
+  const { error, formError } = describeAuthError(signUp.error)
+  const taken = error === "email-taken"
 
   return (
     <AuthLayout
@@ -64,7 +71,7 @@ export function SignUpPage() {
             showRule
           />
         </FieldGroup>
-        <SubmitButton busy={auth.busy} busyLabel="Creating account…">
+        <SubmitButton busy={signUp.isPending} busyLabel="Creating account…">
           Create account
         </SubmitButton>
       </form>

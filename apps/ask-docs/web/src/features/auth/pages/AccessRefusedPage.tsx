@@ -1,5 +1,5 @@
 import { LogOutIcon } from "lucide-react"
-import { useSearchParams } from "react-router"
+import { useNavigate, useSearchParams } from "react-router"
 
 import { Button } from "@/components/ui/button"
 
@@ -10,6 +10,7 @@ import { useSignOut } from "../hooks"
 
 export function AccessRefusedPage() {
   const signOut = useSignOut()
+  const navigate = useNavigate()
   const email = useSearchParams()[0].get("email")
   return (
     <AuthLayout
@@ -34,7 +35,11 @@ export function AccessRefusedPage() {
             variant="outline"
             size="lg"
             className="bg-card dark:bg-card"
-            onClick={signOut}
+            onClick={() =>
+              signOut.mutate(undefined, {
+                onSuccess: () => navigate("/sign-in"),
+              })
+            }
           >
             <LogOutIcon aria-hidden="true" />
             Sign out

@@ -13,10 +13,11 @@ import { FormAlert, Toasts } from "../components/FormAlert"
 import { GoogleButton } from "../components/GoogleButton"
 import { PasswordField } from "../components/PasswordField"
 import { SubmitButton } from "../components/SubmitButton"
-import { useSignIn } from "../hooks"
+import { describeAuthError, useFinishSignIn, useSignIn } from "../hooks"
 
 export function SignInPage() {
-  const auth = useSignIn()
+  const signIn = useSignIn()
+  const finishSignIn = useFinishSignIn()
   const [params] = useSearchParams()
   const location = useLocation()
   const [email, setEmail] = useState(params.get("email") ?? "")
@@ -40,10 +41,13 @@ export function SignInPage() {
     }
     setErrors(next)
     if (next.email || next.password) return
-    auth.signIn(email, password)
+    signIn.mutate(
+      { email, password },
+      { onSuccess: (outcome) => finishSignIn(email, outcome) }
+    )
   }
 
-  const formError = auth.formError
+  const { formError } = describeAuthError(signIn.error)
 
   return (
     <AuthLayout
@@ -72,7 +76,7 @@ export function SignInPage() {
             }
           />
         </FieldGroup>
-        <SubmitButton busy={auth.busy} busyLabel="Signing in…">
+        <SubmitButton busy={signIn.isPending} busyLabel="Signing in…">
           Sign in
         </SubmitButton>
       </form>

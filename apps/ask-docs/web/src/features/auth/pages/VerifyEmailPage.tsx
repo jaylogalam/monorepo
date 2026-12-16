@@ -11,12 +11,19 @@ import { CodeField } from "../components/CodeField"
 import { FormAlert, Toasts } from "../components/FormAlert"
 import { ResendCodeButton } from "../components/ResendCodeButton"
 import { SubmitButton } from "../components/SubmitButton"
-import { useVerifyEmail } from "../hooks"
+import {
+  describeAuthError,
+  useFinishSignIn,
+  useSendCode,
+  useVerifyEmail,
+} from "../hooks"
 
 export function VerifyEmailPage() {
   const email = useSearchParams()[0].get("email")
   const location = useLocation()
-  const auth = useVerifyEmail()
+  const verifyEmail = useVerifyEmail()
+  const sendCode = useSendCode()
+  const finishSignIn = useFinishSignIn()
   const [code, setCode] = useState("")
   const [missing, setMissing] = useState<string>()
 
@@ -29,9 +36,27 @@ export function VerifyEmailPage() {
       return
     }
     setMissing(undefined)
-    auth.verify(email!, code)
+    sendCode.reset()
+    verifyEmail.mutate(
+      { email: email!, code },
+      { onSuccess: (outcome) => finishSignIn(email!, outcome) }
+    )
   }
 
+  async function resend(): Promise<boolean> {
+    verifyEmail.reset()
+    try {
+      await sendCode.mutateAsync({
+        email: email!,
+        purpose: "email-verification",
+      })
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  const auth = describeAuthError(verifyEmail.error ?? sendCode.error)
   const locked = auth.error === "too-many-tries"
   const codeError = auth.codeError || missing
   const formError = auth.formError
@@ -62,12 +87,16 @@ export function VerifyEmailPage() {
             disabled={locked}
           />
         </FieldGroup>
-        <SubmitButton busy={auth.busy} busyLabel="Verifying…" disabled={locked}>
+        <SubmitButton
+          busy={verifyEmail.isPending}
+          busyLabel="Verifying…"
+          disabled={locked}
+        >
           Verify
         </SubmitButton>
       </form>
       <div className="flex items-center justify-between pt-1">
-        <ResendCodeButton onResend={() => auth.resendCode(email)} />
+        <ResendCodeButton onResend={resend} />
         <AuthSwitchLink to="/sign-in">Use a different email</AuthSwitchLink>
       </div>
     </AuthLayout>

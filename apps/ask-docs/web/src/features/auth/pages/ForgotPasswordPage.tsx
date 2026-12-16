@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react"
+import { useNavigate } from "react-router"
 
 import { FieldGroup } from "@/components/ui/field"
 
@@ -9,10 +10,11 @@ import { AuthPrompt } from "../components/AuthSwitchLink"
 import { EmailField } from "../components/EmailField"
 import { FormAlert, Toasts } from "../components/FormAlert"
 import { SubmitButton } from "../components/SubmitButton"
-import { useForgotPassword } from "../hooks"
+import { describeAuthError, useSendCode } from "../hooks"
 
 export function ForgotPasswordPage() {
-  const auth = useForgotPassword()
+  const sendCode = useSendCode()
+  const navigate = useNavigate()
   const [email, setEmail] = useState("")
   const [error, setError] = useState<string>()
 
@@ -20,10 +22,17 @@ export function ForgotPasswordPage() {
     event.preventDefault()
     const next = email.includes("@") ? undefined : "Enter your email address"
     setError(next)
-    if (!next) auth.sendResetCode(email)
+    if (!next)
+      sendCode.mutate(
+        { email, purpose: "forget-password" },
+        {
+          onSuccess: () =>
+            navigate(`/reset?email=${encodeURIComponent(email)}`),
+        }
+      )
   }
 
-  const formError = auth.formError
+  const { formError } = describeAuthError(sendCode.error)
 
   return (
     <AuthLayout
@@ -40,7 +49,7 @@ export function ForgotPasswordPage() {
         <FieldGroup>
           <EmailField value={email} onChange={setEmail} error={error} />
         </FieldGroup>
-        <SubmitButton busy={auth.busy} busyLabel="Sending code…">
+        <SubmitButton busy={sendCode.isPending} busyLabel="Sending code…">
           Send code
         </SubmitButton>
       </form>
