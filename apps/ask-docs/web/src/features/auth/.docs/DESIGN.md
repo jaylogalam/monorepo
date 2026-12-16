@@ -45,7 +45,7 @@ features/auth/
 
 Warm paper (`--background`), slate-blue ink (`--primary`), and Libre Baskerville serif headings with PT Sans body and PT Mono OTP slots. Desktop (`lg:grid-cols-2`) pairs a muted paper brand panel on the left with a centered form column (`max-w-md`) over a faint dot grid (`.auth-dots`) on the right; smaller screens switch to a compact mobile wordmark header.
 
-Form validation errors render inline below each control (`FieldError`). Server and Neon Auth outcomes render via `sonner` in top-right left-accent toast cards (`error`, `warning`, `info`, `success`) matching `web/design/auth-pages.html`.
+Form validation errors render inline below each control (`FieldError`). Server and Neon Auth outcomes render via `sonner` in top-right left-accent toast cards (`error`, `warning`, `info`, `success`).
 
 Each route moves initial keyboard focus to its sole `<h1>` via `PageHeading`, except `/verify`, where `PageHeading` sets `autoFocus={false}` so `OtpCodeField` receives initial focus.
 

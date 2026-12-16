@@ -15,7 +15,7 @@ This is specifically for code implementations and changes. Edit files and code o
 Before every commit:
 
 1. Review all changes thoroughly: read the full diff of what you are about to commit, and check that it is correct, complete, and only touches the project's files.
-2. Update the project's docs to match the changes, following section 4, plus the READMEs (where files live, how to run things). Update docs only at this point, never in the middle of the work.
+2. Update the project's docs to match the changes. Update docs only at this point, never in the middle of the work.
 3. Commit only after both steps are done.
 
 # Rules
