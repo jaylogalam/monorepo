@@ -1,0 +1,33 @@
+import { existsSync } from "node:fs"
+import { defineConfig } from "@playwright/test"
+
+const hasEnvFile = existsSync(new URL("./.env", import.meta.url))
+
+function currentEnv(): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(process.env).filter(
+      (entry): entry is [string, string] => typeof entry[1] === "string"
+    )
+  )
+}
+
+export default defineConfig({
+  testDir: "./e2e",
+  use: {
+    baseURL: "http://localhost:5173",
+    trace: "on-first-retry",
+  },
+  webServer: {
+    command: "pnpm dev --port 5173 --strictPort",
+    url: "http://localhost:5173",
+    reuseExistingServer: !process.env.CI,
+    env: hasEnvFile
+      ? undefined
+      : {
+          ...currentEnv(),
+          VITE_API_URL: process.env.VITE_API_URL ?? "http://localhost:8000",
+          VITE_NEON_AUTH_URL:
+            process.env.VITE_NEON_AUTH_URL ?? "https://auth.example.test",
+        },
+  },
+})

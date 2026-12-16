@@ -4,11 +4,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from ask_docs.api import health, me
-from ask_docs.config import Settings, get_settings
-from ask_docs.db import make_engine, make_sessionmaker
-from ask_docs.logging import configure_logging, request_log_middleware
-from ask_docs.members import seed_admins
+from ask_docs.auth.router import router as auth_router
+from ask_docs.auth.service import seed_admins
+from ask_docs.core.config import Settings, get_settings
+from ask_docs.core.db import make_engine, make_sessionmaker
+from ask_docs.core.errors import register_exception_handlers
+from ask_docs.core.logging import RequestObservabilityMiddleware, configure_logging
+from ask_docs.health.router import router as health_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -28,16 +30,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(lifespan=lifespan)
     app.dependency_overrides[get_settings] = lambda: settings
+    register_exception_handlers(app)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.web_origin],
         allow_methods=["GET", "POST", "PUT", "DELETE"],
-        allow_headers=["Authorization"],
+        allow_headers=["Authorization", "Content-Type"],
+        expose_headers=["X-Request-ID"],
         allow_credentials=False,
+        max_age=600,
     )
-    app.middleware("http")(request_log_middleware)
-    app.include_router(health.router)
-    app.include_router(me.router)
+    app.add_middleware(RequestObservabilityMiddleware)
+    app.include_router(health_router)
+    app.include_router(auth_router)
     return app
 
 

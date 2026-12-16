@@ -3,7 +3,7 @@ import uuid
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from sqlalchemy import create_engine, text
 
-from ask_docs.config import get_settings
+from ask_docs.core.config import get_settings
 from tests.conftest import WEB_ORIGIN, ClientFactory, TokenFactory
 
 

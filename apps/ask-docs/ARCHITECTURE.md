@@ -5,7 +5,7 @@
 | ID | Decision | Choice | Reason | Date |
 | --- | --- | --- | --- | --- |
 | Q1 | Server language | FastAPI (Python, uv). | Python has the strongest PDF and DOCX parsing libraries. | 2026-12-09 |
-| Q2 | Web stack | React, Vite, Tailwind, `@workspace/ui`. | The monorepo's template and the developer's defaults. | 2026-12-09 |
+| Q2 | Web stack | React, Vite, Tailwind, shadcn/ui components installed in `web/src/components/ui/`. | The monorepo's template and the developer's defaults; the components live in the app, not the shared `@workspace/ui`, so AskDocs keeps its own look. | 2026-12-13 |
 | Q3 | Database and vectors | Neon Postgres with pgvector. | One free database holds documents, vectors, and full-text search. | 2026-12-09 |
 | Q4 | Embeddings | Gemini embedding API. | Free batched quota covers indexing and keeps the server small. | 2026-12-09 |
 | Q5 | Answer model | Gemini Flash-Lite with Groq fallback. | The only free setup that covers 200 questions a day. | 2026-12-09 |
@@ -28,7 +28,7 @@
 
 | Layer | Choice |
 | --- | --- |
-| Web | React, TypeScript, Vite, Tailwind, `@workspace/ui` (Constraints 4, Q2) |
+| Web | React, TypeScript, Vite, Tailwind, shadcn/ui in the app (Constraints 4, Q2) |
 | Server | FastAPI on Python with uv (Constraints 4, Q1) |
 | Database access | SQLAlchemy, Alembic, psycopg (Q1) |
 | Database | Neon Postgres with pgvector (Constraints 5, Q3) |
@@ -40,7 +40,7 @@
 | Answer streaming | Server-Sent Events (Q18) |
 | Hosting | Vercel (web), Render free web service (server) (Constraints 5, Q8) |
 | Local services | Docker Compose: `pgvector/pgvector`, MinIO (Q15) |
-| Checks | oxlint, `tsc` (web); Ruff, mypy, pytest (server); GitHub Actions (Q16) |
+| Checks | oxlint, `tsc`, Playwright (web); Ruff, mypy, pytest (server); GitHub Actions (Q16) |
 
 Library versions live in `web/package.json` and `server/pyproject.toml`.
 

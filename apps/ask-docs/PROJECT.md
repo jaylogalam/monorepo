@@ -20,14 +20,14 @@
 
 | ID | Status | Notes |
 | --- | --- | --- |
-| FR-1 | in progress | Email and password done; Google sign-in blocked by Q21. |
-| FR-2 to FR-3 | done | Admin sign-in checked in production; the refusal is covered by server tests and is a manual check in production (3.2). |
+| FR-1 | in progress | Email and password screens in `web/src/features/auth/` (React Hook Form + Zod + Sonner) call Neon Auth and are covered by mocked Playwright smoke tests (`test:e2e`). Live production sign-up through the code step not yet checked (3.2). Google sign-in blocked by Q21. |
+| FR-2 to FR-3 | in progress | Server auth & allowlist refactored into `server/src/ask_docs/auth/` + `core/` (atomic first-sign-in linking, bulk `seed_admins`, 503 outage handling; 16 pytest cases passing). Web app sends `403` from `GET /me` to "Ask an admin for access" and shows the role at `/`; not yet checked in production (3.2). |
 | FR-4 to FR-24 | not started |  |
 | FR-25 | not started | Blocked by Q19. |
 | FR-26 to FR-27 | not started |  |
-| FR-28 | done | Banner timing after idle not yet watched in production (3.2). |
+| FR-28 | in progress | The banner is rendered app-wide from `useServerWaking`; timing after idle not yet watched in production (3.2). |
 | FR-29 | not started |  |
-| FR-30 | not started | Auth prototype screens designed in `web/src/features/auth/DESIGN.md`. |
+| FR-30 | in progress | Forgot and reset use RHF + Zod + Neon Auth email OTP (`auth-actions.ts`), verified in mocked Playwright smoke test for `/forgot` → `/reset`. Live password reset and P26 end-to-end verification in production not yet checked. |
 | NFR-1 to NFR-3 | not started |  |
 | NFR-4 | done | Measured wake-up in production after idle: 38 s (one sample, under the 90 s limit). |
 | NFR-5 | not started |  |

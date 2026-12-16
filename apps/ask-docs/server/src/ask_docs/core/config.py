@@ -22,6 +22,13 @@ class Settings(BaseSettings):
             return [e.strip().lower() for e in value.split(",") if e.strip()]
         return value
 
+    @field_validator("neon_auth_url", "web_origin", mode="before")
+    @classmethod
+    def _strip_trailing_slash(cls, value: object) -> object:
+        if isinstance(value, str):
+            return value.rstrip("/")
+        return value
+
 
 @lru_cache
 def get_settings() -> Settings:

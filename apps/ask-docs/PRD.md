@@ -82,7 +82,7 @@ Deferred to a later release:
 1. Cost: only free tiers of services and APIs; no account holds a payment card.
 2. Data: documents must be non-confidential, because free model providers may use submitted content for training.
 3. Location: users are outside the EEA, the UK, and Switzerland, where Gemini's terms require its paid plan.
-4. Stack: the web app uses React, Vite, and `@workspace/ui` in this monorepo; the server uses FastAPI (Python, uv).
+4. Stack: the web app uses React, Vite, and shadcn/ui in this monorepo; the server uses FastAPI (Python, uv).
 5. Services: Neon (Postgres with pgvector, Auth, Object Storage), Render (server), Vercel (web app), Gemini and Groq APIs.
 6. Hosting: the server sleeps after 15 minutes without requests and takes about 1 minute to wake.
 
