@@ -40,7 +40,7 @@
 | Answer streaming | Server-Sent Events (Q18) |
 | Hosting | Vercel (web), Render free web service (server) (Constraints 5, Q8) |
 | Local services | Docker Compose: `pgvector/pgvector`, MinIO (Q15) |
-| Checks | oxlint, `tsc`, Playwright (web); Ruff, mypy, pytest (server); GitHub Actions (Q16) |
+| Checks | oxlint, `tsc`, Vitest, Playwright (web); Ruff, mypy, pytest (server); GitHub Actions (Q16) |
 
 Library versions live in `web/package.json` and `server/pyproject.toml`.
 
@@ -63,7 +63,7 @@ Requests flow from the browser to the server; the server alone calls the databas
 - **Web app:** a static React app on Vercel that signs in through Neon Auth and calls the server with the session JWT.
 - **Neon Auth:** stores users and sessions in the `neon_auth` schema and publishes the JWKS the server checks tokens against.
 - **Server:** a FastAPI app on Render that serves the API, runs the indexing worker in the same process, and enforces access and quotas.
-- **Postgres + pgvector:** holds documents, chunks with their vectors and full-text index, indexing jobs, members, and usage counts.
+- **Postgres + pgvector:** holds documents, chunks with their vectors and full-text index, indexing jobs, members, conversations, messages, and usage counts.
 - **Object Storage:** holds the original uploaded files, read through short-lived signed links.
 - **Gemini embeddings:** turns chunks and questions into vectors.
 - **Gemini Flash-Lite and Groq:** write answers from passages; Groq is used only when Gemini is rate limited or failing.
@@ -74,7 +74,7 @@ Requests flow from the browser to the server; the server alone calls the databas
 | --- | --- |
 | Upload size, 20 MB per file | 413 with "Files must be 20 MB or smaller". |
 | Library size, 1,000 documents | 409 with "The library is full (1,000 documents)". |
-| Member answers, 30 a day | Passages with "Daily question limit reached; resets at 00:00 PT". |
+| Member answers, 30 a day | Passages with "Daily question limit reached; resets at 00:00 PT" (applies per user — member and admin — and counts calls to the answer LLM). |
 | Gemini Flash-Lite, 500 requests a day and 15 a minute | Falls back to Groq. |
 | Groq, 100 requests a day and 10 a minute | Passages with "Answers are unavailable until 00:00 PT". |
 | Gemini embeddings, 1,000 requests a day and 100 a minute | Search uses full text only; indexing waits for the reset. Whether a 100-text batch counts as one request or 100 is measured in P12. |
