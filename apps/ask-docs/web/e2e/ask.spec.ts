@@ -112,6 +112,19 @@ async function mockAuth(
       body: "[]",
     })
   )
+  await page.route("**/documents", (route) => {
+    if (route.request().resourceType() === "document") return route.continue()
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        documents: [],
+        total: 0,
+        max_documents: 1000,
+        active_indexing: false,
+      }),
+    })
+  })
 }
 
 test("8. Ask — Empty State (Desktop), role-aware nav, and account menu", async ({
@@ -165,12 +178,16 @@ test("8. Ask — Empty State (Desktop), role-aware nav, and account menu", async
   await page.keyboard.press("Escape")
   await expect(page.getByRole("menu")).toHaveCount(0)
 
-  // Non-admin visiting /members redirects back to /, while /documents shows placeholder.
+  // Non-admin visiting /members redirects back to /, while /documents shows the Documents page.
   await page.goto("/members")
   await expect(page).toHaveURL(/\/$/)
   await nav.getByRole("link", { name: "Documents" }).click()
-  await expect(page.getByRole("heading", { name: "Documents" })).toBeVisible()
-  await expect(page.getByText("Coming soon.")).toBeVisible()
+  await expect(
+    page.getByRole("heading", { name: "Documents", exact: true })
+  ).toBeVisible()
+  await expect(
+    page.getByRole("heading", { name: "No documents yet" })
+  ).toBeVisible()
 })
 
 test("admin sees Members and Usage nav links and can open them", async ({
