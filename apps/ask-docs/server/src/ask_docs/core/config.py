@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     s3_secret_access_key: str = ""
     s3_region: str = "auto"
     s3_presign_ttl_seconds: int = 300
+    max_upload_bytes: int = 20 * 1024 * 1024
+    max_documents: int = 1000
+    embed_batch_size: int = 50
 
     @field_validator("admin_emails", mode="before")
     @classmethod

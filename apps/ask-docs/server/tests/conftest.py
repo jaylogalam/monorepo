@@ -45,7 +45,10 @@ def clean_members() -> Iterator[None]:
     engine = create_engine(get_settings().database_url_unpooled)
     with engine.begin() as conn:
         conn.execute(
-            text("TRUNCATE messages, conversations, usage, chunks, documents, members CASCADE")
+            text(
+                "TRUNCATE messages, conversations, usage, chunks, "
+                "indexing_jobs, documents, members CASCADE"
+            )
         )
     engine.dispose()
     yield
@@ -59,6 +62,8 @@ def client(private_key: Ed25519PrivateKey) -> ClientFactory:
     async def start(
         admin_emails: list[str] | None = None,
         overrides: dict[Any, Callable[..., Any]] | None = None,
+        settings_overrides: dict[str, Any] | None = None,
+        run_worker: bool = True,
     ) -> AsyncIterator[AsyncClient]:
         base = get_settings().model_dump()
         base.update(
@@ -66,11 +71,15 @@ def client(private_key: Ed25519PrivateKey) -> ClientFactory:
             web_origin=WEB_ORIGIN,
             admin_emails=admin_emails or [],
         )
+        if settings_overrides:
+            base.update(settings_overrides)
         app = create_app(Settings(**base))
         app.dependency_overrides[get_key_source] = lambda: FakeKeys(private_key)
         if overrides:
             app.dependency_overrides.update(overrides)
         async with app.router.lifespan_context(app):
+            if not run_worker:
+                await app.state.indexing_worker.stop()
             transport = ASGITransport(app=app)
             async with AsyncClient(transport=transport, base_url="http://test") as c:
                 yield c

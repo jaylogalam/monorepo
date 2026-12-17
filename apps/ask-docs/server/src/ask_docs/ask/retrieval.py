@@ -24,7 +24,7 @@ _FTS_SQL = f"""
     SELECT {_COLUMNS},
            ts_rank_cd(c.fts, q.strict) * 2 + ts_rank_cd(c.fts, q.loose) AS score
     FROM chunks c JOIN documents d ON d.id = c.document_id, q
-    WHERE d.status = 'ready' AND c.fts @@ q.loose
+    WHERE d.status = 'ready' AND c.is_active AND c.fts @@ q.loose
     ORDER BY score DESC, c.id
     LIMIT :limit
 """
@@ -32,7 +32,7 @@ _FTS_SQL = f"""
 _VECTOR_SQL = f"""
     SELECT {_COLUMNS}, 1 - (c.embedding <=> CAST(:vec AS vector)) AS score
     FROM chunks c JOIN documents d ON d.id = c.document_id
-    WHERE d.status = 'ready' AND c.embedding IS NOT NULL
+    WHERE d.status = 'ready' AND c.is_active AND c.embedding IS NOT NULL
     ORDER BY c.embedding <=> CAST(:vec AS vector), c.id
     LIMIT :limit
 """

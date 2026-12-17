@@ -22,6 +22,10 @@ The sign-in, sign-up, verification, password reset, and refusal screens live in 
 
 ## Ask
 
-The Ask workspace lives in `src/features/ask/` at `/` inside `AppShell` (role-aware top navigation with `Ask` and `Documents` for members plus `Members` and `Usage` for admins; unbuilt pages show a placeholder). It supports SSE answer streaming, inline citations and document "Open" links (`#page=N` for PDFs), a conversation history drawer (`/?c=<id>`), Vitest unit tests (`src/features/ask/__tests__/`), and Playwright state tests (`e2e/ask.spec.ts`).
+The Ask workspace lives in `src/features/ask/` at `/` inside `AppShell` (role-aware top navigation with `Ask` and `Documents` for members plus `Members` and `Usage` for admins; `Members` and `Usage` currently show a placeholder). It supports SSE answer streaming, inline citations and document "Open" links (`#page=N` for PDFs), a conversation history drawer (`/?c=<id>`), Vitest unit tests (`src/features/ask/__tests__/`), and Playwright state tests (`e2e/ask.spec.ts`).
+
+## Documents
+
+The Documents workspace lives in `src/features/documents/` at `/documents` inside `AppShell`. Members can view, filter, and open ready documents; admins also see upload (multi-file XHR progress and validation), single-file replacement, retry for failed indexing, delete confirmation, active-indexing polling, and the FR-17 indexing notice toast. Covered by Vitest unit tests (`src/features/documents/__tests__/`) and Playwright state tests (`e2e/documents.spec.ts`).
 
 The whole look (Tailwind setup, design tokens, fonts, radii, and the overrides that restyle the shadcn components) is in `src/styles/globals.css`; the visual spec is in `DESIGN.md` §2.

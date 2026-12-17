@@ -24,6 +24,12 @@ class FakeEmbedder:
             raise self.error
         return self.vector
 
+    async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        self.texts.extend(texts)
+        if self.error:
+            raise self.error
+        return [list(self.vector) for _ in texts]
+
 
 @dataclass
 class AnswerCall:
@@ -57,8 +63,24 @@ class FakeAnswerer:
 class FakeStorage:
     def __init__(self, fail: bool = False) -> None:
         self.fail = fail
+        self.objects: dict[str, bytes] = {}
 
     def presigned_get_url(self, storage_key: str) -> str:
         if self.fail:
             raise RuntimeError("storage down")
         return f"https://files.example.test/{storage_key}?sig=1"
+
+    def put_bytes(self, storage_key: str, data: bytes, content_type: str) -> None:
+        if self.fail:
+            raise RuntimeError("storage down")
+        self.objects[storage_key] = data
+
+    def get_bytes(self, storage_key: str) -> bytes:
+        if self.fail:
+            raise RuntimeError("storage down")
+        return self.objects[storage_key]
+
+    def delete_object(self, storage_key: str) -> None:
+        if self.fail:
+            raise RuntimeError("storage down")
+        self.objects.pop(storage_key, None)

@@ -10,5 +10,31 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  rustfs:
+    image: rustfs/rustfs:latest
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: rustfsadmin
+      RUSTFS_SECRET_KEY: rustfsadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - rustfsdata:/data
+
+  rustfs-init:
+    image: rustfs/rc:latest
+    depends_on:
+      - rustfs
+    entrypoint: >
+      /bin/sh -c "
+      until rc alias set local http://rustfs:9000 rustfsadmin rustfsadmin; do sleep 1; done;
+      rc mb --ignore-existing local/ask-docs;
+      "
+
 volumes:
   pgdata:
+  rustfsdata:

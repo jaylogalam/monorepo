@@ -24,9 +24,9 @@ You need Docker, [uv](https://docs.astral.sh/uv/), pnpm, and the Neon Auth URL o
 
 After the one-time setup in steps 2 and 3 (env files and migrations), `pnpm dev ask-docs` from the repo root starts the database, the server, and the web app together. The steps below run each part on its own.
 
-### 1. Start the database
+### 1. Start local services
 
-From `apps/ask-docs/`, start Postgres (with pgvector) on port 5432:
+From `apps/ask-docs/`, start Postgres (with pgvector) on port 5432 and RustFS on port 9000 (console on port 9001, `ask-docs` bucket auto-created):
 
 ```bash
 docker compose up -d
@@ -34,12 +34,12 @@ docker compose up -d
 
 ### 2. Start the server
 
-Copy `server/.env.example` to `server/.env`. The database URLs already point at the local Postgres; fill in:
+Copy `server/.env.example` to `server/.env`. The database and RustFS S3 URLs already point at the local services; fill in:
 
 - `NEON_AUTH_URL`: the Neon Auth URL of the `dev` branch.
 - `ADMIN_EMAILS`: your email, so you sign in as an admin.
 
-`GEMINI_API_KEY`, `GROQ_API_KEY`, and `S3_*` are optional locally; without provider keys, exact-word search still works.
+`GEMINI_API_KEY` and `GROQ_API_KEY` are optional locally; without provider keys, exact-word search and FTS-only document indexing still work.
 
 Then create the tables and start the server on http://localhost:8000:
 
