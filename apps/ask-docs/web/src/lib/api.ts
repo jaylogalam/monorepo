@@ -118,3 +118,67 @@ export async function apiRequest<T>(
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
 }
+
+function sendXhrUpload(
+  path: string,
+  formData: FormData,
+  token: string | null,
+  onProgress: (pct: number) => void
+): Promise<{ status: number; text: string }> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open("POST", `${API_URL}${path}`)
+    if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`)
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.total > 0) {
+        onProgress(Math.min(99, Math.round((event.loaded / event.total) * 100)))
+      }
+    }
+    xhr.onload = () =>
+      resolve({ status: xhr.status, text: xhr.responseText ?? "" })
+    xhr.onerror = () => reject(new Error("Upload failed"))
+    xhr.send(formData)
+  })
+}
+
+/** Multipart upload with upload-progress callback and 401 refresh handling. */
+export async function apiUpload<T>(
+  path: string,
+  formData: FormData,
+  onProgress: (pct: number) => void
+): Promise<T> {
+  let token = await getJwt()
+  let result = await sendXhrUpload(path, formData, token, onProgress)
+  if (result.status === 401) {
+    clearJwtCache()
+    token = await getJwt({ forceRefresh: true })
+    if (token) {
+      result = await sendXhrUpload(path, formData, token, onProgress)
+    }
+  }
+  if (result.status === 401) {
+    clearJwtCache()
+    await authClient.signOut()
+    try {
+      sessionStorage.removeItem("askdocs:pending-auth-email")
+    } catch {
+      // Ignore storage access errors in restricted browser contexts.
+    }
+    window.location.assign("/sign-in")
+    throw new ApiError(401, "Sign in again")
+  }
+  let parsed: unknown = {}
+  if (result.text) {
+    try {
+      parsed = JSON.parse(result.text)
+    } catch {
+      parsed = {}
+    }
+  }
+  if (result.status < 200 || result.status >= 300) {
+    const detail = (parsed as { detail?: string }).detail
+    throw new ApiError(result.status, detail ?? "Upload failed")
+  }
+  onProgress(100)
+  return parsed as T
+}

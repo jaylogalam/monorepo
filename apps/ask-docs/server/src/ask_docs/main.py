@@ -13,6 +13,7 @@ from ask_docs.core.db import make_engine, make_sessionmaker
 from ask_docs.core.errors import register_exception_handlers
 from ask_docs.core.logging import RequestObservabilityMiddleware, configure_logging
 from ask_docs.documents.router import router as documents_router
+from ask_docs.documents.worker import IndexingWorker
 from ask_docs.health.router import router as health_router
 
 
@@ -25,11 +26,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         engine = make_engine(settings.database_url)
         app.state.sessionmaker = make_sessionmaker(engine)
         app.state.rate_limiter = MinuteRateLimiter()
+        worker = IndexingWorker(app.state.sessionmaker, settings, app.state.rate_limiter)
+        app.state.indexing_worker = worker
         async with app.state.sessionmaker() as session:
             await seed_admins(session, settings.admin_emails)
+        worker.start()
         try:
             yield
         finally:
+            await worker.stop()
             await engine.dispose()
 
     app = FastAPI(lifespan=lifespan)

@@ -38,6 +38,8 @@ class ConversationTurn:
 class EmbeddingProvider(Protocol):
     async def embed_query(self, text: str) -> list[float]: ...
 
+    async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]: ...
+
 
 class AnswerProvider(Protocol):
     provider_key: str
@@ -103,6 +105,34 @@ class GeminiEmbeddingProvider:
                 raise ProviderUnavailableError
             _log("gemini", self._model, started, "ok")
             return list(values)
+        except errors.APIError as exc:
+            _log("gemini", self._model, started, str(exc.code))
+            if exc.code == 429:
+                raise ProviderQuotaError from None
+            raise ProviderUnavailableError from None
+        except ProviderUnavailableError:
+            raise
+        except Exception:
+            _log("gemini", self._model, started, "error")
+            raise ProviderUnavailableError from None
+
+    async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        if not texts:
+            return []
+        started = time.perf_counter()
+        try:
+            result = await self._client.aio.models.embed_content(
+                model=self._model,
+                contents=list(texts),
+                config=types.EmbedContentConfig(
+                    output_dimensionality=self._dims, task_type="RETRIEVAL_DOCUMENT"
+                ),
+            )
+            embeddings = result.embeddings or []
+            if len(embeddings) != len(texts) or any(not e.values for e in embeddings):
+                raise ProviderUnavailableError
+            _log("gemini", self._model, started, "ok")
+            return [list(e.values or []) for e in embeddings]
         except errors.APIError as exc:
             _log("gemini", self._model, started, str(exc.code))
             if exc.code == 429:

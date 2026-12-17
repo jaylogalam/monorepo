@@ -23,10 +23,10 @@
 | FR-1 | in progress | Email and password screens in `web/src/features/auth/` (React Hook Form + Zod + Sonner) call Neon Auth and are covered by mocked Playwright smoke tests (`test:e2e`). Live production sign-up through the code step not yet checked (3.2). Google sign-in blocked by Q21. |
 | FR-2 to FR-3 | in progress | Server auth & allowlist refactored into `server/src/ask_docs/auth/` + `core/` (atomic first-sign-in linking, bulk `seed_admins`, 503 outage handling; 16 pytest cases passing). Web app sends `403` from `GET /me` to "Ask an admin for access" and shows the role at `/`; not yet checked in production (3.2). |
 | FR-4 to FR-5 | not started |  |
-| FR-6 | in progress | Role-aware top-bar navigation (`Ask` + `Documents` for members; `+ Members`, `Usage` for admins) with admin route guard; Documents/Members/Usage pages are placeholders. |
-| FR-7 to FR-11 | not started |  |
-| FR-12 | in progress | `GET /documents/{document_id}/file` presigned URLs (503 when S3 unconfigured) and citation/passage "Open" links (with `#page=N` for PDFs); document list not built yet. |
-| FR-13 to FR-19 | not started |  |
+| FR-6 | in progress | Role-aware top-bar navigation (`Ask` + `Documents` for members; `+ Members`, `Usage` for admins) with admin route guard; Members and Usage pages are placeholders. |
+| FR-7 to FR-11 | in progress | Implemented in `server/src/ask_docs/documents/` and `web/src/features/documents/` (type/size/count/duplicate validation, S3/MinIO upload, `/documents` list & search); automated tests and live MinIO verification pending. |
+| FR-12 | in progress | `GET /documents/{document_id}/file` presigned URLs (503 when S3 unconfigured), citation/passage "Open" links (`#page=N` for PDFs), and opening files from `/documents` table and admin row menu; live S3/MinIO check pending. |
+| FR-13 to FR-19 | in progress | Implemented in `server/src/ask_docs/documents/` (`parser.py`, `worker.py`, `router.py`, migration `0003`) and `web/src/features/documents/` (replace keeping old version searchable, delete, resumable indexing, progress polling, FR-17 toast, failure retry, quota wait); automated tests and live verification pending. |
 | FR-20 to FR-27 | in progress | Implemented in `server/src/ask_docs/ask/` and `web/src/features/ask/` (hybrid vector+FTS RRF search, SSE streaming, citations, pre-LLM + LLM `"Not in the documents"` gate, Gemini→Groq fallback, 30/day PT quota, exact-word-only fallback, persistent multi-turn conversations) with pytest, Vitest, and Playwright state tests; live provider/S3 checks pending. |
 | FR-28 | in progress | The banner is rendered app-wide from `useServerWaking`; timing after idle not yet watched in production (3.2). |
 | FR-29 | not started |  |

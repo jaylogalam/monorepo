@@ -11,6 +11,7 @@ from ask_docs.core.db import get_session
 
 SIGN_IN_AGAIN = HTTPException(status_code=401, detail="Sign in again")
 NOT_ALLOWED = HTTPException(status_code=403, detail="Ask an admin for access")
+ADMIN_REQUIRED = HTTPException(status_code=403, detail="Admin access required")
 
 
 @lru_cache
@@ -46,4 +47,10 @@ async def current_member(
     member = await resolve_member(session, claims)
     if member is None:
         raise NOT_ALLOWED
+    return member
+
+
+async def require_admin(member: Member = Depends(current_member)) -> Member:
+    if member.role != "admin":
+        raise ADMIN_REQUIRED
     return member
