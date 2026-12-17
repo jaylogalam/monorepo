@@ -26,7 +26,7 @@ After the one-time setup in steps 2 and 3 (env files and migrations), `pnpm dev 
 
 ### 1. Start local services
 
-From `apps/ask-docs/`, start Postgres (with pgvector) on port 5432 and MinIO on port 9000 (console on port 9001, `ask-docs` bucket auto-created):
+From `apps/ask-docs/`, start Postgres (with pgvector) on port 5432 and RustFS on port 9000 (console on port 9001, `ask-docs` bucket auto-created):
 
 ```bash
 docker compose up -d
@@ -34,7 +34,7 @@ docker compose up -d
 
 ### 2. Start the server
 
-Copy `server/.env.example` to `server/.env`. The database and MinIO S3 URLs already point at the local services; fill in:
+Copy `server/.env.example` to `server/.env`. The database and RustFS S3 URLs already point at the local services; fill in:
 
 - `NEON_AUTH_URL`: the Neon Auth URL of the `dev` branch.
 - `ADMIN_EMAILS`: your email, so you sign in as an admin.

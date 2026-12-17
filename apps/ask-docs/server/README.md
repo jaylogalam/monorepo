@@ -4,7 +4,7 @@ FastAPI server for AskDocs, a uv project (Python 3.13).
 
 ## Prerequisites
 
-- [uv](https://docs.astral.sh/uv/) and Docker (for local Postgres and MinIO).
+- [uv](https://docs.astral.sh/uv/) and Docker (for local Postgres and RustFS).
 - `docker compose up -d` from `apps/ask-docs/`.
 
 ## Setup

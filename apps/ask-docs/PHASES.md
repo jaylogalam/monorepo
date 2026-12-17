@@ -49,7 +49,7 @@ flowchart LR
 **Outputs:**
 
 1. The server and the web app exist in `apps/ask-docs/server` and `apps/ask-docs/web`, each with a README of run commands; the web app is the unchanged framework template.
-2. Docker Compose runs Postgres with pgvector and MinIO for local development.
+2. Docker Compose runs Postgres with pgvector and RustFS for local development.
 3. The server answers a health check, and a connection check reports whether each service is reachable: Postgres, Neon Auth, object storage, Gemini, and Groq.
 4. The web app runs on Vercel and the server on Render, both deployed from `main`, with Neon `main` behind production.
 5. CI runs lint, type checks, and tests for the server and the web app on every pull request that changes the app.

@@ -18,7 +18,7 @@
 | Q12 | Indexing runner | In-process worker backed by a jobs table. | Render has no free workers and restarts at any time. | 2026-12-09 |
 | Q13 | Sleeping server | No keep-alive ping; pages poll while indexing. | Accepts a 1-minute wake-up in exchange for no outside service. | 2026-12-09 |
 | Q14 | Membership | Invite-only allowlist; first admins from the operator. | Protects shared free quotas from strangers. | 2026-12-09 |
-| Q15 | Local development | Docker Compose for Postgres and MinIO; Neon Auth `dev` branch. | Local data stays local, and sign-in uses the production code path. | 2026-12-09 |
+| Q15 | Local development | Docker Compose for Postgres and RustFS (replacing archived MinIO); Neon Auth `dev` branch. | Local data stays local, and sign-in uses the production code path. | 2026-12-17 |
 | Q16 | CI | GitHub Actions with service containers. | Same images as local development, and no Neon key in CI. | 2026-12-09 |
 | Q17 | Monitoring | JSON logs and a usage table, no error tracker. | Render logs suffice for one server, and quota is the main concern. | 2026-12-09 |
 | Q18 | Answer streaming | Server-Sent Events. | Works through Render's proxy without WebSockets. | 2026-12-09 |
@@ -32,14 +32,14 @@
 | Server | FastAPI on Python with uv (Constraints 4, Q1) |
 | Database access | SQLAlchemy, Alembic, psycopg (Q1) |
 | Database | Neon Postgres with pgvector (Constraints 5, Q3) |
-| File storage | Neon Object Storage through boto3; MinIO locally and in CI (Q7, Q15) |
+| File storage | Neon Object Storage through boto3; RustFS locally and in CI (Q7, Q15) |
 | Auth | Neon Auth (Managed Better Auth); server checks JWTs against JWKS (Q6) |
 | Embeddings | Gemini embedding API through `google-genai`: `gemini-embedding-2` at 768 dimensions (Q4, Q20) |
 | Answer model | Gemini 3.5 Flash-Lite; fallback Groq `openai/gpt-oss-120b` through `openai` (Q5) |
 | RAG pipeline | Plain code, no framework (Q9) |
 | Answer streaming | Server-Sent Events (Q18) |
 | Hosting | Vercel (web), Render free web service (server) (Constraints 5, Q8) |
-| Local services | Docker Compose: `pgvector/pgvector`, MinIO (Q15) |
+| Local services | Docker Compose: `pgvector/pgvector`, RustFS (Q15) |
 | Checks | oxlint, `tsc`, Vitest, Playwright (web); Ruff, mypy, pytest (server); GitHub Actions (Q16) |
 
 Library versions live in `web/package.json` and `server/pyproject.toml`.
@@ -85,8 +85,8 @@ Requests flow from the browser to the server; the server alone calls the databas
 
 | Environment | Web | Server | Database and storage | Auth | Access |
 | --- | --- | --- | --- | --- | --- |
-| Local | Vite dev server | `uv run` on the host | Docker Compose: Postgres + pgvector, MinIO | Neon Auth on the `dev` branch | The developer |
-| CI | Built, not served | Tests only | GitHub Actions service containers: Postgres + pgvector, MinIO | Fake JWKS | GitHub Actions |
+| Local | Vite dev server | `uv run` on the host | Docker Compose: Postgres + pgvector, RustFS | Neon Auth on the `dev` branch | The developer |
+| CI | Built, not served | Tests only | GitHub Actions service containers: Postgres + pgvector, RustFS | Fake JWKS | GitHub Actions |
 | Production | Vercel | Render free web service | Neon `main` branch and its Object Storage | Neon Auth on `main` | Allowlisted users |
 
 1. Only the `main` branch deploys; Vercel preview deployments are off.
