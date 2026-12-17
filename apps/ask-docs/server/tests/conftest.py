@@ -44,7 +44,9 @@ def private_key() -> Ed25519PrivateKey:
 def clean_members() -> Iterator[None]:
     engine = create_engine(get_settings().database_url_unpooled)
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE members"))
+        conn.execute(
+            text("TRUNCATE messages, conversations, usage, chunks, documents, members CASCADE")
+        )
     engine.dispose()
     yield
 

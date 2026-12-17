@@ -2,7 +2,11 @@ import { useSyncExternalStore } from "react"
 
 import { authClient, clearJwtCache, getJwt } from "@/lib/auth"
 
-const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, "")
+const rawApiUrl = import.meta.env.VITE_API_URL
+if (!rawApiUrl) {
+  throw new Error("Missing VITE_API_URL (copy web/.env.example to web/.env)")
+}
+const API_URL = rawApiUrl.replace(/\/$/, "")
 const WAKE_AFTER_MS = 3_000
 const POLL_MS = 5_000
 
@@ -48,10 +52,11 @@ async function waitForHealth(): Promise<void> {
   }
 }
 
-export async function apiRequest<T>(
+/** Authenticated fetch with the wake-up banner and 401 handling; throws ApiError when not ok. */
+export async function apiFetch(
   path: string,
   init: RequestInit = {}
-): Promise<T> {
+): Promise<Response> {
   const send = async (forceRefresh = false) => {
     const token = await getJwt({ forceRefresh })
     const headers = new Headers(init.headers)
@@ -102,5 +107,14 @@ export async function apiRequest<T>(
     }
     throw new ApiError(response.status, body.detail ?? "Something went wrong")
   }
+  return response
+}
+
+export async function apiRequest<T>(
+  path: string,
+  init: RequestInit = {}
+): Promise<T> {
+  const response = await apiFetch(path, init)
+  if (response.status === 204) return undefined as T
   return (await response.json()) as T
 }

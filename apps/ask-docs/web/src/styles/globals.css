@@ -16,6 +16,11 @@
   --font-sans: "PT Sans", sans-serif;
   --font-heading: "Libre Baskerville", serif;
   --font-mono: "PT Mono", monospace;
+  --color-surface-low: var(--surface-low);
+  --color-surface-high: var(--surface-high);
+  --color-highlight: var(--highlight);
+  --color-on-highlight: var(--on-highlight);
+  --color-outline: var(--outline);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -72,6 +77,11 @@
   --border: #d4cfc4;
   --input: #d4cfc4;
   --ring: #3b5f7d;
+  --surface-low: #f4f1ea;
+  --surface-high: #e6e1d6;
+  --highlight: #fef08a;
+  --on-highlight: #1a1c1f;
+  --outline: #737780;
 }
 
 .dark {
@@ -97,6 +107,11 @@
   --border: #32353d;
   --input: #32353d;
   --ring: #a6caed;
+  --surface-low: #181a1f;
+  --surface-high: #25282e;
+  --highlight: #6b3f00;
+  --on-highlight: #ffdcbc;
+  --outline: #8c919a;
 }
 
 @layer base {

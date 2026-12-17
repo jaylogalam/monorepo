@@ -4,12 +4,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from ask_docs.ask.quota import MinuteRateLimiter
+from ask_docs.ask.router import router as ask_router
 from ask_docs.auth.router import router as auth_router
 from ask_docs.auth.service import seed_admins
 from ask_docs.core.config import Settings, get_settings
 from ask_docs.core.db import make_engine, make_sessionmaker
 from ask_docs.core.errors import register_exception_handlers
 from ask_docs.core.logging import RequestObservabilityMiddleware, configure_logging
+from ask_docs.documents.router import router as documents_router
 from ask_docs.health.router import router as health_router
 
 
@@ -21,6 +24,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         configure_logging(settings.log_level)
         engine = make_engine(settings.database_url)
         app.state.sessionmaker = make_sessionmaker(engine)
+        app.state.rate_limiter = MinuteRateLimiter()
         async with app.state.sessionmaker() as session:
             await seed_admins(session, settings.admin_emails)
         try:
@@ -43,6 +47,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(RequestObservabilityMiddleware)
     app.include_router(health_router)
     app.include_router(auth_router)
+    app.include_router(documents_router)
+    app.include_router(ask_router)
     return app
 
 

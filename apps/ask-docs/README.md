@@ -39,6 +39,8 @@ Copy `server/.env.example` to `server/.env`. The database URLs already point at 
 - `NEON_AUTH_URL`: the Neon Auth URL of the `dev` branch.
 - `ADMIN_EMAILS`: your email, so you sign in as an admin.
 
+`GEMINI_API_KEY`, `GROQ_API_KEY`, and `S3_*` are optional locally; without provider keys, exact-word search still works.
+
 Then create the tables and start the server on http://localhost:8000:
 
 ```bash
@@ -56,6 +58,6 @@ pnpm --filter ask-docs-web dev
 
 ### 4. Sign in
 
-Open http://localhost:5173, sign up with the email from `ADMIN_EMAILS`, and enter the code sent to it. The Ask page shows your email and "admin".
+Open http://localhost:5173, sign up with the email from `ADMIN_EMAILS`, and enter the code sent to it. `/` loads the Ask page with the question composer and the account menu (showing your email and role) in the top bar.
 
-For tests, linting, and other commands, see [server/README.md](server/README.md) and [web/README.md](web/README.md).
+For tests, linting, and other commands, see [server/README.md](server/README.md), [web/README.md](web/README.md), and the Ask test guide in [tests/ASK.md](tests/ASK.md).
