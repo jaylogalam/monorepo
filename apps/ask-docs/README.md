@@ -60,4 +60,4 @@ pnpm --filter ask-docs-web dev
 
 Open http://localhost:5173, sign up with the email from `ADMIN_EMAILS`, and enter the code sent to it. `/` loads the Ask page with the question composer and the account menu (showing your email and role) in the top bar.
 
-For tests, linting, and other commands, see [server/README.md](server/README.md) and [web/README.md](web/README.md).
+For tests, linting, and other commands, see [server/README.md](server/README.md), [web/README.md](web/README.md), and the Ask test guide in [tests/ASK.md](tests/ASK.md).
