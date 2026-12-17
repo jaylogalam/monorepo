@@ -2,7 +2,11 @@ import { useSyncExternalStore } from "react"
 
 import { authClient, clearJwtCache, getJwt } from "@/lib/auth"
 
-const API_URL = import.meta.env.VITE_API_URL.replace(/\/$/, "")
+const rawApiUrl = import.meta.env.VITE_API_URL
+if (!rawApiUrl) {
+  throw new Error("Missing VITE_API_URL (copy web/.env.example to web/.env)")
+}
+const API_URL = rawApiUrl.replace(/\/$/, "")
 const WAKE_AFTER_MS = 3_000
 const POLL_MS = 5_000
 
