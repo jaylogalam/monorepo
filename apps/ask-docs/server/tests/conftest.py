@@ -16,6 +16,16 @@ os.environ.setdefault("DATABASE_URL_UNPOOLED", os.environ["DATABASE_URL"])
 os.environ.setdefault("NEON_AUTH_URL", "https://auth.example.test/neondb/auth")
 os.environ.setdefault("WEB_ORIGIN", "http://localhost:5173")
 
+for _key in (
+    "GEMINI_API_KEY",
+    "GROQ_API_KEY",
+    "S3_ENDPOINT_URL",
+    "S3_BUCKET",
+    "S3_ACCESS_KEY_ID",
+    "S3_SECRET_ACCESS_KEY",
+):
+    os.environ[_key] = ""
+
 from ask_docs.auth.deps import get_key_source  # noqa: E402
 from ask_docs.core.config import Settings, get_settings  # noqa: E402
 from ask_docs.main import create_app  # noqa: E402
