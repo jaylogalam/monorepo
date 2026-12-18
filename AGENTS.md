@@ -8,7 +8,7 @@ Before reading code or editing anything, if a user did not specify the app to be
 
 ## 2. Stay inside the project
 
-This is specifically for code implementations and changes. Edit files and code only on the project's own folder. Do not edit other projects' folders and files to fix something you notice there. If something outside the project needs a change, tell the user instead of making it. Only read shared codes if necessary. Before using or changing shared code (`packages/*`), read that package's README, found in the Packages list in `README.md`.
+This is specifically for code implementations and changes. Edit files and code only on the project's own folder. Do not edit other projects' folders and files to fix something you notice there. If something outside the project needs a change, tell the user instead of making it.
 
 ## 3. Commit Changes
 

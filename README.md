@@ -13,12 +13,6 @@ Runnable projects.
 
 1. [AskDocs](apps/ask-docs/README.md): ask questions about company documents and get cited answers.
 
-## Packages
-
-Code shared by every app.
-
-1. [UI (`@workspace/ui`)](packages/ui/README.md)
-
 ## Templates
 
 Starters for new projects. They are copied or used as a guide, not run as apps.
