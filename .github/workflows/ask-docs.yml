@@ -67,7 +67,7 @@ jobs:
         working-directory: apps/ask-docs
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: apps/ask-docs/package.json
       - uses: actions/setup-node@v4
@@ -91,7 +91,7 @@ jobs:
         working-directory: apps/ask-docs
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: apps/ask-docs/package.json
       - uses: actions/setup-node@v4
