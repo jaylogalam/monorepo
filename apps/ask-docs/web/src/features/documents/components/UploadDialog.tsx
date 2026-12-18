@@ -191,8 +191,7 @@ function UploadDialogContent({
         if (replaceTarget) replaceSucceeded = true
         void queryClient.invalidateQueries({ queryKey: documentKeys.list })
       } catch (err) {
-        const message =
-          err instanceof ApiError ? err.message : "Upload failed"
+        const message = err instanceof ApiError ? err.message : "Upload failed"
         const isFull =
           err instanceof ApiError &&
           err.status === 409 &&
@@ -321,7 +320,9 @@ function UploadDialogContent({
                     aria-expanded={!collapsed}
                     aria-controls="upload-queue-list"
                     aria-label={
-                      collapsed ? "Expand upload queue" : "Collapse upload queue"
+                      collapsed
+                        ? "Expand upload queue"
+                        : "Collapse upload queue"
                     }
                     onClick={() => setCollapsed((v) => !v)}
                     className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"

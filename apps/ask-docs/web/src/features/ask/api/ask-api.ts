@@ -3,11 +3,7 @@ import { toast } from "sonner"
 
 import { ApiError, apiRequest } from "@/lib/api"
 
-import type {
-  AskQuota,
-  ConversationDetail,
-  ConversationSummary,
-} from "./types"
+import type { AskQuota, ConversationDetail, ConversationSummary } from "./types"
 
 export const askKeys = {
   quota: ["ask", "quota"] as const,
@@ -49,7 +45,11 @@ export function useDeleteConversation() {
   })
 }
 
-export function documentUrl(url: string, fileType: string, page: number | null) {
+export function documentUrl(
+  url: string,
+  fileType: string,
+  page: number | null
+) {
   return fileType === "pdf" && page ? `${url}#page=${page}` : url
 }
 

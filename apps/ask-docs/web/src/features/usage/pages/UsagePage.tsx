@@ -130,13 +130,13 @@ export function UsagePage({ user }: { user: SessionUser }) {
                     <tr>
                       <th
                         scope="col"
-                        className="py-3 pr-4 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+                        className="py-3 pr-4 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
                       >
                         Email
                       </th>
                       <th
                         scope="col"
-                        className="py-3 pl-4 text-right font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+                        className="py-3 pl-4 text-right font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
                       >
                         Answers used today
                       </th>

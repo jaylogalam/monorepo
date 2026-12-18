@@ -26,7 +26,9 @@ type DocFixture = {
 const NOW = "2026-10-14T12:00:00.000Z"
 
 const FAKE_JWT = [
-  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString("base64url"),
+  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString(
+    "base64url"
+  ),
   Buffer.from(
     JSON.stringify({
       sub: "00000000-0000-0000-0000-000000000001",
@@ -103,7 +105,10 @@ const ALL_STATUS_DOCS: DocFixture[] = [
 
 async function mockAuth(
   page: Page,
-  { email = "alex.rivera@company.com", role = "admin" as "admin" | "member" } = {}
+  {
+    email = "alex.rivera@company.com",
+    role = "admin" as "admin" | "member",
+  } = {}
 ) {
   await page.route("**/get-session", (route) =>
     route.fulfill({
@@ -226,7 +231,7 @@ test("12. Documents — Admin Library (Light), all statuses, filter, Open file, 
 
   await filter.fill("no-such-file")
   await expect(
-    page.getByText('No documents match “no-such-file”.')
+    page.getByText("No documents match “no-such-file”.")
   ).toBeVisible()
 })
 
@@ -273,7 +278,9 @@ test("13. Documents — Member Read-Only View and Empty State", async ({
   })
 
   await page.goto("/documents")
-  await expect(page.getByText("2 company documents in the library")).toBeVisible()
+  await expect(
+    page.getByText("2 company documents in the library")
+  ).toBeVisible()
   await expect(
     page.getByRole("searchbox", { name: "Search documents" })
   ).toBeVisible()
@@ -497,9 +504,7 @@ test("16a. Row menu state gating, Retry, Replace, and failed replacement toast",
 
   await page.route("**/documents/doc-failed/retry", (route) => {
     docs = docs.map((d) =>
-      d.id === "doc-failed"
-        ? { ...d, status: "queued", error_reason: null }
-        : d
+      d.id === "doc-failed" ? { ...d, status: "queued", error_reason: null } : d
     )
     return route.fulfill({
       status: 202,
@@ -526,7 +531,9 @@ test("16a. Row menu state gating, Retry, Replace, and failed replacement toast",
     .getByRole("button", { name: "Actions for Employee Handbook.docx" })
     .click()
   const replacingMenu = page.getByRole("menu")
-  await expect(replacingMenu.getByRole("menuitem", { name: "Open" })).toBeVisible()
+  await expect(
+    replacingMenu.getByRole("menuitem", { name: "Open" })
+  ).toBeVisible()
   await expect(
     replacingMenu.getByRole("menuitem", { name: "Replace file" })
   ).toHaveCount(0)
@@ -570,7 +577,7 @@ test("16a. Row menu state gating, Retry, Replace, and failed replacement toast",
 
   await expect(
     page.getByText(
-      'Couldn\'t replace "Parental Leave Policy.pdf": This PDF has no text; scanned PDFs aren\'t supported'
+      "Couldn't replace \"Parental Leave Policy.pdf\": This PDF has no text; scanned PDFs aren't supported"
     )
   ).toBeVisible({ timeout: 8000 })
 })
@@ -611,7 +618,9 @@ test("16b. Delete Confirmation Dialog", async ({ page }) => {
   const confirm = page.getByRole("alertdialog")
   await expect(confirm).toBeVisible()
   await expect(
-    confirm.getByRole("heading", { name: 'Delete “Parental Leave Policy.pdf”?' })
+    confirm.getByRole("heading", {
+      name: "Delete “Parental Leave Policy.pdf”?",
+    })
   ).toBeVisible()
   await confirm.getByRole("button", { name: "Cancel" }).click()
   await expect(confirm).toHaveCount(0)

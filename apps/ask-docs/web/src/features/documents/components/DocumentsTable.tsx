@@ -9,9 +9,7 @@ import { formatUploadDate } from "../lib/format"
 function StatusCell({ doc }: { doc: DocumentItem }) {
   switch (doc.status) {
     case "ready":
-      return (
-        <span className="text-xs font-medium text-success">Ready</span>
-      )
+      return <span className="text-xs font-medium text-success">Ready</span>
     case "replacing":
       return (
         <span className="text-xs font-medium text-primary">Replacing…</span>
@@ -100,7 +98,7 @@ function RowMenu({
           e.stopPropagation()
           onToggle()
         }}
-        className={`inline-flex size-8 items-center justify-center rounded transition-colors focus:outline-none focus:ring-1 focus:ring-ring ${
+        className={`inline-flex size-8 items-center justify-center rounded transition-colors focus:ring-1 focus:ring-ring focus:outline-none ${
           open
             ? "bg-muted text-foreground"
             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -111,7 +109,7 @@ function RowMenu({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-20 mt-1 w-40 rounded-md border border-border bg-card py-1 text-left shadow-sm"
+          className="absolute top-full right-0 z-20 mt-1 w-40 rounded-md border border-border bg-card py-1 text-left shadow-sm"
         >
           {canOpen && (
             <button
@@ -202,31 +200,31 @@ export function DocumentsTable({
           <tr>
             <th
               scope="col"
-              className="py-3 pr-4 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+              className="py-3 pr-4 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
             >
               Title
             </th>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+              className="px-4 py-3 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
             >
               Type
             </th>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+              className="px-4 py-3 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
             >
               Pages
             </th>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+              className="px-4 py-3 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
             >
               Uploaded
             </th>
             <th
               scope="col"
-              className={`py-3 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground ${
+              className={`py-3 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase ${
                 isAdmin ? "px-4" : "pl-4"
               }`}
             >
@@ -235,7 +233,7 @@ export function DocumentsTable({
             {isAdmin && (
               <th
                 scope="col"
-                className="py-3 pl-4 text-right font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+                className="py-3 pl-4 text-right font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
               >
                 <span className="sr-only">Actions</span>
               </th>

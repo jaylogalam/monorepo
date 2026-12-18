@@ -13,7 +13,9 @@ type MemberFixture = {
 const NOW = "2026-12-17T10:00:00.000Z"
 
 const FAKE_JWT = [
-  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString("base64url"),
+  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString(
+    "base64url"
+  ),
   Buffer.from(
     JSON.stringify({
       sub: "00000000-0000-0000-0000-000000000001",
@@ -27,10 +29,7 @@ const FAKE_JWT = [
 
 async function mockAuth(
   page: Page,
-  {
-    email = "alex.rivera@company.com",
-    role = "superadmin" as MemberRole,
-  } = {}
+  { email = "alex.rivera@company.com", role = "superadmin" as MemberRole } = {}
 ) {
   await page.route("**/get-session", (route) =>
     route.fulfill({
@@ -313,9 +312,9 @@ test("Regular admin sees restricted UI: no role picker and actions only on membe
 
   await page.getByRole("button", { name: "Add member" }).click()
   const dialog = page.getByRole("dialog", { name: "Add member" })
-  await expect(dialog.getByRole("radiogroup", { name: "Member role" })).toHaveCount(
-    0
-  )
+  await expect(
+    dialog.getByRole("radiogroup", { name: "Member role" })
+  ).toHaveCount(0)
 })
 
 test("Live 403 responses redirect demoted admins to / and removed users to /refused", async ({

@@ -37,8 +37,7 @@ export function PasswordField({
   const hasError = Boolean(invalid || error)
   const helperId = helperText ? `${id}-helper` : undefined
   const errorId = error ? `${id}-error` : undefined
-  const describedBy =
-    [helperId, errorId].filter(Boolean).join(" ") || undefined
+  const describedBy = [helperId, errorId].filter(Boolean).join(" ") || undefined
 
   return (
     <Field data-invalid={hasError || undefined} className="gap-1.5">

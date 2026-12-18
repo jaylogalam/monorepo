@@ -137,8 +137,12 @@ export function AskPage({ user }: { user: SessionUser }) {
             resets_at: "00:00 PT",
           })
           notify(e.data.status, e.data.notice)
-          void queryClient.invalidateQueries({ queryKey: ["ask", "conversation"] })
-          void queryClient.invalidateQueries({ queryKey: askKeys.conversations })
+          void queryClient.invalidateQueries({
+            queryKey: ["ask", "conversation"],
+          })
+          void queryClient.invalidateQueries({
+            queryKey: askKeys.conversations,
+          })
           break
         case "error":
           toast.error(e.data.detail)
@@ -158,7 +162,9 @@ export function AskPage({ user }: { user: SessionUser }) {
       )
     } catch (error) {
       if (controller.signal.aborted) return
-      toast.error(error instanceof ApiError ? error.message : "Something went wrong")
+      toast.error(
+        error instanceof ApiError ? error.message : "Something went wrong"
+      )
       setLocal((prev) => ({
         ...prev,
         turns: prev.turns.filter((t) => t.key !== key),
@@ -200,15 +206,21 @@ export function AskPage({ user }: { user: SessionUser }) {
               Ask the library
             </h1>
             <p className="hidden text-base text-muted-foreground md:block">
-              Get short answers cited from company policies, handbooks, and manuals.
+              Get short answers cited from company policies, handbooks, and
+              manuals.
             </p>
             <p className="text-sm text-muted-foreground md:hidden">
               Short answers cited from company documents.
             </p>
           </div>
-          <AskComposer variant="empty" busy={busy} quota={q} onSubmit={submit} />
+          <AskComposer
+            variant="empty"
+            busy={busy}
+            quota={q}
+            onSubmit={submit}
+          />
           <div className="flex w-full flex-col gap-2 pt-2 md:items-center md:gap-2.5">
-            <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
               Try asking
             </span>
             <div className="flex flex-col divide-y border-t md:flex-row md:flex-wrap md:justify-center md:gap-x-6 md:gap-y-2 md:divide-y-0 md:border-0">

@@ -23,7 +23,8 @@ function OtpSlot({ slot, invalid, disabled }: OtpSlotProps) {
         isActive && "z-10 border-ring ring-1 ring-ring",
         invalid && "border-destructive",
         invalid && isActive && "ring-destructive",
-        disabled && "cursor-not-allowed bg-muted text-muted-foreground opacity-60"
+        disabled &&
+          "cursor-not-allowed bg-muted text-muted-foreground opacity-60"
       )}
     >
       {char ??

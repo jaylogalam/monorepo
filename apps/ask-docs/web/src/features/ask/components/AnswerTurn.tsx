@@ -44,18 +44,12 @@ function OpenButton({
   )
 }
 
-function Heading({
-  title,
-  aside,
-}: {
-  title: string
-  aside?: string
-}) {
+function Heading({ title, aside }: { title: string; aside?: string }) {
   return (
     <div className="flex items-baseline justify-between border-b pb-3">
       <h2 className="font-heading text-lg font-semibold">{title}</h2>
       {aside && (
-        <span className="font-mono text-xs tabular-nums text-muted-foreground">
+        <span className="font-mono text-xs text-muted-foreground tabular-nums">
           {aside}
         </span>
       )}
@@ -156,7 +150,7 @@ function Answer({ turn }: { turn: Turn }) {
       aria-label={streaming ? "Streaming answer" : "Answer"}
       className="flex flex-col gap-5"
     >
-      <p className="text-pretty text-base leading-relaxed">
+      <p className="text-base leading-relaxed text-pretty">
         {parseAnswerCitations(turn.answer, valid).map((part, i) =>
           part.type === "text" ? (
             <Fragment key={i}>{part.value}</Fragment>
@@ -183,7 +177,7 @@ function Answer({ turn }: { turn: Turn }) {
       </p>
       {turn.citations.length > 0 && (
         <div className="flex flex-col gap-2 border-t pt-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+          <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
             Sources
           </span>
           <ol className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -240,10 +234,9 @@ export function AnswerTurn({ turn }: { turn: Turn }) {
           <h2 className="font-heading text-lg font-semibold">
             Not in the documents
           </h2>
-          <p className="text-pretty leading-relaxed text-muted-foreground">
+          <p className="leading-relaxed text-pretty text-muted-foreground">
             This question isn&apos;t covered by the indexed company documents.
-            Review the closest passages below, or check with the document
-            owner.
+            Review the closest passages below, or check with the document owner.
           </p>
         </section>
       )}

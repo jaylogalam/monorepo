@@ -163,11 +163,7 @@ export function VerifyEmailPage() {
           )}
         />
 
-        <Button
-          type="submit"
-          disabled={busy || locked}
-          className="h-10 w-full"
-        >
+        <Button type="submit" disabled={busy || locked} className="h-10 w-full">
           {busy ? (
             <>
               <Spinner />

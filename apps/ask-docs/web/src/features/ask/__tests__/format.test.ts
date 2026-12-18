@@ -66,14 +66,14 @@ describe("documentUrl", () => {
 describe("formatTurnTimestamp", () => {
   it("formats today, yesterday, and older dates", () => {
     const now = new Date(2026, 11, 17, 15, 0)
-    expect(formatTurnTimestamp(new Date(2026, 11, 17, 12, 48).toISOString(), now)).toMatch(
-      /^Today, 12:48 PM$/
-    )
-    expect(formatTurnTimestamp(new Date(2026, 11, 16, 9, 5).toISOString(), now)).toMatch(
-      /^Yesterday, 9:05 AM$/
-    )
-    expect(formatTurnTimestamp(new Date(2026, 10, 2, 8, 30).toISOString(), now)).toMatch(
-      /^Nov 2, 8:30 AM$/
-    )
+    expect(
+      formatTurnTimestamp(new Date(2026, 11, 17, 12, 48).toISOString(), now)
+    ).toMatch(/^Today, 12:48 PM$/)
+    expect(
+      formatTurnTimestamp(new Date(2026, 11, 16, 9, 5).toISOString(), now)
+    ).toMatch(/^Yesterday, 9:05 AM$/)
+    expect(
+      formatTurnTimestamp(new Date(2026, 10, 2, 8, 30).toISOString(), now)
+    ).toMatch(/^Nov 2, 8:30 AM$/)
   })
 })

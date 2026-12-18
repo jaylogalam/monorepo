@@ -34,9 +34,7 @@ export function MembersPage({ user }: { user: SessionUser }) {
     const items = membersQuery.data?.members ?? []
     const needle = query.trim().toLowerCase()
     if (!needle) return items
-    return items.filter((member) =>
-      member.email.toLowerCase().includes(needle)
-    )
+    return items.filter((member) => member.email.toLowerCase().includes(needle))
   }, [membersQuery.data?.members, query])
 
   const handleChangeRole = (member: MemberItem, role: AssignableRole) => {

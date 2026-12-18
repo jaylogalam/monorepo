@@ -122,9 +122,12 @@ export function ResetPasswordPage() {
       setCodeInvalid(false)
       setValue("code", "")
       clearErrors("code")
-      toast.info(`A code was sent to ${targetEmail}. It expires in 5 minutes.`, {
-        id: "reset-code-sent",
-      })
+      toast.info(
+        `A code was sent to ${targetEmail}. It expires in 5 minutes.`,
+        {
+          id: "reset-code-sent",
+        }
+      )
       return true
     }
     toast.error(result.error.message, { id: "reset-resend-error" })

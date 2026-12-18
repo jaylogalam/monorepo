@@ -5,8 +5,7 @@ const STOPWORDS = new Set(
 )
 
 export type AnswerPart =
-  | { type: "text"; value: string }
-  | { type: "citation"; index: number }
+  { type: "text"; value: string } | { type: "citation"; index: number }
 
 /** Splits answer text on `[N]` markers; markers outside `valid` stay plain text. */
 export function parseAnswerCitations(

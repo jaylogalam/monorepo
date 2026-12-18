@@ -3,11 +3,7 @@ import { toast } from "sonner"
 
 import { ApiError, apiRequest } from "@/lib/api"
 
-import type {
-  AssignableRole,
-  MemberItem,
-  MemberListResponse,
-} from "./types"
+import type { AssignableRole, MemberItem, MemberListResponse } from "./types"
 
 export const memberKeys = {
   list: ["members", "list"] as const,

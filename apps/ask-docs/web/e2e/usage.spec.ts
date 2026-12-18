@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
 
 const FAKE_JWT = [
-  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString("base64url"),
+  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString(
+    "base64url"
+  ),
   Buffer.from(
     JSON.stringify({
       sub: "00000000-0000-0000-0000-000000000001",

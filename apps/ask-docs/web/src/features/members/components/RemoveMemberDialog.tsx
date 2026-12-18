@@ -58,7 +58,10 @@ export function RemoveMemberDialog({
             <XIcon className="size-4 shrink-0" aria-hidden="true" />
           </button>
         </header>
-        <p id="rm-desc" className="text-sm leading-[22px] text-muted-foreground">
+        <p
+          id="rm-desc"
+          className="text-sm leading-[22px] text-muted-foreground"
+        >
           They will immediately lose access to AskDocs and will see the
           &ldquo;Ask an admin for access&rdquo; screen if they try to sign in.
         </p>

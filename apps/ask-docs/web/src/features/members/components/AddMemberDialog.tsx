@@ -29,10 +29,7 @@ export function AddMemberDialog({
 }) {
   if (!open) return null
   return (
-    <AddMemberDialogContent
-      canChooseRole={canChooseRole}
-      onClose={onClose}
-    />
+    <AddMemberDialogContent canChooseRole={canChooseRole} onClose={onClose} />
   )
 }
 

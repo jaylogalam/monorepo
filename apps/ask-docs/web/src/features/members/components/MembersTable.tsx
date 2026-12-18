@@ -46,8 +46,7 @@ function RowMenu({
     }
   }, [open, onClose])
 
-  const nextRole: AssignableRole =
-    member.role === "admin" ? "member" : "admin"
+  const nextRole: AssignableRole = member.role === "admin" ? "member" : "admin"
   const roleActionLabel =
     member.role === "admin" ? "Change to member" : "Make admin"
 
@@ -63,7 +62,7 @@ function RowMenu({
           e.stopPropagation()
           onToggle()
         }}
-        className={`inline-flex size-8 items-center justify-center rounded transition-colors focus:outline-none focus:ring-1 focus:ring-ring ${
+        className={`inline-flex size-8 items-center justify-center rounded transition-colors focus:ring-1 focus:ring-ring focus:outline-none ${
           open
             ? "bg-muted text-foreground"
             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -74,7 +73,7 @@ function RowMenu({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-20 mt-1 w-44 rounded-md border border-border bg-card py-1 text-left shadow-sm"
+          className="absolute top-full right-0 z-20 mt-1 w-44 rounded-md border border-border bg-card py-1 text-left shadow-sm"
         >
           {canChangeRole && (
             <button
@@ -134,25 +133,25 @@ export function MembersTable({
           <tr>
             <th
               scope="col"
-              className="py-3 pr-4 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+              className="py-3 pr-4 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
             >
               Email
             </th>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+              className="px-4 py-3 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
             >
               Role
             </th>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+              className="px-4 py-3 font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
             >
               Signed in
             </th>
             <th
               scope="col"
-              className="py-3 pl-4 text-right font-mono text-xs font-normal uppercase tracking-wider text-muted-foreground"
+              className="py-3 pl-4 text-right font-mono text-xs font-normal tracking-wider text-muted-foreground uppercase"
             >
               <span className="sr-only">Actions</span>
             </th>
@@ -185,7 +184,7 @@ export function MembersTable({
                     {member.email}
                   </td>
                   <td
-                    className={`px-4 py-3.5 font-mono text-xs uppercase tracking-wider ${
+                    className={`px-4 py-3.5 font-mono text-xs tracking-wider uppercase ${
                       isAdminRole(member.role)
                         ? "text-primary"
                         : "text-muted-foreground"

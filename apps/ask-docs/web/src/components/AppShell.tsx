@@ -46,7 +46,7 @@ function AccountMenu({ user }: { user: SessionUser }) {
         aria-expanded={open}
         aria-label="Account menu"
         onClick={() => setOpen((v) => !v)}
-        className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+        className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus:ring-1 focus:ring-ring focus:outline-none"
       >
         <UserIcon className="size-5" aria-hidden="true" />
       </button>
@@ -54,14 +54,14 @@ function AccountMenu({ user }: { user: SessionUser }) {
         <div
           role="menu"
           aria-labelledby="account-menu-label"
-          className="absolute right-0 top-full z-30 mt-2 w-60 rounded-md border bg-card py-1.5 shadow-sm"
+          className="absolute top-full right-0 z-30 mt-2 w-60 rounded-md border bg-card py-1.5 shadow-sm"
         >
           <div className="border-b px-4 py-2.5">
             <p id="account-menu-label" className="truncate text-[13px]">
               {user.email}
             </p>
             <p
-              className={`mt-0.5 font-mono text-xs uppercase tracking-wider ${
+              className={`mt-0.5 font-mono text-xs tracking-wider uppercase ${
                 isAdminRole(user.role)
                   ? "text-primary"
                   : "text-muted-foreground"
@@ -108,7 +108,9 @@ export function AppShell({
           <div className="flex items-center gap-8 md:flex-1">
             <Link to="/" className="flex items-center gap-2 text-primary">
               <BookOpenIcon className="size-5 shrink-0" aria-hidden="true" />
-              <span className="font-heading text-lg font-semibold">AskDocs</span>
+              <span className="font-heading text-lg font-semibold">
+                AskDocs
+              </span>
             </Link>
             <nav
               aria-label="Primary"

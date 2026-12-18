@@ -51,7 +51,7 @@ export function HistoryDrawer({
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+        className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus:ring-1 focus:ring-ring focus:outline-none"
       >
         <HistoryIcon className="size-5" aria-hidden="true" />
       </button>
@@ -59,7 +59,7 @@ export function HistoryDrawer({
         <div
           role="dialog"
           aria-label="Conversation history"
-          className="absolute right-0 top-full z-30 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-md border bg-card py-1.5 shadow-sm"
+          className="absolute top-full right-0 z-30 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-md border bg-card py-1.5 shadow-sm"
         >
           <button
             type="button"

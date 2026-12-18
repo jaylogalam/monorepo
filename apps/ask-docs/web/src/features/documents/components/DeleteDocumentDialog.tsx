@@ -58,7 +58,10 @@ export function DeleteDocumentDialog({
             <XIcon className="size-4 shrink-0" aria-hidden="true" />
           </button>
         </header>
-        <p id="del-desc" className="text-sm leading-[22px] text-muted-foreground">
+        <p
+          id="del-desc"
+          className="text-sm leading-[22px] text-muted-foreground"
+        >
           This document and all of its indexed passages will be permanently
           deleted. Staff will no longer see it in Ask results.
         </p>

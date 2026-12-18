@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test"
 
 const FAKE_JWT = [
-  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString("base64url"),
+  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString(
+    "base64url"
+  ),
   Buffer.from(
     JSON.stringify({
       sub: "00000000-0000-0000-0000-000000000001",
@@ -17,7 +19,11 @@ test("redirects unauthenticated users to /sign-in, validates fields, and toggles
   page,
 }) => {
   await page.route("**/get-session", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: "null" })
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: "null",
+    })
   )
 
   await page.goto("/")
@@ -40,7 +46,11 @@ test("shows Wrong email or password toast on failed sign-in", async ({
   page,
 }) => {
   await page.route("**/get-session", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: "null" })
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: "null",
+    })
   )
   await page.route("**/sign-in/email", (route) =>
     route.fulfill({
@@ -65,7 +75,11 @@ test("navigates from /forgot to /reset with confirmation toast", async ({
   page,
 }) => {
   await page.route("**/get-session", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: "null" })
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: "null",
+    })
   )
   await page.route("**/email-otp/send-verification-otp", (route) =>
     route.fulfill({

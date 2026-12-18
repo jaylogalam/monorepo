@@ -17,7 +17,8 @@ export function parseSseBuffer(buffer: string): {
     for (const line of frame.split("\n")) {
       if (line.startsWith(":")) continue
       if (line.startsWith("event:")) event = line.slice(6).trim()
-      else if (line.startsWith("data:")) data.push(line.slice(5).replace(/^ /, ""))
+      else if (line.startsWith("data:"))
+        data.push(line.slice(5).replace(/^ /, ""))
     }
     if (!event || data.length === 0) continue
     events.push({ event, data: JSON.parse(data.join("\n")) } as SseEvent)

@@ -65,8 +65,7 @@ export function AskComposer({
     if (e.key === "Enter" && !e.shiftKey) submit(e)
   }
 
-  const frame =
-    variant === "thread" ? "bg-surface-low" : "bg-card"
+  const frame = variant === "thread" ? "bg-surface-low" : "bg-card"
 
   return (
     <form
@@ -99,14 +98,20 @@ export function AskComposer({
           className="w-full resize-none border-0 bg-transparent p-1 text-sm placeholder:text-outline focus:outline-none"
         />
         <div className="flex items-center justify-between border-t pt-1">
-          <span className="text-[13px] tabular-nums text-muted-foreground">
-            {!hideQuota && quota ? `${quota.remaining} of ${quota.limit} left today` : ""}
+          <span className="text-[13px] text-muted-foreground tabular-nums">
+            {!hideQuota && quota
+              ? `${quota.remaining} of ${quota.limit} left today`
+              : ""}
           </span>
-          <SubmitButton enabled={enabled} busy={busy} label={`${label} (mobile)`} />
+          <SubmitButton
+            enabled={enabled}
+            busy={busy}
+            label={`${label} (mobile)`}
+          />
         </div>
       </div>
       {!hideQuota && quota && (
-        <span className="hidden px-1 text-[13px] tabular-nums text-muted-foreground md:block">
+        <span className="hidden px-1 text-[13px] text-muted-foreground tabular-nums md:block">
           {quota.remaining} of {quota.limit} answers left today
         </span>
       )}

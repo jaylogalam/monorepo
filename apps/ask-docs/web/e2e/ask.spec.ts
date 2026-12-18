@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
 
 const FAKE_JWT = [
-  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString("base64url"),
+  Buffer.from(JSON.stringify({ alg: "EdDSA", typ: "JWT" })).toString(
+    "base64url"
+  ),
   Buffer.from(
     JSON.stringify({
       sub: "00000000-0000-0000-0000-000000000001",
@@ -153,7 +155,10 @@ test("8. Ask — Empty State (Desktop), role-aware nav, and account menu", async
     name: "Ask a question about your documents",
     exact: true,
   })
-  const submit = page.getByRole("button", { name: "Send question", exact: true })
+  const submit = page.getByRole("button", {
+    name: "Send question",
+    exact: true,
+  })
   await expect(submit).toBeDisabled()
   await input.fill("   ")
   await expect(submit).toBeDisabled()
@@ -161,7 +166,9 @@ test("8. Ask — Empty State (Desktop), role-aware nav, and account menu", async
   await expect(submit).toBeEnabled()
 
   await expect(
-    page.getByRole("button", { name: "How many weeks of parental leave do I get?" })
+    page.getByRole("button", {
+      name: "How many weeks of parental leave do I get?",
+    })
   ).toBeVisible()
   await expect(
     page.getByRole("button", { name: "What is the travel expense limit?" })
@@ -260,7 +267,12 @@ test("9b. Ask — Streaming & Loading transitions to cited answer", async ({
     }
     const origFetch = g.fetch.bind(g)
     g.fetch = async (input, init) => {
-      const url = typeof input === "string" ? input : input instanceof Request ? input.url : String(input)
+      const url =
+        typeof input === "string"
+          ? input
+          : input instanceof Request
+            ? input.url
+            : String(input)
       if (!url.endsWith("/ask")) return origFetch(input, init)
       const enc = new TextEncoder()
       let ctrl!: ReadableStreamDefaultController<Uint8Array>
@@ -270,7 +282,9 @@ test("9b. Ask — Streaming & Loading transitions to cited answer", async ({
         },
       })
       const push = (event: string, data: unknown) =>
-        ctrl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`))
+        ctrl.enqueue(
+          enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
+        )
       push("meta", {
         conversation_id: "conv-stream",
         conversation_title: "What is the travel expense limit?",
@@ -287,11 +301,14 @@ test("9b. Ask — Streaming & Loading transitions to cited answer", async ({
               file_type: "pdf",
               page_number: 4,
               heading: null,
-              content: "Domestic hotel stays are reimbursed up to $275 per night.",
+              content:
+                "Domestic hotel stays are reimbursed up to $275 per night.",
             },
           ],
         })
-        push("token", { text: "Domestic hotel stays are reimbursed up to $275 [1]" })
+        push("token", {
+          text: "Domestic hotel stays are reimbursed up to $275 [1]",
+        })
       }
       g.__askStep2 = () => {
         push("token", { text: " per night." })
@@ -323,21 +340,33 @@ test("9b. Ask — Streaming & Loading transitions to cited answer", async ({
   })
 
   await page.goto("/")
-  await page.getByRole("button", { name: "What is the travel expense limit?" }).click()
+  await page
+    .getByRole("button", { name: "What is the travel expense limit?" })
+    .click()
 
   await expect(page.getByText("Searching documents…")).toBeVisible()
-  await expect(page.getByRole("region", { name: "Loading passages" })).toBeVisible()
-  await expect(page.getByRole("button", { name: "Answering" }).first()).toBeDisabled()
+  await expect(
+    page.getByRole("region", { name: "Loading passages" })
+  ).toBeVisible()
+  await expect(
+    page.getByRole("button", { name: "Answering" }).first()
+  ).toBeDisabled()
 
-  await page.evaluate(() => (globalThis as unknown as { __askStep1: () => void }).__askStep1())
+  await page.evaluate(() =>
+    (globalThis as unknown as { __askStep1: () => void }).__askStep1()
+  )
   const streaming = page.getByRole("region", { name: "Streaming answer" })
   await expect(streaming).toBeVisible()
   await expect(
     streaming.getByText("Domestic hotel stays are reimbursed up to $275")
   ).toBeVisible()
-  await expect(page.getByRole("button", { name: "Answering" }).first()).toBeDisabled()
+  await expect(
+    page.getByRole("button", { name: "Answering" }).first()
+  ).toBeDisabled()
 
-  await page.evaluate(() => (globalThis as unknown as { __askStep2: () => void }).__askStep2())
+  await page.evaluate(() =>
+    (globalThis as unknown as { __askStep2: () => void }).__askStep2()
+  )
   await expect(page.getByRole("region", { name: "Answer" })).toBeVisible()
   await expect(page.getByText("1 matching passage")).toBeVisible()
   await expect(page.getByText("26 of 30 answers left today")).toBeVisible()
@@ -414,7 +443,10 @@ test("9. Ask — Cited Answer (Light) with citations, highlights, and Open PDF p
   await expect(page.getByText("Sources")).toBeVisible()
   await expect(page.getByText("8 matching passages")).toBeVisible()
   await expect(
-    page.locator("mark").filter({ hasText: /parental/i }).first()
+    page
+      .locator("mark")
+      .filter({ hasText: /parental/i })
+      .first()
   ).toBeVisible()
   await expect(page.getByText("26 of 30 answers left today")).toBeVisible()
   await expect(page.getByRole("link", { name: "[1]" })).toHaveAttribute(
@@ -443,7 +475,9 @@ test("9a. Ask — Cited Answer (Dark)", async ({ page }) => {
           created_at: new Date().toISOString(),
         }) +
         sseFrame("passages", { passages: [PASSAGE_1] }) +
-        sseFrame("token", { text: "Up to 16 weeks of paid parental leave [1]." }) +
+        sseFrame("token", {
+          text: "Up to 16 weeks of paid parental leave [1].",
+        }) +
         sseFrame("done", {
           message_id: "m-dark",
           status: "answered",
@@ -500,7 +534,8 @@ test("10. Ask — Not in Documents", async ({ page }) => {
               file_type: "pdf",
               page_number: 9,
               heading: null,
-              content: "Pre-tax commuting benefits cover public transit passes.",
+              content:
+                "Pre-tax commuting benefits cover public transit passes.",
             },
           ],
         }) +
@@ -517,7 +552,10 @@ test("10. Ask — Not in Documents", async ({ page }) => {
 
   await page.goto("/")
   await page
-    .getByRole("textbox", { name: "Ask a question about your documents", exact: true })
+    .getByRole("textbox", {
+      name: "Ask a question about your documents",
+      exact: true,
+    })
     .fill("Does the company reimburse electric bike commuting?")
   await page.getByRole("button", { name: "Send question", exact: true }).click()
 
@@ -580,7 +618,9 @@ test("11a. Ask — Answers Unavailable (quota and outage toasts)", async ({
     exact: true,
   })
   await searchInput.fill("laptop again")
-  await page.getByRole("button", { name: "Search passages", exact: true }).click()
+  await page
+    .getByRole("button", { name: "Search passages", exact: true })
+    .click()
   await expect(
     page.getByText(
       "Answers are unavailable right now. Showing matching passages only."
@@ -654,7 +694,10 @@ test("11c. Ask — Exact-Word Search Only", async ({ page }) => {
 
   await page.goto("/")
   await page
-    .getByRole("textbox", { name: "Ask a question about your documents", exact: true })
+    .getByRole("textbox", {
+      name: "Ask a question about your documents",
+      exact: true,
+    })
     .fill("parental leave")
   await page.getByRole("button", { name: "Send question", exact: true }).click()
 
@@ -700,7 +743,8 @@ test("multi-turn follow-up, reload persistence, and history drawer switch/new/de
       ],
     },
   }
-  const askBodies: Array<{ question: string; conversation_id: string | null }> = []
+  const askBodies: Array<{ question: string; conversation_id: string | null }> =
+    []
 
   await page.unroute("**/conversations")
   await page.route("**/conversations", (route) =>
@@ -735,9 +779,7 @@ test("multi-turn follow-up, reload persistence, and history drawer switch/new/de
       askBodies.length === 1
         ? "Full-time employees get 16 weeks [1]."
         : "Yes, it can be split into two blocks [2]."
-    const existing = details[convId] as
-      | { messages: unknown[] }
-      | undefined
+    const existing = details[convId] as { messages: unknown[] } | undefined
     const msg = {
       id: msgId,
       question: payload.question,
@@ -750,7 +792,12 @@ test("multi-turn follow-up, reload persistence, and history drawer switch/new/de
     }
     if (!existing) {
       conversations = [
-        { id: convId, title: payload.question, updated_at: now, message_count: 1 },
+        {
+          id: convId,
+          title: payload.question,
+          updated_at: now,
+          message_count: 1,
+        },
         ...conversations,
       ]
       details[convId] = {
@@ -790,10 +837,15 @@ test("multi-turn follow-up, reload persistence, and history drawer switch/new/de
     .getByRole("button", { name: "How many weeks of parental leave do I get?" })
     .click()
   await expect(page).toHaveURL(/\?c=conv-new$/)
-  await expect(page.getByText("Full-time employees get 16 weeks [1].")).toBeVisible()
+  await expect(
+    page.getByText("Full-time employees get 16 weeks [1].")
+  ).toBeVisible()
 
   await page
-    .getByRole("textbox", { name: "Ask a question about your documents", exact: true })
+    .getByRole("textbox", {
+      name: "Ask a question about your documents",
+      exact: true,
+    })
     .fill("Can it be split?")
   await page.getByRole("button", { name: "Send question", exact: true }).click()
   await expect(
@@ -809,7 +861,9 @@ test("multi-turn follow-up, reload persistence, and history drawer switch/new/de
 
   // Reloading restores both turns from Postgres.
   await page.reload()
-  await expect(page.getByText("Full-time employees get 16 weeks [1].")).toBeVisible()
+  await expect(
+    page.getByText("Full-time employees get 16 weeks [1].")
+  ).toBeVisible()
   await expect(
     page.getByText("Yes, it can be split into two blocks [2].")
   ).toBeVisible()

@@ -1,10 +1,5 @@
 export type DocumentStatus =
-  | "queued"
-  | "indexing"
-  | "waiting_for_quota"
-  | "replacing"
-  | "ready"
-  | "failed"
+  "queued" | "indexing" | "waiting_for_quota" | "replacing" | "ready" | "failed"
 
 export type DocumentFileType = "pdf" | "docx" | "txt" | "md"
 

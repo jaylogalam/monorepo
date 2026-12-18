@@ -10,8 +10,7 @@ export type ActionError = {
 }
 
 export type ActionResult<T = void> =
-  | { ok: true; data: T }
-  | { ok: false; error: ActionError }
+  { ok: true; data: T } | { ok: false; error: ActionError }
 
 type RawAuthError = {
   code?: string
@@ -53,11 +52,17 @@ function mapCommonError(
   fallbackMessage: string
 ): ActionResult<never> {
   if (isNetworkFailure(failure)) {
-    return fail("NETWORK_ERROR", "Unable to reach the sign-in service. Check your connection and try again.")
+    return fail(
+      "NETWORK_ERROR",
+      "Unable to reach the sign-in service. Check your connection and try again."
+    )
   }
   const code = getErrorCode(failure)
   if (code === "TOO_MANY_REQUESTS" || getErrorStatus(failure) === 429) {
-    return fail("TOO_MANY_REQUESTS", "Too many requests. Wait a moment and try again.")
+    return fail(
+      "TOO_MANY_REQUESTS",
+      "Too many requests. Wait a moment and try again."
+    )
   }
   return fail(code || "UNKNOWN_ERROR", fallbackMessage)
 }
@@ -88,7 +93,11 @@ export async function signInWithPassword(
 
   const code = getErrorCode(result.failure)
   if (code === "EMAIL_NOT_VERIFIED") {
-    return fail("EMAIL_NOT_VERIFIED", "Verify your email before signing in.", "warning")
+    return fail(
+      "EMAIL_NOT_VERIFIED",
+      "Verify your email before signing in.",
+      "warning"
+    )
   }
   if (
     code === "INVALID_EMAIL_OR_PASSWORD" ||
@@ -118,12 +127,18 @@ export async function signUpWithPassword(
     code === "USER_ALREADY_EXISTS" ||
     code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL"
   ) {
-    return fail(code, "An account with this email already exists. Sign in instead.")
+    return fail(
+      code,
+      "An account with this email already exists. Sign in instead."
+    )
   }
   if (code === "PASSWORD_TOO_SHORT" || code === "INVALID_PASSWORD") {
     return fail(code, "Password must be at least 8 characters.")
   }
-  return mapCommonError(result.failure, "Could not create account. Please try again.")
+  return mapCommonError(
+    result.failure,
+    "Could not create account. Please try again."
+  )
 }
 
 function mapOtpFailure(failure: unknown): ActionResult<never> {
@@ -173,7 +188,10 @@ export async function resendVerificationCode(
     })
   )
   if (result.ok) return { ok: true, data: undefined }
-  return mapCommonError(result.failure, "Could not send a new code. Please try again.")
+  return mapCommonError(
+    result.failure,
+    "Could not send a new code. Please try again."
+  )
 }
 
 export async function sendPasswordResetCode(
@@ -189,8 +207,15 @@ export async function sendPasswordResetCode(
 
   // FR-30: never reveal whether the email has an account.
   const code = getErrorCode(result.failure)
-  if (isNetworkFailure(result.failure) || code === "TOO_MANY_REQUESTS" || getErrorStatus(result.failure) === 429) {
-    return mapCommonError(result.failure, "Could not send a reset code. Please try again.")
+  if (
+    isNetworkFailure(result.failure) ||
+    code === "TOO_MANY_REQUESTS" ||
+    getErrorStatus(result.failure) === 429
+  ) {
+    return mapCommonError(
+      result.failure,
+      "Could not send a reset code. Please try again."
+    )
   }
   return { ok: true, data: undefined }
 }

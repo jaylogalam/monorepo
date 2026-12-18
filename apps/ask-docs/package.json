@@ -7,6 +7,7 @@
     "db": "docker compose up -d",
     "dev": "turbo run dev //#server",
     "format": "turbo format",
+    "format:check": "turbo format:check",
     "lint": "turbo lint",
     "server": "uv --directory server run uvicorn ask_docs.main:app --reload --port 8000",
     "test": "turbo test",
