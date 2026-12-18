@@ -14,7 +14,7 @@ Run inside `apps/ask-docs/web/` with `pnpm <script>`: `dev` (port 5173), `build`
 
 Add shadcn components with `pnpm dlx shadcn@latest add <name>`; they land in `src/components/ui/`. Check that the `cn` import points to `@/lib/utils`: the CLI may write `from "cn"` instead.
 
-Deployed on Vercel from `main` (`vercel.json` rewrites all paths to the SPA and turns off preview deployments).
+Deployed on Vercel from `main` and `dev` (`vercel.json` rewrites all paths to the SPA and disables deployments for all other branches).
 
 ## Auth
 

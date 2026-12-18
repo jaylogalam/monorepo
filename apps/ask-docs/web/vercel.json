@@ -1,4 +1,4 @@
 {
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
-  "git": { "deploymentEnabled": { "main": true, "*": false } }
+  "git": { "deploymentEnabled": { "main": true, "dev": true, "**": false } }
 }
