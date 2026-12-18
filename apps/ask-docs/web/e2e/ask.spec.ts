@@ -194,6 +194,24 @@ test("admin sees Members and Usage nav links and can open them", async ({
   page,
 }) => {
   await mockAuth(page, { email: "alex.rivera@company.com", role: "admin" })
+  await page.route("**/members", (route) => {
+    if (route.request().resourceType() === "document") return route.continue()
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        members: [
+          {
+            id: "m-1",
+            email: "alex.rivera@company.com",
+            role: "admin",
+            signed_in: true,
+            created_at: "2026-12-17T10:00:00.000Z",
+          },
+        ],
+      }),
+    })
+  })
   await page.goto("/")
 
   const nav = page.getByRole("navigation", { name: "Primary" })

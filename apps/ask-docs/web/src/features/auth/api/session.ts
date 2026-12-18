@@ -4,10 +4,20 @@ import { signOutSession } from "@/features/auth/api/auth-actions"
 import { ApiError, apiRequest } from "@/lib/api"
 import { authClient } from "@/lib/auth"
 
+export type MemberRole = "superadmin" | "admin" | "member"
+
 export type SessionUser = {
   id: string
   email: string
-  role: string
+  role: MemberRole
+}
+
+export function isAdminRole(role: string): boolean {
+  return role === "admin" || role === "superadmin"
+}
+
+export function isSuperAdminRole(role: string): boolean {
+  return role === "superadmin"
 }
 
 export function useAuthSession() {

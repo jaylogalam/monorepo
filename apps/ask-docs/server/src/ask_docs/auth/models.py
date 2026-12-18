@@ -11,7 +11,7 @@ class Member(Base):
     __tablename__ = "members"
     __table_args__ = (
         CheckConstraint("email = lower(email)", name="members_email_lower"),
-        CheckConstraint("role in ('admin','member')", name="members_role_valid"),
+        CheckConstraint("role in ('superadmin','admin','member')", name="members_role_valid"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(

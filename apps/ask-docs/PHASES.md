@@ -100,15 +100,15 @@ flowchart LR
 
 **Outputs:**
 
-1. The server admits only allowlisted, verified emails and the operator's admin emails, and reports the user's role.
+1. The server admits only allowlisted, verified emails and the operator's `ADMIN_EMAILS` (seeded/upgraded as `superadmin`), and reports the user's role.
 2. The Ask page shows the user's email and role.
 
 **Tests:**
 
 1. An email not on the allowlist → "Ask an admin for access".
-2. An operator admin email on first sign-in → role "admin".
+2. An operator email in `ADMIN_EMAILS` on startup → role "superadmin".
 
-**Done when:** in production, an operator admin sees "admin" on the Ask page, and a user not on the allowlist sees "Ask an admin for access".
+**Done when:** in production, an operator owner sees "superadmin" on the Ask page, and a user not on the allowlist sees "Ask an admin for access".
 
 ## P5: Members page
 
@@ -127,33 +127,33 @@ flowchart LR
 
 ## P6: Adding and removing members
 
-**Description:** The admin adds and removes allowlist emails on the Members page.  
+**Description:** Admins add and remove allowlist members, while only superadmins can add or remove admins (and superadmins cannot be removed).  
 **Requirements:** FR-4
 
 **Outputs:**
 
-1. The Members page has add and remove controls.
+1. The Members page has add and remove controls scoped by role (`superadmin` can add/remove `member` and `admin`; `admin` can add/remove `member` only).
 
 **Tests:**
 
-1. An admin adds an email → that user gets in.
-2. An admin removes a user → that user's next request is refused.
+1. An admin adds a member → that user gets in; a regular admin adding or removing an admin → refused.
+2. Removing a user → that user's next request is refused.
 
 **Done when:** in production, the admin adds an email, that user signs in, and after removal their next page load shows "Ask an admin for access".
 
 ## P7: Changing roles
 
-**Description:** The admin makes a member an admin or an admin a member.  
+**Description:** Superadmins promote a member to admin or demote an admin to member.  
 **Requirements:** FR-5
 
 **Outputs:**
 
-1. The Members page has a role control for each user.
+1. The Members page provides role controls to `superadmin` users for non-superadmin rows.
 
 **Tests:**
 
-1. An admin promotes a member → that user's role is "admin".
-2. The last admin is demoted → refused.
+1. A superadmin promotes a member → that user's role is "admin".
+2. A regular admin changes a role, or anyone attempts to demote a superadmin or the last admin → refused.
 
 **Done when:** in production, the admin promotes a member, who then sees the Members link.
 

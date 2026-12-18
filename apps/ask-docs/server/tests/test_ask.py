@@ -359,7 +359,7 @@ async def test_provider_daily_quota_skips_provider(
     assert gemini.calls == []
 
 
-@pytest.mark.parametrize("role", ["member", "admin"])
+@pytest.mark.parametrize("role", ["member", "admin", "superadmin"])
 async def test_daily_limit_applies_to_every_role(
     client: ClientFactory, token: TokenFactory, role: str
 ) -> None:

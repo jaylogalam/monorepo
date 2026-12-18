@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, NavLink, useNavigate } from "react-router"
 import { BookOpenIcon, UserIcon } from "lucide-react"
 
-import { useSignOut, type SessionUser } from "@/features/auth"
+import { isAdminRole, useSignOut, type SessionUser } from "@/features/auth"
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `border-b-2 pb-1 text-sm font-medium md:py-5 ${
@@ -62,7 +62,9 @@ function AccountMenu({ user }: { user: SessionUser }) {
             </p>
             <p
               className={`mt-0.5 font-mono text-xs uppercase tracking-wider ${
-                user.role === "admin" ? "text-primary" : "text-muted-foreground"
+                isAdminRole(user.role)
+                  ? "text-primary"
+                  : "text-muted-foreground"
               }`}
             >
               {user.role}
@@ -98,7 +100,7 @@ export function AppShell({
   headerActions?: ReactNode
   children: ReactNode
 }) {
-  const admin = user.role === "admin"
+  const admin = isAdminRole(user.role)
   return (
     <div className="flex flex-1 flex-col">
       <header className="border-b bg-card">
