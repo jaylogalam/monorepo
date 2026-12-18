@@ -6,7 +6,7 @@ import { AppShell } from "@/components/AppShell"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
-import type { SessionUser } from "@/features/auth"
+import { isAdminRole, type SessionUser } from "@/features/auth"
 
 import {
   useDeleteDocument,
@@ -24,7 +24,7 @@ const INDEXING_NOTICE =
   "Indexing pauses when no one has this page open; keep it open until all documents are ready."
 
 export function DocumentsPage({ user }: { user: SessionUser }) {
-  const isAdmin = user.role === "admin"
+  const isAdmin = isAdminRole(user.role)
   const docsQuery = useDocuments()
   const retryMutation = useRetryDocument()
   const deleteMutation = useDeleteDocument()

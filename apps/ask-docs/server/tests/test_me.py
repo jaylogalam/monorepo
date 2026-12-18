@@ -83,8 +83,18 @@ async def test_admin_seed_is_idempotent(client: ClientFactory, token: TokenFacto
         async with client(["a@x.com"]) as c:
             r = await c.get("/me", headers=_auth(token(email="a@x.com", sub=_SUB)))
             assert r.status_code == 200
-            assert r.json()["role"] == "admin"
+            assert r.json()["role"] == "superadmin"
     assert _rows("select count(*) from members") == [(1,)]
+
+
+async def test_admin_seed_upgrades_existing_member_to_superadmin(
+    client: ClientFactory, token: TokenFactory
+) -> None:
+    _rows_seed("insert into members (email, role) values ('a@x.com', 'admin')")
+    async with client(["a@x.com"]) as c:
+        r = await c.get("/me", headers=_auth(token(email="a@x.com", sub=_SUB)))
+    assert r.status_code == 200
+    assert r.json()["role"] == "superadmin"
 
 
 async def test_cors_other_origin_gets_no_allow_header(client: ClientFactory) -> None:

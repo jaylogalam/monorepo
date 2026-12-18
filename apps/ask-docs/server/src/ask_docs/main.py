@@ -15,6 +15,8 @@ from ask_docs.core.logging import RequestObservabilityMiddleware, configure_logg
 from ask_docs.documents.router import router as documents_router
 from ask_docs.documents.worker import IndexingWorker
 from ask_docs.health.router import router as health_router
+from ask_docs.members.router import router as members_router
+from ask_docs.usage.router import router as usage_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -43,7 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.web_origin],
-        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
         expose_headers=["X-Request-ID"],
         allow_credentials=False,
@@ -54,6 +56,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_router)
     app.include_router(documents_router)
     app.include_router(ask_router)
+    app.include_router(members_router)
+    app.include_router(usage_router)
     return app
 
 

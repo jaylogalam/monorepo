@@ -98,21 +98,21 @@ async def test_me_security_headers_and_no_store(client: ClientFactory, token: To
     assert len(r.headers["x-request-id"]) == 32
 
 
-async def test_seed_admins_preserves_demoted_role_and_handles_empty(
+async def test_seed_admins_upgrades_to_superadmin_and_handles_empty(
     client: ClientFactory, token: TokenFactory
 ) -> None:
     async with client([]) as c:
         r_empty = await c.get("/health")
     assert r_empty.status_code == 200
 
-    _seed("insert into members (email, role) values ('demoted@x.com', 'member')")
-    async with client(["demoted@x.com", "demoted@x.com"]) as c:
+    _seed("insert into members (email, role) values ('seed@x.com', 'member')")
+    async with client(["seed@x.com", "seed@x.com"]) as c:
         r = await c.get(
             "/me",
-            headers={"Authorization": f"Bearer {token(email='demoted@x.com')}"},
+            headers={"Authorization": f"Bearer {token(email='seed@x.com')}"},
         )
     assert r.status_code == 200
-    assert r.json()["role"] == "member"
+    assert r.json()["role"] == "superadmin"
     assert _rows("select count(*) from members") == [(1,)]
 
 

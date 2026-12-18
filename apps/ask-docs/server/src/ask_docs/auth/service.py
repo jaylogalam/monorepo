@@ -21,8 +21,8 @@ async def seed_admins(session: AsyncSession, emails: list[str]) -> None:
         return
     await session.execute(
         insert(Member)
-        .values([{"email": email, "role": "admin"} for email in unique_emails])
-        .on_conflict_do_nothing(index_elements=["email"])
+        .values([{"email": email, "role": "superadmin"} for email in unique_emails])
+        .on_conflict_do_update(index_elements=["email"], set_={"role": "superadmin"})
     )
     await session.commit()
 

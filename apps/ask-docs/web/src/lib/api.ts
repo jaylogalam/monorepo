@@ -21,6 +21,14 @@ export class ApiError extends Error {
 
 let waking = false
 const listeners = new Set<() => void>()
+type ForbiddenHandler = (detail: string, path: string) => void
+let forbiddenHandler: ForbiddenHandler | null = null
+
+export function registerForbiddenHandler(
+  handler: ForbiddenHandler | null
+): void {
+  forbiddenHandler = handler
+}
 
 function setWaking(value: boolean) {
   waking = value
@@ -105,7 +113,11 @@ export async function apiFetch(
     const body = (await response.json().catch(() => ({}))) as {
       detail?: string
     }
-    throw new ApiError(response.status, body.detail ?? "Something went wrong")
+    const detail = body.detail ?? "Something went wrong"
+    if (response.status === 403 && forbiddenHandler) {
+      forbiddenHandler(detail, path)
+    }
+    throw new ApiError(response.status, detail)
   }
   return response
 }
@@ -176,8 +188,11 @@ export async function apiUpload<T>(
     }
   }
   if (result.status < 200 || result.status >= 300) {
-    const detail = (parsed as { detail?: string }).detail
-    throw new ApiError(result.status, detail ?? "Upload failed")
+    const detail = (parsed as { detail?: string }).detail ?? "Upload failed"
+    if (result.status === 403 && forbiddenHandler) {
+      forbiddenHandler(detail, path)
+    }
+    throw new ApiError(result.status, detail)
   }
   onProgress(100)
   return parsed as T

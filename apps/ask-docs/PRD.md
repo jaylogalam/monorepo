@@ -26,9 +26,10 @@ The member types a question and gets a short answer, written out as it is genera
 
 | Role | Who | Can |
 | --- | --- | --- |
-| Admin | A person who maintains the company's document library and access. | Upload, replace, and delete documents; manage the allowlist and roles; see quota use. |
+| Superadmin | An operator-seeded owner configured via `ADMIN_EMAILS`; cannot be demoted or removed. | Everything an Admin can, plus add, promote, demote, and remove Admins. |
+| Admin | A person who maintains the company's document library and access. | Upload, replace, and delete documents; add and remove Members; see quota use. |
 | Member | An employee who needs facts from company documents. | Ask questions, read passages, and open original documents. |
-| Operator | The developer who deploys and runs the app. | Set the first admins, connect the providers, and release new versions. |
+| Operator | The developer who deploys and runs the app. | Set the superadmins (`ADMIN_EMAILS`), connect the providers, and release new versions. |
 
 ## 1.5 Scenarios
 
@@ -102,10 +103,10 @@ Deferred to a later release:
 | --- | --- | --- |
 | FR-1 | Access | The user can sign in with email and password or with Google; a wrong password shows "Wrong email or password". |
 | FR-2 | Access | The app lets in only users whose email is on the allowlist; others see "Ask an admin for access". |
-| FR-3 | Access | Each email the operator lists at setup becomes an admin on first sign-in, without being on the allowlist. |
-| FR-4 | Access | The admin can add and remove allowlist emails; a removed user is refused from their next request. |
-| FR-5 | Access | The admin can make a member an admin or an admin a member; the app refuses to demote the last admin. |
-| FR-6 | Access | Members see only Ask and Documents; upload, replace, delete, and the Members page are shown to admins only. |
+| FR-3 | Access | Each email the operator lists in `ADMIN_EMAILS` becomes a `superadmin` on startup, without being manually added to the allowlist; superadmins cannot be demoted or removed. |
+| FR-4 | Access | Admins can add and remove regular members; only a `superadmin` can add or remove admins; a removed user is refused from their next request. |
+| FR-5 | Access | Only a `superadmin` can promote a member to admin or demote an admin to member; the app refuses to demote or remove a `superadmin` or the last admin. |
+| FR-6 | Access | Members see only Ask and Documents; upload, replace, delete, Members, and Usage are shown to admins and superadmins only. |
 | FR-7 | Documents | The admin can upload PDF, DOCX, TXT, and Markdown files up to 20 MB; other files are rejected with the reason. |
 | FR-8 | Documents | The app rejects a PDF with no text layer with "This PDF has no text; scanned PDFs aren't supported". |
 | FR-9 | Documents | The app rejects a file whose content matches an existing document with "Already uploaded as <title>". |
@@ -272,3 +273,4 @@ Covers: FR-28, NFR-4.
 | --- | --- | --- | --- | --- |
 | 1.0 | 2026-12-09 | Initial plan. | All | — |
 | 1.1 | 2026-12-11 | Add FR-30 password reset. | FR-30, G-4 | Users who forget their password need a way back in without an admin. |
+| 1.2 | 2026-12-17 | Add `superadmin` role for operator-seeded owners (`ADMIN_EMAILS`). | Users, FR-3 to FR-6 | Keep operator owners immutable and restrict admin creation/role changes to superadmins. |

@@ -17,7 +17,7 @@
 | Q11 | Chunks and citations | About 500 tokens within page and heading bounds. | Each chunk maps to exactly one page or heading. | 2026-12-09 |
 | Q12 | Indexing runner | In-process worker backed by a jobs table. | Render has no free workers and restarts at any time. | 2026-12-09 |
 | Q13 | Sleeping server | No keep-alive ping; pages poll while indexing. | Accepts a 1-minute wake-up in exchange for no outside service. | 2026-12-09 |
-| Q14 | Membership | Invite-only allowlist; first admins from the operator. | Protects shared free quotas from strangers. | 2026-12-09 |
+| Q14 | Membership | Invite-only allowlist with `member`, `admin`, and immutable operator-seeded `superadmin` (`ADMIN_EMAILS`). | Protects shared free quotas from strangers and prevents demoting or removing operator owners. | 2026-12-17 |
 | Q15 | Local development | Docker Compose for Postgres and RustFS (replacing archived MinIO); Neon Auth `dev` branch. | Local data stays local, and sign-in uses the production code path. | 2026-12-17 |
 | Q16 | CI | GitHub Actions with service containers. | Same images as local development, and no Neon key in CI. | 2026-12-09 |
 | Q17 | Monitoring | JSON logs and a usage table, no error tracker. | Render logs suffice for one server, and quota is the main concern. | 2026-12-09 |
@@ -123,12 +123,12 @@ Release steps:
 | Request logs | Request ID, route, status, latency, user ID, as JSON lines. | Render logs | NFR-1, NFR-2, NFR-4 |
 | Provider calls | Provider, model, token counts, latency, and 429 or 5xx status. | Render logs | NFR-7 |
 | Job events | Job ID, document ID, state change, batch count, error kind. | Render logs | FR-15, FR-18, NFR-3 |
-| Usage counts | Daily requests per provider and answers per user. | `usage` table, Members page | FR-27, FR-29 |
+| Usage counts | Daily requests per provider and answers per user. | `usage` table, Usage page | FR-27, FR-29 |
 | Answer quality | Question-set results per release. | Run by hand, noted in PROJECT.md | NFR-5, NFR-6 |
 
 Never recorded: document text, questions, answers, passages, or tokens (NFR-10).
 
-Alerts: none; the admin watches quota use on the Members page.
+Alerts: none; the admin watches quota use on the Usage page.
 
 # 8. Risks
 
