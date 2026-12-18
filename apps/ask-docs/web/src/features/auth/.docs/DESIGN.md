@@ -16,7 +16,7 @@ Imports flow strictly downward: `src/lib/{auth,api}.ts` → `api/` → `componen
 | Toast host & theme wrapper | `apps/ask-docs/web/src/components/ui/sonner.tsx` |
 | Routes | `/sign-in`, `/sign-up`, `/verify`, `/forgot`, `/reset`, `/refused` (`authRoutes`), mounted in `App.tsx` with `/` behind `RequireMember` |
 | Neon Auth and server clients | `apps/ask-docs/web/src/lib/auth.ts`, `apps/ask-docs/web/src/lib/api.ts` |
-| E2E smoke tests | `apps/ask-docs/web/e2e/auth.spec.ts` (`pnpm --filter ask-docs-web test:e2e`, `test:e2e:ui`) |
+| E2E smoke tests | `apps/ask-docs/web/e2e/auth.spec.ts` (`pnpm test:e2e`, `test:e2e:ui`) |
 
 ```text
 features/auth/

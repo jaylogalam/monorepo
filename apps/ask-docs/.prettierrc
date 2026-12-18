@@ -6,6 +6,7 @@
   "trailingComma": "es5",
   "printWidth": 80,
   "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./web/src/styles/globals.css",
   "tailwindFunctions": ["cn", "cva"],
   "overrides": [{ "files": "*.md", "options": { "proseWrap": "never" } }]
 }

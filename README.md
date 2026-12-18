@@ -1,6 +1,6 @@
 # Introduction
 
-This is a Vite monorepo template with shadcn/ui.
+A workspace repository holding standalone projects and starters.
 
 # Current projects
 

@@ -12,20 +12,20 @@ FastAPI server for AskDocs, a uv project (Python 3.13).
 ```bash
 cp .env.example .env    # fill in NEON_AUTH_URL and ADMIN_EMAILS (GEMINI_API_KEY, GROQ_API_KEY, S3_* optional locally)
 uv sync
-pnpm --filter ask-docs-server migrate
+uv run alembic upgrade head
 ```
 
 ## Commands
 
-Run from the repo root with `pnpm --filter ask-docs-server <script>`:
+Run inside `apps/ask-docs/server/`:
 
-| Script | Does |
+| Command | Does |
 | --- | --- |
-| `dev` | Runs the server on port 8000 with reload. |
-| `lint` | Ruff check and format check. |
-| `typecheck` | mypy on `src` and `tests`. |
-| `test` | pytest against the compose Postgres; tokens come from a fake JWKS. |
-| `migrate` | `alembic upgrade head` using `DATABASE_URL_UNPOOLED`. |
+| `uv run uvicorn ask_docs.main:app --reload --port 8000` | Runs the server on port 8000 with reload. |
+| `uv run ruff check . && uv run ruff format --check .` | Ruff check and format check. |
+| `uv run mypy src tests` | mypy on `src` and `tests`. |
+| `uv run pytest` | pytest against the compose Postgres; tokens come from a fake JWKS. |
+| `uv run alembic upgrade head` | Runs migrations using `DATABASE_URL_UNPOOLED`. |
 
 Layout (`src/ask_docs/`):
 

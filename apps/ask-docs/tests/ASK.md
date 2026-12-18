@@ -4,10 +4,10 @@ The Ask feature is covered across three test layers:
 
 | Layer | Framework | Run Command |
 | --- | --- | --- |
-| Backend integration & unit | pytest | `pnpm --filter ask-docs-server test` |
-| Frontend unit | Vitest | `pnpm --filter ask-docs-web test` |
-| Frontend E2E (mocked API) | Playwright | `pnpm --filter ask-docs-web test:e2e` |
-| Frontend E2E UI (interactive) | Playwright | `pnpm --filter ask-docs-web test:e2e:ui` |
+| Backend integration & unit | pytest | `uv run pytest` (from `apps/ask-docs/server/`) |
+| Frontend unit | Vitest | `pnpm test` (from `apps/ask-docs/web/`) |
+| Frontend E2E (mocked API) | Playwright | `pnpm test:e2e` (from `apps/ask-docs/web/`) |
+| Frontend E2E UI (interactive) | Playwright | `pnpm test:e2e:ui` (from `apps/ask-docs/web/`) |
 
 ---
 

@@ -1,7 +1,0 @@
-{
-  "extends": ["//"],
-  "tasks": {
-    "db": { "cache": false },
-    "dev": { "dependsOn": ["db"] }
-  }
-}

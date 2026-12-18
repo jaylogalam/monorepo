@@ -88,6 +88,6 @@ Sizes limit how long each item is, not how many there are. Requirements, parts, 
 4. Every "Not decided yet" and "to be set" has an Open Decisions row, and every row is referenced.
 5. Nothing appears in both Non-goals and Out of Scope.
 6. Every Mermaid diagram renders: `npx -y @mermaid-js/mermaid-cli -i <doc>.md -o out.md` (delete the output afterwards).
-7. `pnpm exec prettier --check <doc>.md` passes. The root `.prettierrc` sets `proseWrap: never` for Markdown, which keeps wide tables unpadded.
+7. Markdown formatting is clean (tables unpadded, no hard-wrapped prose lines; e.g. `prettier --prose-wrap never --check <doc>.md`).
 8. No HTML comments remain.
 9. Every FR and NFR belongs to at least one phase in PHASES.md and has a row in PROJECT.md Requirements.

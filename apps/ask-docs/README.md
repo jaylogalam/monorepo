@@ -13,16 +13,16 @@ Four overview docs, written in this order, guide the build. Detailed docs come l
 
 ## Parts
 
-| Part    | Folder    | Package           |
-| ------- | --------- | ----------------- |
-| Web app | `web/`    | `ask-docs-web`    |
-| Server  | `server/` | `ask-docs-server` |
+| Part    | Folder    | Package                |
+| ------- | --------- | ---------------------- |
+| Web app | `web/`    | `ask-docs-web`         |
+| Server  | `server/` | `ask-docs` (Python/uv) |
 
 ## Run it locally
 
-You need Docker, [uv](https://docs.astral.sh/uv/), pnpm, and the Neon Auth URL of the `dev` branch. Run every command from the repo root unless a step says otherwise.
+You need Docker, [uv](https://docs.astral.sh/uv/), pnpm, and the Neon Auth URL of the `dev` branch.
 
-After the one-time setup in steps 2 and 3 (env files and migrations), `pnpm dev ask-docs` from the repo root starts the database, the server, and the web app together. The steps below run each part on its own.
+After the one-time setup in steps 2 and 3 (env files and migrations), `pnpm dev` from `apps/ask-docs/` starts the database, the server, and the web app together in Turbo's split-pane TUI. The steps below run each part on its own.
 
 ### 1. Start local services
 
@@ -41,19 +41,19 @@ Copy `server/.env.example` to `server/.env`. The database and RustFS S3 URLs alr
 
 `GEMINI_API_KEY` and `GROQ_API_KEY` are optional locally; without provider keys, exact-word search and FTS-only document indexing still work.
 
-Then create the tables and start the server on http://localhost:8000:
+Then, from `apps/ask-docs/server/`, create the tables and start the server on http://localhost:8000:
 
 ```bash
-pnpm --filter ask-docs-server migrate
-pnpm --filter ask-docs-server dev
+uv run alembic upgrade head
+uv run uvicorn ask_docs.main:app --reload --port 8000
 ```
 
 ### 3. Start the web app
 
-In a second terminal, copy `web/.env.example` to `web/.env` and set `VITE_NEON_AUTH_URL` to the same Neon Auth URL. Then start the web app:
+In a second terminal inside `apps/ask-docs/web/`, copy `.env.example` to `.env` and set `VITE_NEON_AUTH_URL` to the same Neon Auth URL. Then start the web app:
 
 ```bash
-pnpm --filter ask-docs-web dev
+pnpm dev
 ```
 
 ### 4. Sign in
