@@ -33,7 +33,7 @@ export function useMember(userId: string | undefined) {
     retry: (failureCount, error) => {
       if (
         error instanceof ApiError &&
-        (error.status === 401 || error.status === 403)
+        (error.status === 0 || error.status === 401 || error.status === 403)
       ) {
         return false
       }

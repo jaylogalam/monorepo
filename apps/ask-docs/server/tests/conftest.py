@@ -23,6 +23,7 @@ for _key in (
     "S3_BUCKET",
     "S3_ACCESS_KEY_ID",
     "S3_SECRET_ACCESS_KEY",
+    "WEB_ORIGIN_REGEX",
 ):
     os.environ[_key] = ""
 
@@ -79,6 +80,7 @@ def client(private_key: Ed25519PrivateKey) -> ClientFactory:
         base.update(
             neon_auth_url=f"{ORIGIN}/neondb/auth",
             web_origin=WEB_ORIGIN,
+            web_origin_regex=None,
             admin_emails=admin_emails or [],
         )
         if settings_overrides:

@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     neon_auth_url: str
     admin_emails: Annotated[list[str], NoDecode] = []
     web_origin: str
+    web_origin_regex: str | None = None
     log_level: str = "INFO"
 
     gemini_api_key: str = ""
@@ -54,6 +55,18 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return value.rstrip("/")
         return value
+
+    @field_validator("web_origin_regex", mode="before")
+    @classmethod
+    def _empty_to_none(cls, value: object) -> object:
+        if isinstance(value, str):
+            stripped = value.strip()
+            return stripped or None
+        return value
+
+    @property
+    def allowed_origins(self) -> list[str]:
+        return [o.strip().rstrip("/") for o in self.web_origin.split(",") if o.strip()]
 
 
 @lru_cache

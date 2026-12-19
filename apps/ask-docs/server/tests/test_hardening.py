@@ -7,7 +7,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 
 from ask_docs.auth.deps import get_key_source
-from ask_docs.core.config import get_settings
+from ask_docs.core.config import Settings, get_settings
 from ask_docs.core.db import get_session
 from ask_docs.core.errors import SERVICE_UNAVAILABLE_DETAIL
 from tests.conftest import WEB_ORIGIN, ClientFactory, TokenFactory
@@ -140,3 +140,70 @@ async def test_cors_preflight_allows_content_type_and_max_age(client: ClientFact
     assert {"authorization", "content-type"}.issubset(allow_headers)
     assert good.headers["access-control-max-age"] == "600"
     assert "access-control-allow-origin" not in bad.headers
+
+
+async def test_cors_allows_multiple_comma_separated_web_origins(client: ClientFactory) -> None:
+    prod_origin = "https://prod.example.test"
+    dev_origin = "https://dev.example.test"
+    evil_origin = "https://evil.example.test"
+    async with client(settings_overrides={"web_origin": f"{prod_origin}/, {dev_origin}/"}) as c:
+        for origin in (prod_origin, dev_origin):
+            preflight = await c.options(
+                "/me",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "GET",
+                    "Access-Control-Request-Headers": "Authorization",
+                },
+            )
+            assert preflight.status_code == 200
+            assert preflight.headers["access-control-allow-origin"] == origin
+            health = await c.get("/health", headers={"Origin": origin})
+            assert health.status_code == 200
+            assert health.headers["access-control-allow-origin"] == origin
+
+        bad_preflight = await c.options(
+            "/me",
+            headers={"Origin": evil_origin, "Access-Control-Request-Method": "GET"},
+        )
+        bad_health = await c.get("/health", headers={"Origin": evil_origin})
+    assert "access-control-allow-origin" not in bad_preflight.headers
+    assert "access-control-allow-origin" not in bad_health.headers
+
+
+async def test_cors_allows_origin_matching_web_origin_regex(client: ClientFactory) -> None:
+    prod_origin = "https://ask-docs-sigma.vercel.app"
+    preview_origin = "https://ask-docs-cf7keiszt-jaylo3.vercel.app"
+    evil_preview_origin = "https://ask-docs-cf7keiszt-evil.vercel.app"
+    evil_origin = "https://evil.example.test"
+    regex = r"^https://ask-docs-[a-z0-9-]+-jaylo3\.vercel\.app$"
+
+    empty_settings = Settings(**{**get_settings().model_dump(), "web_origin_regex": ""})
+    assert empty_settings.web_origin_regex is None
+
+    async with client(
+        settings_overrides={"web_origin": prod_origin, "web_origin_regex": regex}
+    ) as c:
+        for origin in (prod_origin, preview_origin):
+            preflight = await c.options(
+                "/me",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "GET",
+                    "Access-Control-Request-Headers": "Authorization",
+                },
+            )
+            assert preflight.status_code == 200
+            assert preflight.headers["access-control-allow-origin"] == origin
+            health = await c.get("/health", headers={"Origin": origin})
+            assert health.status_code == 200
+            assert health.headers["access-control-allow-origin"] == origin
+
+        for origin in (evil_preview_origin, evil_origin):
+            bad_preflight = await c.options(
+                "/me",
+                headers={"Origin": origin, "Access-Control-Request-Method": "GET"},
+            )
+            bad_health = await c.get("/health", headers={"Origin": origin})
+            assert "access-control-allow-origin" not in bad_preflight.headers
+            assert "access-control-allow-origin" not in bad_health.headers
