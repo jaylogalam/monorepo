@@ -5,4 +5,4 @@ Starter for a new React + TypeScript + Vite frontend. Copy it to `apps/<app>/web
 - `src/main.tsx`: entry point.
 - `src/App.tsx`: root component.
 - `src/components/`: app components.
-- `components.json`: shadcn/ui config; shared components live in `@workspace/ui`.
+- `components.json`: shadcn/ui config; components live in `src/components/ui/`.

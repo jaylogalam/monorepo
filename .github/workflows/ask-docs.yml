@@ -10,10 +10,19 @@ on:
     paths:
       - "apps/ask-docs/**"
       - ".github/workflows/ask-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ask-docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   server:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: apps/ask-docs/server
@@ -40,23 +49,64 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: "apps/ask-docs/server/uv.lock"
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy src tests
       - run: uv run alembic upgrade head
-      - run: uv run pytest
+      - run: uv run pytest -v --tb=short
 
   web:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/ask-docs
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/ask-docs/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
+          cache-dependency-path: apps/ask-docs/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter ask-docs-web format:check
       - run: pnpm --filter ask-docs-web lint
       - run: pnpm --filter ask-docs-web typecheck
+      - run: pnpm --filter ask-docs-web test
       - run: pnpm --filter ask-docs-web build
+
+  web-e2e:
+    needs: [web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/ask-docs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/ask-docs/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/ask-docs/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter ask-docs-web exec playwright install --with-deps chromium
+      - run: pnpm --filter ask-docs-web test:e2e
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && failure() }}
+        with:
+          name: playwright-report
+          path: |
+            apps/ask-docs/web/playwright-report/
+            apps/ask-docs/web/test-results/
+          retention-days: 7

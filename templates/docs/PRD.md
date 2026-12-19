@@ -1,6 +1,6 @@
 # <Product Name>: Product Requirements Document
 
-<!-- Why the project exists and what this release must do. How it is built: ARCHITECTURE.md; progress and open decisions: PROJECT.md.
+<!-- Why the project exists, what this release must do, and its main flows. How it is built: ARCHITECTURE.md; build order: PHASES.md; status and open decisions: PROJECT.md.
 - IDs: goals G-n, functional requirements FR-n, non-functional requirements NFR-n, numbered in order. A removed item keeps its row: "Removed in <version>: <reason>".
 - Refer only to earlier sections; other docs refer here by ID.
 - Tables for items with IDs or several fields, numbered lists for short items, prose only in Summary and Problem.
@@ -74,11 +74,15 @@
 
 <!-- One intro line, then a table: Goal (ID and short name), Met when (plain words, no numbers), Requirements (IDs). Every goal has at least one requirement. -->
 
-# 4. Glossary
+# 4. Main Flows
+
+<!-- One subsection per core flow: a Mermaid flowchart or sequence diagram (participants are the app's parts, failure branches included), then a "Covers" line with requirement IDs. Step order only. -->
+
+# 5. Glossary
 
 <!-- Table: Term, Meaning (one plain sentence). Add terms a newcomer might not know. -->
 
-# 5. Revision History
+# 6. Revision History
 
 <!-- One row per version, oldest first: Version, Date, Change, Affects (IDs or sections), Reason. -->
 
