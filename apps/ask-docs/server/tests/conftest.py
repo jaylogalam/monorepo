@@ -16,8 +16,19 @@ os.environ.setdefault("DATABASE_URL_UNPOOLED", os.environ["DATABASE_URL"])
 os.environ.setdefault("NEON_AUTH_URL", "https://auth.example.test/neondb/auth")
 os.environ.setdefault("WEB_ORIGIN", "http://localhost:5173")
 
-from ask_docs.auth import get_key_source  # noqa: E402
-from ask_docs.config import Settings, get_settings  # noqa: E402
+for _key in (
+    "GEMINI_API_KEY",
+    "GROQ_API_KEY",
+    "S3_ENDPOINT_URL",
+    "S3_BUCKET",
+    "S3_ACCESS_KEY_ID",
+    "S3_SECRET_ACCESS_KEY",
+    "WEB_ORIGIN_REGEX",
+):
+    os.environ[_key] = ""
+
+from ask_docs.auth.deps import get_key_source  # noqa: E402
+from ask_docs.core.config import Settings, get_settings  # noqa: E402
 from ask_docs.main import create_app  # noqa: E402
 
 ORIGIN = "https://auth.example.test"
@@ -44,7 +55,12 @@ def private_key() -> Ed25519PrivateKey:
 def clean_members() -> Iterator[None]:
     engine = create_engine(get_settings().database_url_unpooled)
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE members"))
+        conn.execute(
+            text(
+                "TRUNCATE messages, conversations, usage, chunks, "
+                "indexing_jobs, documents, members CASCADE"
+            )
+        )
     engine.dispose()
     yield
 
@@ -54,16 +70,28 @@ def client(private_key: Ed25519PrivateKey) -> ClientFactory:
     """Starts the app, lifespan included, with the fake JWKS: `async with client(...) as c`."""
 
     @asynccontextmanager
-    async def start(admin_emails: list[str] | None = None) -> AsyncIterator[AsyncClient]:
+    async def start(
+        admin_emails: list[str] | None = None,
+        overrides: dict[Any, Callable[..., Any]] | None = None,
+        settings_overrides: dict[str, Any] | None = None,
+        run_worker: bool = True,
+    ) -> AsyncIterator[AsyncClient]:
         base = get_settings().model_dump()
         base.update(
             neon_auth_url=f"{ORIGIN}/neondb/auth",
             web_origin=WEB_ORIGIN,
+            web_origin_regex=None,
             admin_emails=admin_emails or [],
         )
+        if settings_overrides:
+            base.update(settings_overrides)
         app = create_app(Settings(**base))
         app.dependency_overrides[get_key_source] = lambda: FakeKeys(private_key)
+        if overrides:
+            app.dependency_overrides.update(overrides)
         async with app.router.lifespan_context(app):
+            if not run_worker:
+                await app.state.indexing_worker.stop()
             transport = ASGITransport(app=app)
             async with AsyncClient(transport=transport, base_url="http://test") as c:
                 yield c

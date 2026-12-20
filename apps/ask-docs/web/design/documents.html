@@ -1,0 +1,2947 @@
+<!-- 12. Documents — Member -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents — Member — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="true" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-10 flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Documents</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1 tabular-nums">10 company documents in the library</p>
+        </div>
+        <div class="relative flex items-center w-full sm:w-80">
+          <i data-lucide="search" class="absolute left-3 text-light-on-surface-variant pointer-events-none w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <input type="search" placeholder="Search documents…" class="w-full pl-10 pr-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="border-t border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="py-3 pr-4 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Title</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Type</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Pages</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Uploaded</th>
+              <th scope="col" class="py-3 pl-4 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant/60">
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">Parental Leave Policy.pdf</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">18</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Nov 14, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-success">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">Employee Handbook.docx</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">DOCX</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">42</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Oct 29, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-success">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">Travel Policy.pdf</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">14</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Nov 03, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-success">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">IT Security Guidelines.md</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">MD</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">9</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 01, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-success">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">Onboarding Checklist.txt</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">TXT</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">4</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Nov 20, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-success">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">Benefits Overview 2026.md</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">MD</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">22</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 05, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-success">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 font-title text-title-sm text-light-on-surface">Remote Work &amp; Stipend Policy.pdf</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">11</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 08, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-warning">Indexing</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">Code of Conduct.pdf</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">26</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Sep 12, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-success">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 font-title text-title-sm text-light-on-surface">Q4 All-Hands Briefing.docx</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">DOCX</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">7</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 11, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-light-on-surface-variant">Queued</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 font-title text-title-sm text-light-on-surface">Scanned Lease Addendum.pdf</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">6</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 10, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-light-error">Failed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) {
+          closeMenu();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) {
+          closeMenu();
+          btn.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 13. Documents — Admin -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents — Admin — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Top Bar -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Documents</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Members</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Usage</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">alex.rivera@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary mt-0.5">admin</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-10 flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Documents</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">Manage the company library, replace outdated policies, and monitor indexing.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="relative flex items-center w-64">
+            <i data-lucide="search" class="absolute left-3 text-light-on-surface-variant pointer-events-none w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <input type="search" placeholder="Filter documents…" class="w-full pl-10 pr-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg cursor-pointer">
+            <i data-lucide="file-up" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Upload documents</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Table with Overflow Row Menu -->
+      <div class="w-full overflow-visible">
+        <table class="w-full text-left border-collapse">
+          <thead class="border-t border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="py-3 pr-4 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Title</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Type</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Pages</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Uploaded</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Status</th>
+              <th scope="col" class="py-3 pl-4 text-right font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant/60">
+            <!-- Ready -->
+            <tr>
+              <td class="py-3.5 pr-4">
+                <a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">Parental Leave Policy.pdf</a>
+              </td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">18</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Nov 14, 2026</td>
+              <td class="px-4 py-3.5 font-label text-label-md text-success">Ready</td>
+              <td class="py-3.5 pl-4 text-right">
+                <div class="relative inline-block text-left">
+                  <button type="button" data-row-menu-btn aria-haspopup="menu" aria-expanded="true" aria-label="Actions for Parental Leave Policy.pdf" class="w-8 h-8 rounded inline-flex items-center justify-center bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high cursor-pointer">
+                    <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div role="menu" data-row-menu class="absolute right-0 top-full mt-1 w-40 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1 z-20 text-left">
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-container cursor-pointer">Open</button>
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-container cursor-pointer">Replace file</button>
+                    <div class="my-1 border-t border-light-outline-variant/60"></div>
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-error hover:bg-light-surface-container cursor-pointer">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Replacing... -->
+            <tr>
+              <td class="py-3.5 pr-4">
+                <a href="#" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">Employee Handbook.docx</a>
+                <div class="font-body text-body-sm text-light-on-surface-variant">Previous version remains searchable while replacing</div>
+              </td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">DOCX</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">42</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 13, 2026</td>
+              <td class="px-4 py-3.5 font-label text-label-md text-light-primary">Replacing…</td>
+              <td class="py-3.5 pl-4 text-right">
+                <div class="relative inline-block text-left">
+                  <button type="button" data-row-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Employee Handbook.docx" class="w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                    <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div role="menu" data-row-menu hidden class="absolute right-0 top-full mt-1 w-40 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1 z-20 text-left">
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-container cursor-pointer">Open</button>
+                    <button type="button" role="menuitem" disabled class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant opacity-40 cursor-not-allowed">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Indexing -->
+            <tr>
+              <td class="py-3.5 pr-4 font-title text-title-sm text-light-on-surface">Remote Work &amp; Stipend Policy.pdf</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">11</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 13, 2026</td>
+              <td class="px-4 py-3.5">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-warning">Indexing</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">64%</span>
+                </div>
+              </td>
+              <td class="py-3.5 pl-4 text-right">
+                <div class="relative inline-block text-left">
+                  <button type="button" data-row-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Remote Work &amp; Stipend Policy.pdf" class="w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                    <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div role="menu" data-row-menu hidden class="absolute right-0 top-full mt-1 w-40 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1 z-20 text-left">
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-error hover:bg-light-surface-container cursor-pointer">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Queued -->
+            <tr>
+              <td class="py-3.5 pr-4 font-title text-title-sm text-light-on-surface">Q4 All-Hands Briefing.docx</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">DOCX</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">7</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 13, 2026</td>
+              <td class="px-4 py-3.5 font-label text-label-md text-light-on-surface-variant">Queued</td>
+              <td class="py-3.5 pl-4 text-right">
+                <div class="relative inline-block text-left">
+                  <button type="button" data-row-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Q4 All-Hands Briefing.docx" class="w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                    <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div role="menu" data-row-menu hidden class="absolute right-0 top-full mt-1 w-40 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1 z-20 text-left">
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-error hover:bg-light-surface-container cursor-pointer">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Waiting for quota -->
+            <tr>
+              <td class="py-3.5 pr-4 font-title text-title-sm text-light-on-surface">2027 Engineering Roadmap.md</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">MD</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">15</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 13, 2026</td>
+              <td class="px-4 py-3.5 font-label text-label-md text-warning">Waiting for quota</td>
+              <td class="py-3.5 pl-4 text-right">
+                <div class="relative inline-block text-left">
+                  <button type="button" data-row-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Actions for 2027 Engineering Roadmap.md" class="w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                    <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div role="menu" data-row-menu hidden class="absolute right-0 top-full mt-1 w-40 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1 z-20 text-left">
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-error hover:bg-light-surface-container cursor-pointer">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Failed with Retry + Delete in Overflow Menu -->
+            <tr>
+              <td class="py-3.5 pr-4">
+                <div class="font-title text-title-sm text-light-on-surface">Scanned Lease Addendum.pdf</div>
+                <div class="font-body text-body-sm text-light-error">This PDF has no text; scanned PDFs aren&#39;t supported</div>
+              </td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">6</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 10, 2026</td>
+              <td class="px-4 py-3.5 font-label text-label-md text-light-error">Failed</td>
+              <td class="py-3.5 pl-4 text-right">
+                <div class="relative inline-block text-left">
+                  <button type="button" data-row-menu-btn aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Scanned Lease Addendum.pdf" class="w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                    <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div role="menu" data-row-menu hidden class="absolute right-0 top-full mt-1 w-40 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1 z-20 text-left">
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container cursor-pointer">Retry</button>
+                    <div class="my-1 border-t border-light-outline-variant/60"></div>
+                    <button type="button" role="menuitem" class="w-full text-left px-3.5 py-2 font-label text-label-md text-light-error hover:bg-light-surface-container cursor-pointer">Delete</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <!-- Top-right Toast -->
+  <div aria-live="polite" class="fixed top-20 right-6 z-50 w-80 max-w-[calc(100vw-3rem)]">
+    <div id="toast-indexing" role="status" class="flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant border-l-4 border-l-light-primary shadow-md">
+      <i data-lucide="info" class="shrink-0 mt-0.5 w-4 h-4 text-light-primary" aria-hidden="true"></i>
+      <span class="font-body text-body-sm flex-1">Indexing pauses when no one has this page open; keep it open until all documents are ready.</span>
+      <button type="button" data-toast-dismiss="toast-indexing" aria-label="Dismiss notification" class="text-light-on-surface-variant hover:text-light-on-surface p-0.5 rounded cursor-pointer shrink-0">
+        <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      document.querySelectorAll('[data-toast-dismiss]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var el = document.getElementById(btn.getAttribute('data-toast-dismiss'));
+          if (el) el.hidden = true;
+        });
+      });
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (btn && menu) {
+        function closeProfile() {
+          menu.hidden = true;
+          btn.setAttribute('aria-expanded', 'false');
+        }
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !menu.hidden;
+          menu.hidden = isOpen;
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function (e) {
+          if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeProfile();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !menu.hidden) { closeProfile(); btn.focus(); }
+        });
+      }
+
+      const rowBtns = document.querySelectorAll('[data-row-menu-btn]');
+      function closeAllRowMenus() {
+        document.querySelectorAll('[data-row-menu]').forEach(function (m) { m.hidden = true; });
+        rowBtns.forEach(function (b) {
+          b.setAttribute('aria-expanded', 'false');
+          b.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+          b.classList.add('text-light-on-surface-variant');
+        });
+      }
+      rowBtns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const m = b.nextElementSibling;
+          const willOpen = m.hidden;
+          closeAllRowMenus();
+          if (willOpen) {
+            m.hidden = false;
+            b.setAttribute('aria-expanded', 'true');
+            b.classList.add('bg-light-surface-container', 'text-light-on-surface');
+            b.classList.remove('text-light-on-surface-variant');
+          }
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-row-menu]') && !e.target.closest('[data-row-menu-btn]')) {
+          closeAllRowMenus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 15. Documents — Delete Dialog -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Document — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">alex.rivera@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary mt-0.5">admin</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 flex items-center justify-center p-8 bg-light-surface-dim">
+      <div role="alertdialog" aria-labelledby="del-title" aria-describedby="del-desc" class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 flex flex-col gap-4">
+        <header class="flex items-start justify-between gap-4">
+          <h1 id="del-title" class="font-headline text-headline-sm text-light-on-surface">Delete &#34;Travel Policy.pdf&#34;?</h1>
+          <button type="button" aria-label="Close dialog" class="p-1 rounded text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          </button>
+        </header>
+        <p id="del-desc" class="font-body text-body-md text-light-on-surface-variant">
+          This document and all of its indexed passages will be permanently deleted. Staff will no longer see it in Ask results.
+        </p>
+        <footer class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg cursor-pointer">Cancel</button>
+          <button type="button" class="px-4 py-2 rounded bg-light-error text-light-on-error hover:opacity-90 font-label text-label-lg cursor-pointer">Delete document</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 12a. Documents — Member (Dark) -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents — Member (Dark) — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-dark-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(166, 202, 237, 0.06), transparent 70%),
+        radial-gradient(rgba(166, 202, 237, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-dark-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-dark-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-dark-primary border-b-2 border-dark-primary py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-dark-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-dark-surface-container-low border border-dark-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-dark-outline-variant/60">
+              <p class="font-body text-body-sm text-dark-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-dark-primary hover:bg-dark-surface-container-high transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-10 flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface">Documents</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant mt-1 tabular-nums">10 company documents in the library</p>
+        </div>
+        <div class="relative flex items-center w-full sm:w-80">
+          <i data-lucide="search" class="absolute left-3 text-dark-on-surface-variant pointer-events-none w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <input type="search" placeholder="Search documents…" class="w-full pl-10 pr-3.5 py-2 rounded bg-dark-surface-container-low border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="border-t border-b border-dark-outline-variant">
+            <tr>
+              <th scope="col" class="py-3 pr-4 font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant">Title</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant">Type</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant">Pages</th>
+              <th scope="col" class="px-4 py-3 font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant">Uploaded</th>
+              <th scope="col" class="py-3 pl-4 font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-dark-outline-variant/60">
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-dark-on-surface hover:text-dark-primary hover:underline">Parental Leave Policy.pdf</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-dark-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">18</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">Nov 14, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-dark-secondary">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-dark-on-surface hover:text-dark-primary hover:underline">Employee Handbook.docx</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-dark-on-surface-variant">DOCX</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">42</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">Oct 29, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-dark-secondary">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-dark-on-surface hover:text-dark-primary hover:underline">Travel Policy.pdf</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-dark-on-surface-variant">PDF</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">14</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">Nov 03, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-dark-secondary">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4"><a href="#" class="font-title text-title-sm text-dark-on-surface hover:text-dark-primary hover:underline">IT Security Guidelines.md</a></td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-dark-on-surface-variant">MD</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">9</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">Dec 01, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-dark-secondary">Ready</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 font-title text-title-sm text-dark-on-surface">Onboarding Checklist.txt</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-dark-on-surface-variant">TXT</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">4</td>
+              <td class="px-4 py-3.5 font-body text-body-md text-dark-on-surface-variant tabular-nums">Nov 20, 2026</td>
+              <td class="py-3.5 pl-4 font-label text-label-md text-dark-tertiary">Indexing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 16a. Documents — Empty (Admin) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents — Empty (Admin) — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Documents</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Members</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Usage</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">alex.rivera@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary mt-0.5">admin</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-10 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Documents</h1>
+        <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg cursor-pointer">
+          <i data-lucide="file-up" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Upload documents</span>
+        </button>
+      </div>
+
+      <div class="flex-1 border-t border-light-outline-variant py-20 flex flex-col items-center justify-center text-center gap-4">
+        <div class="flex flex-col gap-1.5 max-w-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">No documents yet. Upload your first document.</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Add company policies, handbooks, or manuals (PDF, DOCX, TXT, or Markdown, up to 20 MB each) so staff can start asking questions.
+          </p>
+        </div>
+        <button type="button" class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg cursor-pointer">
+          <i data-lucide="file-up" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Upload your first document</span>
+        </button>
+      </div>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 14. Documents — Upload Dialog -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Documents — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dimmed Background Admin Page -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          <nav class="flex items-center gap-6">
+            <span class="font-label text-label-lg text-light-on-surface-variant">Ask</span>
+            <span class="font-label text-label-lg text-light-primary">Documents</span>
+            <span class="font-label text-label-lg text-light-on-surface-variant">Members</span>
+            <span class="font-label text-label-lg text-light-on-surface-variant">Usage</span>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">alex.rivera@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary mt-0.5">admin</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrim + Centered Upload Dialog -->
+    <div class="flex-1 flex items-center justify-center p-8 pb-24 bg-light-surface-dim">
+      <div role="dialog" aria-labelledby="upload-title" class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 flex flex-col gap-5">
+        <header class="flex items-start justify-between gap-4">
+          <div>
+            <h1 id="upload-title" class="font-headline text-headline-md text-light-on-surface">Upload documents</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Accepted types: PDF, DOCX, TXT, Markdown (max 20 MB per file)</p>
+          </div>
+          <button type="button" aria-label="Close dialog" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <!-- File Picker Zone -->
+        <div id="dropzone" class="p-6 rounded-lg border border-dashed border-light-primary bg-light-primary-tint flex flex-col items-center text-center gap-2 transition-colors">
+          <i data-lucide="file-up" class="text-light-primary w-7 h-7 shrink-0" aria-hidden="true"></i>
+          <p class="font-title text-title-sm text-light-on-surface">Choose files to upload or drag them here</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">PDF, DOCX, TXT, MD · Max 20 MB</p>
+          <input id="file-input" type="file" multiple accept=".pdf,.docx,.txt,.md" class="sr-only">
+          <button id="select-files-btn" type="button" class="mt-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md cursor-pointer">Select files</button>
+        </div>
+
+        <!-- Upload Queue (shown after files are selected or dragged) -->
+        <section id="upload-queue" aria-label="Upload status" hidden class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="px-4 py-2.5 bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-title text-title-sm text-light-on-surface">1 uploading · 4 failed</span>
+            <div class="flex items-center gap-1">
+              <button id="upload-queue-toggle" type="button" aria-expanded="true" aria-controls="upload-queue-list" aria-label="Collapse upload queue" class="p-1 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                <i id="upload-queue-chevron" data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button id="upload-queue-close" type="button" aria-label="Clear upload queue" class="p-1 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="upload-queue-list" class="divide-y divide-light-outline-variant/60">
+            <!-- In Progress -->
+            <div class="px-4 py-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="file-text" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+                  <span class="font-body text-body-sm text-light-on-surface truncate">Security_Training_2026.pdf</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">72%</span>
+              </div>
+              <div class="pl-6">
+                <div class="w-full h-1 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-3/4 rounded-full bg-light-primary"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rejection: Already uploaded -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Travel_Policy_v2.pdf</p>
+                  <p class="font-body text-body-sm text-light-error">Already uploaded as Travel Policy</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: File > 20 MB -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Design_Archive.pdf</p>
+                  <p class="font-body text-body-sm text-light-error">File is larger than 20 MB</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: Unsupported file type -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Org_Chart.xlsx</p>
+                  <p class="font-body text-body-sm text-light-error">Unsupported type · Use PDF, DOCX, TXT, or MD</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: Library full -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5 bg-warning-container/40">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-warning shrink-0 mt-0.5" aria-hidden="true"></i>
+                <p class="font-body text-body-sm text-light-on-surface">The library is full (1,000 documents)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const pBtn = document.getElementById('profile-menu-button');
+      const pMenu = document.getElementById('profile-menu');
+      if (pBtn && pMenu) {
+        function closeProfile() {
+          pMenu.hidden = true;
+          pBtn.setAttribute('aria-expanded', 'false');
+        }
+        pBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !pMenu.hidden;
+          pMenu.hidden = isOpen;
+          pBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function (e) {
+          if (!pMenu.hidden && !pMenu.contains(e.target) && e.target !== pBtn) closeProfile();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !pMenu.hidden) { closeProfile(); pBtn.focus(); }
+        });
+      }
+
+      const queue = document.getElementById('upload-queue');
+      const list = document.getElementById('upload-queue-list');
+      const toggle = document.getElementById('upload-queue-toggle');
+      const close = document.getElementById('upload-queue-close');
+      const selectBtn = document.getElementById('select-files-btn');
+      const fileInput = document.getElementById('file-input');
+      const dropzone = document.getElementById('dropzone');
+
+      function showQueue() {
+        if (dropzone) dropzone.hidden = true;
+        if (queue) queue.hidden = false;
+        if (list) list.hidden = false;
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+      }
+
+      if (selectBtn && fileInput) {
+        selectBtn.addEventListener('click', function () {
+          fileInput.click();
+        });
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) showQueue();
+        });
+      }
+      if (dropzone) {
+        dropzone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          dropzone.classList.add('bg-light-surface-container');
+        });
+        dropzone.addEventListener('dragleave', function () {
+          dropzone.classList.remove('bg-light-surface-container');
+        });
+        dropzone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('bg-light-surface-container');
+          showQueue();
+        });
+      }
+      if (toggle && list) {
+        toggle.addEventListener('click', function () {
+          const isOpen = !list.hidden;
+          list.hidden = isOpen;
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          toggle.setAttribute('aria-label', isOpen ? 'Expand upload queue' : 'Collapse upload queue');
+          const icon = document.getElementById('upload-queue-chevron');
+          if (icon) icon.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      }
+      if (close && queue) {
+        close.addEventListener('click', function () {
+          queue.hidden = true;
+          if (dropzone) dropzone.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 14a. Documents — Upload Queue -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Documents — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dimmed Background Admin Page -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          <nav class="flex items-center gap-6">
+            <span class="font-label text-label-lg text-light-on-surface-variant">Ask</span>
+            <span class="font-label text-label-lg text-light-primary">Documents</span>
+            <span class="font-label text-label-lg text-light-on-surface-variant">Members</span>
+            <span class="font-label text-label-lg text-light-on-surface-variant">Usage</span>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">alex.rivera@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary mt-0.5">admin</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrim + Centered Upload Dialog -->
+    <div class="flex-1 flex items-center justify-center p-8 pb-24 bg-light-surface-dim">
+      <div role="dialog" aria-labelledby="upload-title" class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 flex flex-col gap-5">
+        <header class="flex items-start justify-between gap-4">
+          <div>
+            <h1 id="upload-title" class="font-headline text-headline-md text-light-on-surface">Upload documents</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Accepted types: PDF, DOCX, TXT, Markdown (max 20 MB per file)</p>
+          </div>
+        </header>
+
+        <!-- Upload Queue (shown after files are selected or dragged) -->
+        <section id="upload-queue" aria-label="Upload status" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="px-4 py-2.5 bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-title text-title-sm text-light-on-surface">1 uploading · 4 failed</span>
+            <div class="flex items-center gap-1">
+              <button id="upload-queue-toggle" type="button" aria-expanded="true" aria-controls="upload-queue-list" aria-label="Collapse upload queue" class="p-1 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                <i id="upload-queue-chevron" data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="upload-queue-list" class="divide-y divide-light-outline-variant/60">
+            <!-- In Progress -->
+            <div class="px-4 py-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="file-text" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+                  <span class="font-body text-body-sm text-light-on-surface truncate">Security_Training_2026.pdf</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">72%</span>
+              </div>
+              <div class="pl-6">
+                <div class="w-full h-1 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-3/4 rounded-full bg-light-primary"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rejection: Already uploaded -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Travel_Policy_v2.pdf</p>
+                  <p class="font-body text-body-sm text-light-error">Already uploaded as Travel Policy</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: File > 20 MB -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Design_Archive.pdf</p>
+                  <p class="font-body text-body-sm text-light-error">File is larger than 20 MB</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: Unsupported file type -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Org_Chart.xlsx</p>
+                  <p class="font-body text-body-sm text-light-error">Unsupported type · Use PDF, DOCX, TXT, or MD</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: Library full -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5 bg-warning-container/40">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-warning shrink-0 mt-0.5" aria-hidden="true"></i>
+                <p class="font-body text-body-sm text-light-on-surface">The library is full (1,000 documents)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="flex items-center justify-end gap-3 pt-2 border-t border-light-outline-variant">
+          <button id="upload-done-btn" type="button" disabled aria-disabled="true" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant font-label text-label-lg opacity-50 cursor-not-allowed">Done</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const pBtn = document.getElementById('profile-menu-button');
+      const pMenu = document.getElementById('profile-menu');
+      if (pBtn && pMenu) {
+        function closeProfile() {
+          pMenu.hidden = true;
+          pBtn.setAttribute('aria-expanded', 'false');
+        }
+        pBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !pMenu.hidden;
+          pMenu.hidden = isOpen;
+          pBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function (e) {
+          if (!pMenu.hidden && !pMenu.contains(e.target) && e.target !== pBtn) closeProfile();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !pMenu.hidden) { closeProfile(); pBtn.focus(); }
+        });
+      }
+
+      const queue = document.getElementById('upload-queue');
+      const list = document.getElementById('upload-queue-list');
+      const toggle = document.getElementById('upload-queue-toggle');
+      const close = document.getElementById('upload-queue-close');
+      const selectBtn = document.getElementById('select-files-btn');
+      const fileInput = document.getElementById('file-input');
+      const dropzone = document.getElementById('dropzone');
+
+      function showQueue() {
+        if (queue) queue.hidden = false;
+        if (list) list.hidden = false;
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+      }
+
+      if (selectBtn && fileInput) {
+        selectBtn.addEventListener('click', function () {
+          fileInput.click();
+        });
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) showQueue();
+        });
+      }
+      if (dropzone) {
+        dropzone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          dropzone.classList.add('bg-light-surface-container');
+        });
+        dropzone.addEventListener('dragleave', function () {
+          dropzone.classList.remove('bg-light-surface-container');
+        });
+        dropzone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('bg-light-surface-container');
+          showQueue();
+        });
+      }
+      if (toggle && list) {
+        toggle.addEventListener('click', function () {
+          const isOpen = !list.hidden;
+          list.hidden = isOpen;
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          toggle.setAttribute('aria-label', isOpen ? 'Expand upload queue' : 'Collapse upload queue');
+          const icon = document.getElementById('upload-queue-chevron');
+          if (icon) icon.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      }
+      if (close && queue) {
+        close.addEventListener('click', function () { queue.hidden = true; });
+      }
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 14b. Documents — Upload Complete -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Documents — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dimmed Background Admin Page -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          <nav class="flex items-center gap-6">
+            <span class="font-label text-label-lg text-light-on-surface-variant">Ask</span>
+            <span class="font-label text-label-lg text-light-primary">Documents</span>
+            <span class="font-label text-label-lg text-light-on-surface-variant">Members</span>
+            <span class="font-label text-label-lg text-light-on-surface-variant">Usage</span>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">alex.rivera@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-primary mt-0.5">admin</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrim + Centered Upload Dialog -->
+    <div class="flex-1 flex items-center justify-center p-8 pb-24 bg-light-surface-dim">
+      <div role="dialog" aria-labelledby="upload-title" class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 flex flex-col gap-5">
+        <header class="flex items-start justify-between gap-4">
+          <div>
+            <h1 id="upload-title" class="font-headline text-headline-md text-light-on-surface">Upload documents</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Accepted types: PDF, DOCX, TXT, Markdown (max 20 MB per file)</p>
+          </div>
+          <button type="button" aria-label="Close dialog" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <!-- Upload Queue (all files finished) -->
+        <section id="upload-queue" aria-label="Upload status" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="px-4 py-2.5 bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-title text-title-sm text-light-on-surface">1 uploaded · 4 failed</span>
+            <div class="flex items-center gap-1">
+              <button id="upload-queue-toggle" type="button" aria-expanded="true" aria-controls="upload-queue-list" aria-label="Collapse upload queue" class="p-1 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                <i id="upload-queue-chevron" data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="upload-queue-list" class="divide-y divide-light-outline-variant/60">
+            <!-- Completed -->
+            <div class="px-4 py-3 flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <i data-lucide="file-check-2" class="w-4 h-4 text-light-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-body text-body-sm text-light-on-surface truncate">Security_Training_2026.pdf</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-primary shrink-0">Uploaded</span>
+            </div>
+
+            <!-- Rejection: Already uploaded -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Travel_Policy_v2.pdf</p>
+                  <p class="font-body text-body-sm text-light-error">Already uploaded as Travel Policy</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: File > 20 MB -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Design_Archive.pdf</p>
+                  <p class="font-body text-body-sm text-light-error">File is larger than 20 MB</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: Unsupported file type -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="file-x" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div class="min-w-0">
+                  <p class="font-body text-body-sm text-light-on-surface truncate">Org_Chart.xlsx</p>
+                  <p class="font-body text-body-sm text-light-error">Unsupported type · Use PDF, DOCX, TXT, or MD</p>
+                </div>
+              </div>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-light-error shrink-0 mt-0.5" aria-hidden="true"></i>
+            </div>
+
+            <!-- Rejection: Library full -->
+            <div role="alert" class="px-4 py-2.5 flex items-start justify-between gap-2.5 bg-warning-container/40">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-warning shrink-0 mt-0.5" aria-hidden="true"></i>
+                <p class="font-body text-body-sm text-light-on-surface">The library is full (1,000 documents)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="flex items-center justify-end gap-3 pt-2 border-t border-light-outline-variant">
+          <button id="upload-done-btn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg cursor-pointer transition-colors">Done</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const pBtn = document.getElementById('profile-menu-button');
+      const pMenu = document.getElementById('profile-menu');
+      if (pBtn && pMenu) {
+        function closeProfile() {
+          pMenu.hidden = true;
+          pBtn.setAttribute('aria-expanded', 'false');
+        }
+        pBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !pMenu.hidden;
+          pMenu.hidden = isOpen;
+          pBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function (e) {
+          if (!pMenu.hidden && !pMenu.contains(e.target) && e.target !== pBtn) closeProfile();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !pMenu.hidden) { closeProfile(); pBtn.focus(); }
+        });
+      }
+
+      const queue = document.getElementById('upload-queue');
+      const list = document.getElementById('upload-queue-list');
+      const toggle = document.getElementById('upload-queue-toggle');
+      const close = document.getElementById('upload-queue-close');
+      const selectBtn = document.getElementById('select-files-btn');
+      const fileInput = document.getElementById('file-input');
+      const dropzone = document.getElementById('dropzone');
+
+      function showQueue() {
+        if (queue) queue.hidden = false;
+        if (list) list.hidden = false;
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+      }
+
+      if (selectBtn && fileInput) {
+        selectBtn.addEventListener('click', function () {
+          fileInput.click();
+        });
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) showQueue();
+        });
+      }
+      if (dropzone) {
+        dropzone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          dropzone.classList.add('bg-light-surface-container');
+        });
+        dropzone.addEventListener('dragleave', function () {
+          dropzone.classList.remove('bg-light-surface-container');
+        });
+        dropzone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('bg-light-surface-container');
+          showQueue();
+        });
+      }
+      if (toggle && list) {
+        toggle.addEventListener('click', function () {
+          const isOpen = !list.hidden;
+          list.hidden = isOpen;
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          toggle.setAttribute('aria-label', isOpen ? 'Expand upload queue' : 'Collapse upload queue');
+          const icon = document.getElementById('upload-queue-chevron');
+          if (icon) icon.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      }
+      if (close && queue) {
+        close.addEventListener('click', function () { queue.hidden = true; });
+      }
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 16b. Documents — Empty (Member) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents — Empty (Member) — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-8 py-10 flex flex-col gap-6">
+      <h1 class="font-headline text-headline-lg text-light-on-surface">Documents</h1>
+
+      <div class="flex-1 border-t border-light-outline-variant py-20 flex flex-col items-center justify-center text-center gap-3">
+        <h2 class="font-headline text-headline-md text-light-on-surface">No documents yet</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+          The company library doesn&#39;t have any indexed documents yet. An admin can upload policies and handbooks from this page.
+        </p>
+      </div>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+  </script>
+
+
+</body></html>

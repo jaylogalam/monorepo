@@ -6,10 +6,16 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "alembic>=1.20.1",
+    "boto3>=1.45.1",
     "fastapi>=0.166.0",
+    "google-genai>=3.10.0",
+    "openai>=3.71.0",
     "psycopg[binary]>=3",
     "pydantic-settings>=2.16.4",
     "pyjwt[crypto]>=2.15.1",
+    "pypdf>=7.4.0",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.34",
     "sqlalchemy[asyncio]>=2",
     "uvicorn[standard]>=0.56.0",
 ]
@@ -46,3 +52,7 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
 ]
+
+[[tool.mypy.overrides]]
+module = ["boto3", "botocore.*"]
+ignore_missing_imports = true

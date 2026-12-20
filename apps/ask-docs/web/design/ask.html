@@ -1,0 +1,2905 @@
+<!-- 8. Ask — Empty State -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Standard Member Top Bar -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-8 py-20 flex flex-col items-center justify-center gap-8">
+      <div class="text-center flex flex-col gap-2">
+        <h1 class="font-headline text-display-lg text-light-on-surface">Ask the library</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">Get short answers cited from company policies, handbooks, and manuals.</p>
+      </div>
+
+      <form class="w-full flex flex-col gap-3">
+        <div class="flex items-center gap-2 p-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary">
+          <input id="ask-input" type="text" placeholder="Ask a question about your documents" aria-label="Ask a question about your documents" class="w-full pl-2.5 border-0 bg-transparent text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+          <button id="ask-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" disabled aria-label="Send question" class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0 transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="flex items-center justify-between px-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">27 of 30 answers left today</span>
+        </div>
+      </form>
+
+      <div class="w-full flex flex-col items-center gap-2.5 pt-2">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Try asking</span>
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="text-light-primary hover:underline font-body text-body-md cursor-pointer">
+            How many weeks of parental leave do I get?
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="text-light-primary hover:underline font-body text-body-md cursor-pointer">
+            What is the travel expense limit?
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="text-light-primary hover:underline font-body text-body-md cursor-pointer">
+            How do I request a laptop?
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+    (function () {
+      const input = document.getElementById('ask-input');
+      const submit = document.getElementById('ask-submit');
+      if (!input || !submit) return;
+      function sync() {
+        const hasText = input.value.trim().length > 0;
+        submit.disabled = !hasText;
+        submit.classList.toggle('bg-light-primary', hasText);
+        submit.classList.toggle('text-light-on-primary', hasText);
+        submit.classList.toggle('hover:bg-light-primary-container', hasText);
+        submit.classList.toggle('cursor-pointer', hasText);
+        submit.classList.toggle('bg-light-surface-container-high', !hasText);
+        submit.classList.toggle('text-light-on-surface-variant', !hasText);
+        submit.classList.toggle('opacity-60', !hasText);
+        submit.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      input.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 9a. Ask — Cited Answer (Dark) -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask — Cited Answer (Dark) — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-dark-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(166, 202, 237, 0.06), transparent 70%),
+        radial-gradient(rgba(166, 202, 237, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-dark-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-dark-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-dark-primary border-b-2 border-dark-primary py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-dark-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-dark-surface-container-low border border-dark-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-dark-outline-variant/60">
+              <p class="font-body text-body-sm text-dark-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-dark-primary hover:bg-dark-surface-container-high transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-8 py-10 flex flex-col gap-10">
+      <div class="flex flex-col gap-3">
+        <div class="text-center">
+          <time class="font-mono text-mono-sm text-dark-on-surface-variant">Today, 12:48 PM</time>
+        </div>
+        <div class="flex justify-end">
+          <div class="max-w-xl px-4 py-2.5 rounded-2xl rounded-br-sm bg-dark-surface-container-high border border-dark-outline-variant/60 text-body-lg text-dark-on-surface">
+            How many weeks of parental leave do I get?
+          </div>
+        </div>
+      </div>
+
+      <section aria-label="Answer" class="flex flex-col gap-5">
+        <div class="flex flex-col gap-3">
+          <p class="font-body text-body-lg text-dark-on-surface text-pretty leading-relaxed">
+            Full-time employees receive up to 16 weeks of paid parental leave following the birth, adoption, or foster placement of a child <a href="#passage-1" class="font-mono text-mono-sm text-dark-primary hover:underline">[1]</a>. Leave can be taken continuously or split into two blocks within 12 months of the qualifying event, with full benefits continuing throughout <a href="#passage-2" class="font-mono text-mono-sm text-dark-primary hover:underline">[2]</a>.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-dark-outline-variant/60 flex flex-col gap-2">
+          <span class="font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant">Sources</span>
+          <ol class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <li class="inline-flex items-baseline gap-2">
+              <span class="font-mono text-mono-sm text-dark-primary">[1]</span>
+              <span class="font-label text-label-md text-dark-on-surface">Parental Leave Policy.pdf</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">p. 12</span>
+              <button type="button" class="text-dark-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </li>
+            <li class="inline-flex items-baseline gap-2">
+              <span class="font-mono text-mono-sm text-dark-primary">[2]</span>
+              <span class="font-label text-label-md text-dark-on-surface">Employee Handbook.docx</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">§ Parental leave</span>
+              <button type="button" class="text-dark-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section aria-label="Passages" class="flex flex-col">
+        <div class="flex items-baseline justify-between pb-3 border-b border-dark-outline-variant">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface">Passages</h2>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">8 matching passages</span>
+        </div>
+
+        <div class="divide-y divide-dark-outline-variant/60">
+          <article id="passage-1" class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">PDF</span>
+                <h3 class="font-title text-title-sm text-dark-on-surface">Parental Leave Policy.pdf</h3>
+                <span class="font-body text-body-sm text-dark-on-surface-variant">p. 12</span>
+              </div>
+              <button type="button" class="text-dark-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-dark-on-surface-variant leading-relaxed">
+              Full-time employees are eligible for up to <mark class="bg-dark-tertiary-container text-dark-on-tertiary-container px-1 rounded-sm">16 weeks of paid parental leave</mark> following the birth, adoption, or foster placement of a child.
+            </p>
+          </article>
+
+          <article id="passage-2" class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">DOCX</span>
+                <h3 class="font-title text-title-sm text-dark-on-surface">Employee Handbook.docx</h3>
+                <span class="font-body text-body-sm text-dark-on-surface-variant">§ Parental leave</span>
+              </div>
+              <button type="button" class="text-dark-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-dark-on-surface-variant leading-relaxed">
+              <mark class="bg-dark-tertiary-container text-dark-on-tertiary-container px-1 rounded-sm">Parental leave</mark> may be taken continuously or split into two separate blocks within 12 months of the qualifying event.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Follow-up Composer -->
+      <form class="w-full flex flex-col gap-2 mt-auto pt-4">
+        <div class="flex items-center gap-2 p-1.5 rounded-md bg-dark-surface-container-low border border-dark-outline-variant focus-within:border-dark-primary">
+          <input type="text" placeholder="Ask a question about your documents" aria-label="Ask a question about your documents" class="w-full pl-2.5 border-0 bg-transparent text-body-lg text-dark-on-surface placeholder:text-dark-outline focus:ring-0 focus:outline-none">
+          <button type="submit" disabled aria-label="Send question" class="w-9 h-9 rounded bg-dark-surface-container-high text-dark-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0 transition-opacity">
+            <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums px-1">26 of 30 answers left today</span>
+      </form>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+    (function () {
+      const input = document.querySelector('main form input');
+      const submit = document.querySelector('main form button[type="submit"]');
+      if (!input || !submit) return;
+      function sync() {
+        const hasText = input.value.trim().length > 0;
+        submit.disabled = !hasText;
+        submit.classList.toggle('bg-dark-primary', hasText);
+        submit.classList.toggle('text-dark-on-primary', hasText);
+        submit.classList.toggle('hover:opacity-90', hasText);
+        submit.classList.toggle('cursor-pointer', hasText);
+        submit.classList.toggle('bg-dark-surface-container-high', !hasText);
+        submit.classList.toggle('text-dark-on-surface-variant', !hasText);
+        submit.classList.toggle('opacity-60', !hasText);
+        submit.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      input.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 8a. Ask — Empty State (Mobile 375) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask (Mobile) — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Compact Mobile Member Top Bar -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+          <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+          <span class="font-headline text-title-md text-light-primary">AskDocs</span>
+        </a>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-56 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center border-t border-light-outline-variant pt-2">
+        <nav aria-label="Primary" class="flex items-center gap-5">
+          <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1">Ask</a>
+          <a href="#" class="font-label text-label-lg text-light-on-surface-variant pb-1">Documents</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 px-5 py-10 flex flex-col gap-6">
+      <div class="flex flex-col gap-1.5">
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface">Ask the library</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Short answers cited from company documents.</p>
+      </div>
+
+      <form class="flex flex-col gap-2.5">
+        <div class="flex flex-col gap-2 p-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <textarea id="ask-input" rows="2" placeholder="Ask a question about your documents" class="w-full border-0 bg-transparent text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none resize-none p-1"></textarea>
+          <div class="flex items-center justify-between pt-1 border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">27 of 30 left today</span>
+            <button id="ask-submit" type="submit" disabled aria-label="Send question" class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0 transition-colors">
+              <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="flex flex-col gap-2 pt-2">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Try asking</span>
+        <div class="divide-y divide-light-outline-variant/60 border-t border-light-outline-variant">
+          <button type="button" class="w-full text-left py-3 text-light-primary font-body text-body-md">
+            How many weeks of parental leave do I get?
+          </button>
+          <button type="button" class="w-full text-left py-3 text-light-primary font-body text-body-md">
+            What is the travel expense limit?
+          </button>
+          <button type="button" class="w-full text-left py-3 text-light-primary font-body text-body-md">
+            How do I request a laptop?
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+    (function () {
+      const input = document.getElementById('ask-input');
+      const submit = document.getElementById('ask-submit');
+      if (!input || !submit) return;
+      function sync() {
+        const hasText = input.value.trim().length > 0;
+        submit.disabled = !hasText;
+        submit.classList.toggle('bg-light-primary', hasText);
+        submit.classList.toggle('text-light-on-primary', hasText);
+        submit.classList.toggle('hover:bg-light-primary-container', hasText);
+        submit.classList.toggle('cursor-pointer', hasText);
+        submit.classList.toggle('bg-light-surface-container-high', !hasText);
+        submit.classList.toggle('text-light-on-surface-variant', !hasText);
+        submit.classList.toggle('opacity-60', !hasText);
+        submit.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      input.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 9b. Ask — Streaming & Loading -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask — Streaming Answer — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-8 py-10 flex flex-col gap-10">
+      <!-- Sent Message (First in Chat) -->
+      <div class="flex flex-col gap-3">
+        <div class="text-center">
+          <time class="font-mono text-mono-sm text-light-on-surface-variant">Today, 12:48 PM</time>
+        </div>
+        <div class="flex justify-end">
+          <div class="max-w-xl px-4 py-2.5 rounded-2xl rounded-br-sm bg-light-surface-container-high border border-light-outline-variant/60 text-body-lg text-light-on-surface">
+            What is the travel expense limit?
+          </div>
+        </div>
+      </div>
+
+      <!-- Mid-generation Answer -->
+      <section aria-label="Streaming answer" class="flex flex-col gap-3">
+        <p class="font-body text-body-lg text-light-on-surface leading-relaxed">
+          Domestic hotel stays are reimbursed up to $275 per night before taxes, and daily meals are capped at $75 per day without receipts for individual items under $25 <span class="font-mono text-mono-sm text-light-primary">[1]</span>. International flights over six hours qualify for<span class="inline-block w-0.5 h-5 bg-light-primary align-middle ml-1 animate-pulse" aria-hidden="true"></span>
+        </p>
+      </section>
+
+      <!-- Skeleton Passages Loading -->
+      <section aria-label="Loading passages" class="flex flex-col">
+        <div class="flex items-baseline justify-between pb-3 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Passages</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Searching documents…</span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/60">
+          <div class="py-5 flex flex-col gap-3 animate-pulse">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-4 rounded-sm bg-light-surface-container-high"></div>
+                <div class="w-40 h-4 rounded-sm bg-light-surface-container-high"></div>
+              </div>
+              <div class="w-10 h-4 rounded-sm bg-light-surface-container"></div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="w-full h-3.5 rounded-sm bg-light-surface-container"></div>
+              <div class="w-11/12 h-3.5 rounded-sm bg-light-surface-container"></div>
+              <div class="w-3/4 h-3.5 rounded-sm bg-light-surface-container"></div>
+            </div>
+          </div>
+
+          <div class="py-5 flex flex-col gap-3 animate-pulse">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-4 rounded-sm bg-light-surface-container-high"></div>
+                <div class="w-48 h-4 rounded-sm bg-light-surface-container-high"></div>
+              </div>
+              <div class="w-10 h-4 rounded-sm bg-light-surface-container"></div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="w-full h-3.5 rounded-sm bg-light-surface-container"></div>
+              <div class="w-4/5 h-3.5 rounded-sm bg-light-surface-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Follow-up Composer -->
+      <form class="w-full flex flex-col gap-2 mt-auto pt-4">
+        <div class="flex items-center gap-2 p-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary">
+          <input type="text" placeholder="Ask a question about your documents" aria-label="Ask a question about your documents" class="w-full pl-2.5 border-0 bg-transparent text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+          <button type="submit" disabled aria-label="Answering" class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums px-1">26 of 30 answers left today</span>
+      </form>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 10. Ask — Not in Documents -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask — Not in the documents — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-8 py-10 flex flex-col gap-10">
+      <div class="flex flex-col gap-3">
+        <div class="text-center">
+          <time class="font-mono text-mono-sm text-light-on-surface-variant">Today, 12:48 PM</time>
+        </div>
+        <div class="flex justify-end">
+          <div class="max-w-xl px-4 py-2.5 rounded-2xl rounded-br-sm bg-light-surface-container-high border border-light-outline-variant/60 text-body-lg text-light-on-surface">
+            Does the company reimburse electric bike commuting?
+          </div>
+        </div>
+      </div>
+
+      <!-- Neutral "Not in the documents" Editorial Notice -->
+      <section class="border-l-2 border-light-outline-variant pl-5 py-1 flex flex-col gap-1.5">
+        <h1 class="font-headline text-headline-sm text-light-on-surface">Not in the documents</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">
+          This question isn&#39;t covered by the indexed company documents. Review the closest passages below, or check with People Operations.
+        </p>
+      </section>
+
+      <!-- Closest Passages -->
+      <section aria-label="Closest passages" class="flex flex-col">
+        <div class="flex items-baseline justify-between pb-3 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Closest passages</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3 passages</span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/60">
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">PDF</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Travel Policy.pdf</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">p. 9</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance leading-relaxed">
+              Pre-tax <mark class="bg-highlight text-on-highlight px-1 rounded-sm">commuting</mark> benefits cover public transit passes and qualified parking up to the monthly IRS statutory limit.
+            </p>
+          </article>
+
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">DOCX</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Employee Handbook.docx</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">§ Office facilities</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Indoor <mark class="bg-highlight text-on-highlight px-1 rounded-sm">bike</mark> storage racks and locker rooms are available on level B1 of the San Francisco office; keycard access is enabled on request.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Follow-up Composer -->
+      <form class="w-full flex flex-col gap-2 mt-auto pt-4">
+        <div class="flex items-center gap-2 p-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary">
+          <input type="text" placeholder="Ask a question about your documents" aria-label="Ask a question about your documents" class="w-full pl-2.5 border-0 bg-transparent text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+          <button type="submit" disabled aria-label="Send question" class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0 transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums px-1">25 of 30 answers left today</span>
+      </form>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+    (function () {
+      const input = document.querySelector('main form input');
+      const submit = document.querySelector('main form button[type="submit"]');
+      if (!input || !submit) return;
+      function sync() {
+        const hasText = input.value.trim().length > 0;
+        submit.disabled = !hasText;
+        submit.classList.toggle('bg-light-primary', hasText);
+        submit.classList.toggle('text-light-on-primary', hasText);
+        submit.classList.toggle('hover:bg-light-primary-container', hasText);
+        submit.classList.toggle('cursor-pointer', hasText);
+        submit.classList.toggle('bg-light-surface-container-high', !hasText);
+        submit.classList.toggle('text-light-on-surface-variant', !hasText);
+        submit.classList.toggle('opacity-60', !hasText);
+        submit.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      input.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 11a. Ask — Answers Unavailable -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask — Answers Unavailable — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-8 py-10 flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <div class="text-center">
+          <time class="font-mono text-mono-sm text-light-on-surface-variant">Today, 12:48 PM</time>
+        </div>
+        <div class="flex justify-end">
+          <div class="max-w-xl px-4 py-2.5 rounded-2xl rounded-br-sm bg-light-surface-container-high border border-light-outline-variant/60 text-body-lg text-light-on-surface">
+            How do I request a laptop?
+          </div>
+        </div>
+      </div>
+
+      <!-- Passages Only -->
+      <section aria-label="Passages" class="flex flex-col">
+        <div class="pb-3 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Passages</h2>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/60">
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">MD</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">IT Security Guidelines.md</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">§ Hardware &amp; Equipment</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              To <mark class="bg-highlight text-on-highlight px-1 rounded-sm">request a laptop</mark> or replacement hardware, submit an IT Equipment ticket in Jira with manager approval attached.
+            </p>
+          </article>
+
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">TXT</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Onboarding Checklist.txt</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">§ Week 1</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance leading-relaxed">
+              New hires receive a standard MacBook Pro or ThinkPad <mark class="bg-highlight text-on-highlight px-1 rounded-sm">laptop</mark> configured with FileVault and MDM prior to their start date.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Follow-up Composer -->
+      <form class="w-full flex flex-col gap-2 mt-auto pt-4">
+        <div class="flex items-center gap-2 p-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary">
+          <input type="text" placeholder="Ask a question about your documents" aria-label="Search passages" class="w-full pl-2.5 border-0 bg-transparent text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+          <button type="submit" disabled aria-label="Search passages" class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0 transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <!-- Top-right Toast -->
+  <div aria-live="polite" class="fixed top-20 right-6 z-50 w-80 max-w-[calc(100vw-3rem)]">
+    <div id="toast-warning" role="alert" class="flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant border-l-4 border-l-warning shadow-md">
+      <i data-lucide="alert-triangle" class="shrink-0 mt-0.5 w-4 h-4 text-warning" aria-hidden="true"></i>
+      <span class="font-body text-body-sm flex-1">Answers are unavailable until 00:00 PT. Showing matching passages only.</span>
+      <button type="button" data-toast-dismiss="toast-warning" aria-label="Dismiss notification" class="text-light-on-surface-variant hover:text-light-on-surface p-0.5 rounded cursor-pointer shrink-0">
+        <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      document.querySelectorAll('[data-toast-dismiss]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var el = document.getElementById(btn.getAttribute('data-toast-dismiss'));
+          if (el) el.hidden = true;
+        });
+      });
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+    (function () {
+      const input = document.querySelector('main form input');
+      const submit = document.querySelector('main form button[type="submit"]');
+      if (!input || !submit) return;
+      function sync() {
+        const hasText = input.value.trim().length > 0;
+        submit.disabled = !hasText;
+        submit.classList.toggle('bg-light-primary', hasText);
+        submit.classList.toggle('text-light-on-primary', hasText);
+        submit.classList.toggle('hover:bg-light-primary-container', hasText);
+        submit.classList.toggle('cursor-pointer', hasText);
+        submit.classList.toggle('bg-light-surface-container-high', !hasText);
+        submit.classList.toggle('text-light-on-surface-variant', !hasText);
+        submit.classList.toggle('opacity-60', !hasText);
+        submit.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      input.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 9. Ask — Cited Answer -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask — Cited Answer — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-8 py-10 flex flex-col gap-10">
+      <!-- Sent Message (First in Chat) -->
+      <div class="flex flex-col gap-3">
+        <div class="text-center">
+          <time class="font-mono text-mono-sm text-light-on-surface-variant">Today, 12:48 PM</time>
+        </div>
+        <div class="flex justify-end">
+          <div class="max-w-xl px-4 py-2.5 rounded-2xl rounded-br-sm bg-light-surface-container-high border border-light-outline-variant/60 text-body-lg text-light-on-surface">
+            How many weeks of parental leave do I get?
+          </div>
+        </div>
+      </div>
+
+      <!-- Answer -->
+      <section aria-label="Answer" class="flex flex-col gap-5">
+        <div class="flex flex-col gap-3">
+          <p class="font-body text-body-lg text-light-on-surface text-pretty leading-relaxed">
+            Full-time employees receive up to 16 weeks of paid parental leave following the birth, adoption, or foster placement of a child <a href="#passage-1" class="font-mono text-mono-sm text-light-primary hover:underline">[1]</a>. Leave can be taken continuously or split into two blocks within 12 months of the qualifying event, with full benefits continuing throughout <a href="#passage-2" class="font-mono text-mono-sm text-light-primary hover:underline">[2]</a>.
+          </p>
+        </div>
+
+        <!-- Sources -->
+        <div class="pt-4 border-t border-light-outline-variant/60 flex flex-col gap-2">
+          <span class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">Sources</span>
+          <ol class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <li class="inline-flex items-baseline gap-2">
+              <span class="font-mono text-mono-sm text-light-primary">[1]</span>
+              <span class="font-label text-label-md text-light-on-surface">Parental Leave Policy.pdf</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">p. 12</span>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </li>
+            <li class="inline-flex items-baseline gap-2">
+              <span class="font-mono text-mono-sm text-light-primary">[2]</span>
+              <span class="font-label text-label-md text-light-on-surface">Employee Handbook.docx</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">§ Parental leave</span>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Passages (8 ranked items) -->
+      <section aria-label="Passages" class="flex flex-col">
+        <div class="flex items-baseline justify-between pb-3 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Passages</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">8 matching passages</span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/60">
+          <article id="passage-1" class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">PDF</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Parental Leave Policy.pdf</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">p. 12</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Full-time employees are eligible for up to <mark class="bg-highlight text-on-highlight px-1 rounded-sm">16 weeks of paid parental leave</mark> following the birth, adoption, or foster placement of a child. This entitlement applies regardless of primary or secondary caregiver status.
+            </p>
+          </article>
+
+          <article id="passage-2" class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">DOCX</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Employee Handbook.docx</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">§ Parental leave</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              <mark class="bg-highlight text-on-highlight px-1 rounded-sm">Parental leave</mark> may be taken continuously or split into two separate blocks within 12 months of the qualifying event. Health insurance and equity vesting continue without interruption.
+            </p>
+          </article>
+
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">PDF</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Parental Leave Policy.pdf</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">p. 14</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Employees should submit a <mark class="bg-highlight text-on-highlight px-1 rounded-sm">leave</mark> request in Workday at least 30 days before the anticipated start date, or as soon as practicable in unexpected circumstances.
+            </p>
+          </article>
+
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">MD</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Benefits Overview 2026.md</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">§ Family &amp; Caregiving</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Part-time employees working at least 20 hours per week receive prorated <mark class="bg-highlight text-on-highlight px-1 rounded-sm">parental leave</mark> based on their scheduled weekly hours.
+            </p>
+          </article>
+
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">PDF</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Parental Leave Policy.pdf</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">p. 16</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Upon returning from <mark class="bg-highlight text-on-highlight px-1 rounded-sm">parental leave</mark>, staff are guaranteed reinstatement to their previous role or an equivalent position with the same compensation.
+            </p>
+          </article>
+
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">DOCX</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Manager Guide.docx</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">§ Coverage planning</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Managers should coordinate handoff plans four weeks prior to an employee&#39;s <mark class="bg-highlight text-on-highlight px-1 rounded-sm">leave</mark> start date and avoid contacting staff during paid time off.
+            </p>
+          </article>
+
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">TXT</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">US State Leave Supplement.txt</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">§ California PFL</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Company <mark class="bg-highlight text-on-highlight px-1 rounded-sm">parental leave</mark> runs concurrently with state-mandated disability and paid family leave programs; payroll tops up wage replacement to 100%.
+            </p>
+          </article>
+
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">DOCX</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Employee Handbook.docx</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">§ Ramp-back</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer shrink-0">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Returning parents may opt for a two-week 50% schedule ramp-back immediately following their 16 <mark class="bg-highlight text-on-highlight px-1 rounded-sm">weeks</mark> of leave at full base pay.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Follow-up Composer -->
+      <form class="w-full flex flex-col gap-2 mt-auto pt-4">
+        <div class="flex items-center gap-2 p-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary">
+          <input type="text" placeholder="Ask a question about your documents" aria-label="Ask a question about your documents" class="w-full pl-2.5 border-0 bg-transparent text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+          <button type="submit" disabled aria-label="Send question" class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0 transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums px-1">26 of 30 answers left today</span>
+      </form>
+    </main>
+  </div>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+    (function () {
+      const input = document.querySelector('main form input');
+      const submit = document.querySelector('main form button[type="submit"]');
+      if (!input || !submit) return;
+      function sync() {
+        const hasText = input.value.trim().length > 0;
+        submit.disabled = !hasText;
+        submit.classList.toggle('bg-light-primary', hasText);
+        submit.classList.toggle('text-light-on-primary', hasText);
+        submit.classList.toggle('hover:bg-light-primary-container', hasText);
+        submit.classList.toggle('cursor-pointer', hasText);
+        submit.classList.toggle('bg-light-surface-container-high', !hasText);
+        submit.classList.toggle('text-light-on-surface-variant', !hasText);
+        submit.classList.toggle('opacity-60', !hasText);
+        submit.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      input.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 11b. Ask — Daily Limit Reached -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask — Daily Limit Reached — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-8 py-10 flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <div class="text-center">
+          <time class="font-mono text-mono-sm text-light-on-surface-variant">Today, 12:48 PM</time>
+        </div>
+        <div class="flex justify-end">
+          <div class="max-w-xl px-4 py-2.5 rounded-2xl rounded-br-sm bg-light-surface-container-high border border-light-outline-variant/60 text-body-lg text-light-on-surface">
+            What is the travel expense limit?
+          </div>
+        </div>
+      </div>
+
+      <section aria-label="Passages" class="flex flex-col">
+        <div class="pb-3 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Passages</h2>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/60">
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">PDF</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Travel Policy.pdf</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">p. 4</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance leading-relaxed">
+              Domestic hotel stays are reimbursed up to $275 per night before taxes; daily meal <mark class="bg-highlight text-on-highlight px-1 rounded-sm">expense limit</mark> is $75 per day.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Follow-up Composer -->
+      <form class="w-full flex flex-col gap-2 mt-auto pt-4">
+        <div class="flex items-center gap-2 p-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary">
+          <input type="text" placeholder="Ask a question about your documents" aria-label="Search passages" class="w-full pl-2.5 border-0 bg-transparent text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+          <button type="submit" disabled aria-label="Search passages" class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0 transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums px-1">0 of 30 answers left today</span>
+      </form>
+    </main>
+  </div>
+  <!-- Top-right Toast -->
+  <div aria-live="polite" class="fixed top-20 right-6 z-50 w-80 max-w-[calc(100vw-3rem)]">
+    <div id="toast-warning" role="alert" class="flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant border-l-4 border-l-warning shadow-md">
+      <i data-lucide="clock" class="shrink-0 mt-0.5 w-4 h-4 text-warning" aria-hidden="true"></i>
+      <span class="font-body text-body-sm flex-1">Daily question limit reached; resets at 00:00 PT. Showing matching passages only.</span>
+      <button type="button" data-toast-dismiss="toast-warning" aria-label="Dismiss notification" class="text-light-on-surface-variant hover:text-light-on-surface p-0.5 rounded cursor-pointer shrink-0">
+        <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      document.querySelectorAll('[data-toast-dismiss]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var el = document.getElementById(btn.getAttribute('data-toast-dismiss'));
+          if (el) el.hidden = true;
+        });
+      });
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+    (function () {
+      const input = document.querySelector('main form input');
+      const submit = document.querySelector('main form button[type="submit"]');
+      if (!input || !submit) return;
+      function sync() {
+        const hasText = input.value.trim().length > 0;
+        submit.disabled = !hasText;
+        submit.classList.toggle('bg-light-primary', hasText);
+        submit.classList.toggle('text-light-on-primary', hasText);
+        submit.classList.toggle('hover:bg-light-primary-container', hasText);
+        submit.classList.toggle('cursor-pointer', hasText);
+        submit.classList.toggle('bg-light-surface-container-high', !hasText);
+        submit.classList.toggle('text-light-on-surface-variant', !hasText);
+        submit.classList.toggle('opacity-60', !hasText);
+        submit.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      input.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- 11c. Ask — Exact-Word Search Only -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask — Exact-Word Search Only — AskDocs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'highlight': '#FEF08A',
+        'on-highlight': '#1A1C1F',
+        'light-primary': '#3B5F7D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4B65',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EBF2F8',
+        'light-on-primary-tint': '#214764',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E1F9',
+        'light-on-secondary-container': '#1D2B3D',
+        'light-tertiary': '#683D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCBC',
+        'light-on-tertiary-container': '#492900',
+        'light-error': '#984636',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD3',
+        'light-on-error-container': '#792F21',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E6E1D6',
+        'light-surface-container-highest': '#DFD9CC',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E6E1D6',
+        'light-on-surface-variant': '#4A4E54',
+        'light-outline': '#737780',
+        'light-outline-variant': '#D4CFC4',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F4F1EA',
+        'light-inverse-primary': '#A6CAED',
+        'dark-primary': '#A6CAED',
+        'dark-on-primary': '#06334F',
+        'dark-primary-container': '#3B5F7D',
+        'dark-on-primary-container': '#EBF2F8',
+        'dark-primary-tint': '#182836',
+        'dark-on-primary-tint': '#A6CAED',
+        'dark-secondary': '#B8C8DF',
+        'dark-on-secondary': '#223144',
+        'dark-secondary-container': '#3B4A5E',
+        'dark-on-secondary-container': '#D4E4FC',
+        'dark-tertiary': '#FBBA73',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#6B3F00',
+        'dark-on-tertiary-container': '#FFDCBC',
+        'dark-error': '#FFB4A5',
+        'dark-on-error': '#5C190D',
+        'dark-error-container': '#792F21',
+        'dark-on-error-container': '#FFDAD3',
+        'dark-background': '#111317',
+        'dark-on-background': '#E6E4DF',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#0C0E11',
+        'dark-surface-bright': '#282A2D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#181A1F',
+        'dark-surface-container': '#1E2025',
+        'dark-surface-container-high': '#25282E',
+        'dark-surface-container-highest': '#2F3238',
+        'dark-on-surface': '#E6E4DF',
+        'dark-surface-variant': '#282A2D',
+        'dark-on-surface-variant': '#B8BCC4',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#32353D',
+        'dark-inverse-surface': '#E6E4DF',
+        'dark-inverse-on-surface': '#1A1C1F',
+        'dark-inverse-primary': '#3B5F7D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=PT+Mono:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body.bg-light-surface, main.bg-light-surface {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 95, 125, 0.05), transparent 70%),
+        radial-gradient(rgba(59, 95, 125, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="w-full px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2">
+            <i data-lucide="book-open" class="text-light-primary w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span class="font-headline text-title-lg text-light-primary">AskDocs</span>
+          </a>
+          <nav aria-label="Primary" class="flex items-center gap-6">
+            <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-5">Ask</a>
+            <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-5">Documents</a>
+          </nav>
+        </div>
+        <div class="relative">
+          <button id="profile-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-light-primary">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div id="profile-menu" role="menu" aria-labelledby="profile-menu-button" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm py-1.5 z-30">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant/60">
+              <p class="font-body text-body-sm text-light-on-surface truncate">sarah.chen@company.com</p>
+              <p class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant mt-0.5">member</p>
+            </div>
+            <div class="pt-1">
+              <button type="button" role="menuitem" class="w-full text-left px-4 py-2 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors cursor-pointer">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-8 py-10 flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <div class="text-center">
+          <time class="font-mono text-mono-sm text-light-on-surface-variant">Today, 12:48 PM</time>
+        </div>
+        <div class="flex justify-end">
+          <div class="max-w-xl px-4 py-2.5 rounded-2xl rounded-br-sm bg-light-surface-container-high border border-light-outline-variant/60 text-body-lg text-light-on-surface">
+            parental leave
+          </div>
+        </div>
+      </div>
+
+      <section aria-label="Passages" class="flex flex-col">
+        <div class="pb-3 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Passages</h2>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant/60">
+          <article class="py-5 flex flex-col gap-2">
+            <header class="flex items-baseline justify-between gap-4">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">PDF</span>
+                <h3 class="font-title text-title-sm text-light-on-surface">Parental Leave Policy.pdf</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">p. 12</span>
+              </div>
+              <button type="button" class="text-light-primary hover:underline font-label text-label-md cursor-pointer">Open</button>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">
+              Full-time employees are eligible for up to 16 weeks of paid <mark class="bg-highlight text-on-highlight px-1 rounded-sm">parental leave</mark> following the birth, adoption, or foster placement of a child.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Follow-up Composer -->
+      <form class="w-full flex flex-col gap-2 mt-auto pt-4">
+        <div class="flex items-center gap-2 p-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary">
+          <input type="text" placeholder="Ask a question about your documents" aria-label="Search passages" class="w-full pl-2.5 border-0 bg-transparent text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+          <button type="submit" disabled aria-label="Search passages" class="w-9 h-9 rounded bg-light-surface-container-high text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center shrink-0 transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <!-- Top-right Toast -->
+  <div aria-live="polite" class="fixed top-20 right-6 z-50 w-80 max-w-[calc(100vw-3rem)]">
+    <div id="toast-info" role="status" class="flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant border-l-4 border-l-light-primary shadow-md">
+      <i data-lucide="info" class="shrink-0 mt-0.5 w-4 h-4 text-light-primary" aria-hidden="true"></i>
+      <span class="font-body text-body-sm flex-1">Search by meaning is unavailable until 00:00 PT. Exact-word search only.</span>
+      <button type="button" data-toast-dismiss="toast-info" aria-label="Dismiss notification" class="text-light-on-surface-variant hover:text-light-on-surface p-0.5 rounded cursor-pointer shrink-0">
+        <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    (function () {
+      document.querySelectorAll('[data-toast-dismiss]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var el = document.getElementById(btn.getAttribute('data-toast-dismiss'));
+          if (el) el.hidden = true;
+        });
+      });
+      const btn = document.getElementById('profile-menu-button');
+      const menu = document.getElementById('profile-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !menu.hidden;
+        menu.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+      });
+    })();
+    (function () {
+      const input = document.querySelector('main form input');
+      const submit = document.querySelector('main form button[type="submit"]');
+      if (!input || !submit) return;
+      function sync() {
+        const hasText = input.value.trim().length > 0;
+        submit.disabled = !hasText;
+        submit.classList.toggle('bg-light-primary', hasText);
+        submit.classList.toggle('text-light-on-primary', hasText);
+        submit.classList.toggle('hover:bg-light-primary-container', hasText);
+        submit.classList.toggle('cursor-pointer', hasText);
+        submit.classList.toggle('bg-light-surface-container-high', !hasText);
+        submit.classList.toggle('text-light-on-surface-variant', !hasText);
+        submit.classList.toggle('opacity-60', !hasText);
+        submit.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      input.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+
+
+</body></html>
