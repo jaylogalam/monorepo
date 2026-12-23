@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Acme | SaaS Starter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Mobile Top Bar (< 768px) -->
+    <header class="md:hidden flex items-center justify-between h-14 px-gutter-md bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <button
+          id="mobile-menu-btn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open navigation"
+          class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <span class="font-headline text-title-md text-on-surface">Acme</span>
+      </div>
+      <button
+        id="mobile-new-project-btn"
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded bg-primary text-on-primary font-body text-label-md hover:bg-on-primary-container"
+      >
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">New project</span>
+      </button>
+    </header>
+
+    <!-- Desktop Left Sidebar (240px) -->
+    <aside class="hidden md:flex md:flex-col md:w-60 md:shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant justify-between">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand + Workspace Switcher -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm px-gutter-sm py-1">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary text-on-primary font-mono text-mono-sm font-medium">S</span>
+            <span class="font-headline text-title-md text-on-surface">SaaS Starter</span>
+          </div>
+
+          <div class="relative">
+            <button
+              id="org-switcher-btn"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-container-lowest border border-outline-variant text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change"
+            >
+              <div class="min-w-0">
+                <div id="active-org-name" class="font-body text-label-lg text-on-surface truncate">Acme</div>
+                <div id="active-org-slug" class="font-body text-body-sm text-on-surface-variant truncate">Pro plan</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+            </button>
+
+            <!-- Org Switcher Dropdown -->
+            <div
+              id="org-switcher-menu"
+              hidden
+              role="listbox"
+              aria-label="Switch organization"
+              class="absolute left-0 right-0 mt-1 rounded bg-surface-container-lowest border border-outline-variant shadow-lg py-1 z-40"
+            >
+              <button type="button" data-org-id="acme" class="org-option w-full flex items-center justify-between px-3 py-2 text-left hover:bg-surface-container-low">
+                <div>
+                  <div class="font-body text-label-lg text-on-surface">Acme</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">Pro plan</div>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-primary org-check" aria-hidden="true">check</span>
+              </button>
+              <button type="button" data-org-id="northstar" class="org-option w-full flex items-center justify-between px-3 py-2 text-left hover:bg-surface-container-low">
+                <div>
+                  <div class="font-body text-label-lg text-on-surface">Northstar Labs</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">Free plan</div>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-primary org-check hidden" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a
+            href="#projects"
+            aria-current="page"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">folder_open</span>
+              <span>Projects</span>
+            </span>
+            <span id="nav-project-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6</span>
+          </a>
+
+          <a
+            href="#members"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+              <span>Members</span>
+            </span>
+            <span id="nav-member-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8</span>
+          </a>
+
+          <a
+            id="nav-usage"
+            href="#usage"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+              <span>Usage</span>
+            </span>
+          </a>
+
+          <a
+            id="nav-billing"
+            href="#billing"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+              <span>Billing</span>
+            </span>
+          </a>
+
+          <a
+            id="nav-settings"
+            href="#settings"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Account Footer -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-mono-sm shrink-0">ML</div>
+            <div class="min-w-0">
+              <div class="font-body text-label-md text-on-surface truncate">Maya Lin</div>
+              <div class="font-body text-body-sm text-on-surface-variant truncate">maya@acme.dev</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-label="Sign out"
+            title="Sign out"
+            class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface shrink-0"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 bg-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Workspace Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface">Projects</h1>
+            <p class="text-body-md text-on-surface-variant text-pretty">
+              Tenant-isolated demo module wired to role permissions and plan limits.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <!-- COMPONENT: button-with-icon -->
+            <button
+              id="create-project-btn"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              type="button"
+              class="hidden md:inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">New project</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Read-only Viewer Banner (shown only when Viewer role is active) -->
+        <div
+          id="viewer-notice"
+          hidden
+          role="status"
+          class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded bg-surface-container-low border border-outline-variant"
+        >
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">visibility</span>
+            <span class="text-body-md text-on-surface">
+              Signed in as <strong class="font-medium">Viewer</strong>. Project creation, editing, billing, and workspace settings are hidden and refused by the server.
+            </span>
+          </div>
+        </div>
+
+        <!-- Filter Toolbar + Borderless Projects Table -->
+        <section class="flex flex-col gap-gutter-md min-w-0">
+
+          <!-- Filter Tabs + Search -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <!-- COMPONENT: tabs-horizontal -->
+            <div
+              data-component-id="tabs-horizontal"
+              data-component-type="tabs"
+              data-component-variant="horizontal"
+            >
+              <div role="tablist" aria-label="Project status filter" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-surface-container-low border border-outline-variant">
+                <button
+                  role="tab"
+                  id="tab-all"
+                  data-filter="all"
+                  aria-selected="true"
+                  tabindex="0"
+                  class="filter-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change"
+                >
+                  <span data-design-text-token="label-lg">All</span>
+                  <span id="count-all" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6</span>
+                </button>
+                <button
+                  role="tab"
+                  id="tab-active"
+                  data-filter="active"
+                  aria-selected="false"
+                  tabindex="-1"
+                  class="filter-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface"
+                >
+                  <span data-design-text-token="label-lg">Active</span>
+                  <span id="count-active" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4</span>
+                </button>
+                <button
+                  role="tab"
+                  id="tab-archived"
+                  data-filter="archived"
+                  aria-selected="false"
+                  tabindex="-1"
+                  class="filter-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface"
+                >
+                  <span data-design-text-token="label-lg">Archived</span>
+                  <span id="count-archived" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input
+                id="project-search"
+                type="search"
+                placeholder="Filter projects..."
+                aria-label="Filter projects"
+                class="w-full h-9 pl-9 pr-3 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"
+              >
+            </div>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div
+            data-component-id="table-standard"
+            data-component-type="table"
+            data-component-variant="standard"
+            class="w-full"
+          >
+            <table class="w-full border-collapse text-left">
+              <thead class="border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="py-2.5 pr-gutter-md text-on-surface-variant font-body text-label-md">
+                    <span data-design-text-token="label-md">Project</span>
+                  </th>
+                  <th scope="col" class="py-2.5 px-gutter-md text-on-surface-variant font-body text-label-md">
+                    <span data-design-text-token="label-md">Status</span>
+                  </th>
+                  <th scope="col" class="hidden sm:table-cell py-2.5 px-gutter-md text-on-surface-variant font-body text-label-md text-right">
+                    <span data-design-text-token="label-md">Updated</span>
+                  </th>
+                  <th scope="col" id="col-actions-header" class="w-10 py-2.5 pl-gutter-md">
+                    <span class="sr-only">Row actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="projects-tbody" class="divide-y divide-outline-variant">
+                <!-- Rows rendered by inline script -->
+              </tbody>
+            </table>
+
+            <!-- Empty State -->
+            <div id="projects-empty" hidden class="px-gutter-lg py-12 text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-on-surface-variant" aria-hidden="true">folder_off</span>
+              <p class="font-headline text-title-md text-on-surface">No matching projects</p>
+              <p class="text-body-md text-on-surface-variant max-w-sm">Try clearing your search filter or create a new project in this organization.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Project Modal (COMPONENT: modal-standard) -->
+  <dialog
+    id="project-modal"
+    data-component-id="modal-standard"
+    data-component-type="modal"
+    data-component-variant="standard"
+    aria-labelledby="project-modal-title"
+    aria-describedby="project-modal-desc"
+    class="w-full max-w-md rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant p-gutter-lg shadow-xl backdrop:bg-on-surface/40"
+  >
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="project-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Create project</h2>
+        <p id="project-modal-desc" class="text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Scoped to Acme and counted against your plan limit.</p>
+      </div>
+      <button type="button" id="close-project-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="project-form" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1.5">
+        <label for="input-project-name" class="font-body text-label-md text-on-surface">Project name</label>
+        <input
+          id="input-project-name"
+          type="text"
+          required
+          placeholder="Webhook Relay"
+          class="w-full h-9 px-3 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+        >
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="input-project-desc" class="font-body text-label-md text-on-surface">Description <span class="text-on-surface-variant font-normal">(optional)</span></label>
+        <textarea
+          id="input-project-desc"
+          rows="3"
+          placeholder="Verifies Stripe webhook signatures and retries cold-start deliveries."
+          class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+        ></textarea>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" id="cancel-project-modal" class="inline-flex items-center justify-center h-9 px-gutter-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg hover:bg-surface-container-low">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" id="submit-project-modal" class="inline-flex items-center justify-center h-9 px-gutter-md rounded bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container">
+          <span data-design-text-token="label-lg">Create project</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Delete Project Confirmation Modal (COMPONENT: modal-alert) -->
+  <dialog
+    id="delete-modal"
+    role="alertdialog"
+    data-component-id="modal-alert"
+    data-component-type="modal"
+    data-component-variant="alert"
+    aria-labelledby="delete-modal-title"
+    aria-describedby="delete-modal-body"
+    class="w-full max-w-sm rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant p-gutter-lg shadow-xl backdrop:bg-on-surface/40"
+  >
+    <header class="mb-gutter-sm">
+      <h2 id="delete-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Delete project?</h2>
+    </header>
+
+    <div id="delete-modal-body" class="mb-gutter-lg">
+      <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        This permanently removes <strong id="delete-target-name" class="text-on-surface font-medium">the project</strong> from Acme.
+      </p>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button type="button" id="cancel-delete-modal" class="inline-flex items-center justify-center h-9 px-gutter-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button type="button" id="confirm-delete-modal" class="inline-flex items-center justify-center h-9 px-gutter-md rounded bg-error text-on-error font-body text-label-lg hover:opacity-90">
+        <span data-design-text-token="label-lg">Delete project</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer (COMPONENT: modal-drawer) -->
+  <dialog
+    id="mobile-drawer"
+    data-component-id="modal-drawer"
+    data-component-type="modal"
+    data-component-variant="drawer"
+    aria-labelledby="mobile-drawer-title"
+    class="m-0 h-full max-h-none w-72 bg-surface-container-lowest text-on-surface border-r border-outline-variant p-gutter-md shadow-xl backdrop:bg-on-surface/40"
+  >
+    <header class="flex items-center justify-between mb-gutter-lg">
+      <h2 id="mobile-drawer-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Acme</h2>
+      <button type="button" id="close-mobile-drawer" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="#projects" class="flex items-center gap-gutter-sm h-9 px-3 rounded bg-surface-container-low text-on-surface font-body text-label-lg">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">folder_open</span>
+        <span>Projects</span>
+      </a>
+      <a href="#members" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+        <span>Members</span>
+      </a>
+      <a id="drawer-usage" href="#usage" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+        <span>Usage</span>
+      </a>
+      <a id="drawer-billing" href="#billing" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+        <span>Billing</span>
+      </a>
+      <a id="drawer-settings" href="#settings" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <script>
+    (function () {
+      const ORGS = {
+        acme: {
+          name: 'Acme',
+          slug: 'acme',
+          plan: 'Pro',
+          price: 'Pro plan · $19/month',
+          renews: 'Renews Jan 20, 2027',
+          projectLimit: 100,
+          memberCount: 8,
+          memberLimit: 15,
+          projects: [
+            { id: 'p1', name: 'Tenant Auth Gateway', description: 'Better Auth session middleware and email verification hooks.', status: 'active', updated: '2h ago' },
+            { id: 'p2', name: 'Billing Sync Worker', description: 'Idempotent Stripe webhook consumer with cold-start retry.', status: 'active', updated: '6h ago' },
+            { id: 'p3', name: 'Customer Portal', description: 'Self-serve workspace switcher and organization slug router.', status: 'active', updated: 'Yesterday' },
+            { id: 'p4', name: 'Invite Token Service', description: 'Single-use 7-day invitation links bound to invited email.', status: 'active', updated: 'Dec 18' },
+            { id: 'p5', name: 'Legacy CSV Exporter', description: 'Replaced by streaming export endpoint in v2.', status: 'archived', updated: 'Dec 10' },
+            { id: 'p6', name: 'Sandbox Seed Script', description: 'Initial demo data loader for local Postgres setup.', status: 'archived', updated: 'Nov 29' }
+          ]
+        },
+        northstar: {
+          name: 'Northstar Labs',
+          slug: 'northstar',
+          plan: 'Free',
+          price: 'Free plan · $0/month',
+          renews: 'Upgrade for 100 projects',
+          projectLimit: 5,
+          memberCount: 2,
+          memberLimit: 3,
+          projects: [
+            { id: 'n1', name: 'API Rate Limiter', description: 'Per-tenant token bucket in Redis.', status: 'active', updated: '1d ago' },
+            { id: 'n2', name: 'Docs Microsite', description: 'Static API reference deployed on Vercel.', status: 'active', updated: 'Dec 15' },
+            { id: 'n3', name: 'Webhook Playground', description: 'Local Stripe CLI tunnel helper.', status: 'archived', updated: 'Dec 04' }
+          ]
+        }
+      };
+
+      const ROLES = {
+        owner: {
+          label: 'Owner permissions',
+          desc: 'Full access to projects, member invitations, organization settings, and Stripe billing.',
+          canWriteProjects: true,
+          canSeeSettings: true,
+          canSeeBilling: true
+        },
+        admin: {
+          label: 'Admin permissions',
+          desc: 'Can edit organization settings, manage Member/Viewer roles, and manage projects. Billing is hidden.',
+          canWriteProjects: true,
+          canSeeSettings: true,
+          canSeeBilling: false
+        },
+        member: {
+          label: 'Member permissions',
+          desc: 'Can create, edit, archive, and delete projects within the active organization.',
+          canWriteProjects: true,
+          canSeeSettings: false,
+          canSeeBilling: false
+        },
+        viewer: {
+          label: 'Viewer permissions',
+          desc: 'Read-only access to projects, member roster, and plan summary. All write actions are disabled.',
+          canWriteProjects: false,
+          canSeeSettings: false,
+          canSeeBilling: false
+        }
+      };
+
+      let activeOrgKey = 'acme';
+      let activeRole = 'owner';
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let editingProjectId = null;
+      let deletingProjectId = null;
+
+      const tbody = document.getElementById('projects-tbody');
+      const emptyState = document.getElementById('projects-empty');
+      const searchInput = document.getElementById('project-search');
+      const createBtn = document.getElementById('create-project-btn');
+      const mobileCreateBtn = document.getElementById('mobile-new-project-btn');
+      const viewerNotice = document.getElementById('viewer-notice');
+      const actionsHeader = document.getElementById('col-actions-header');
+
+      const projectModal = document.getElementById('project-modal');
+      const projectForm = document.getElementById('project-form');
+      const projectModalTitle = document.getElementById('project-modal-title');
+      const submitProjectBtn = document.getElementById('submit-project-modal');
+      const inputName = document.getElementById('input-project-name');
+      const inputDesc = document.getElementById('input-project-desc');
+
+      const deleteModal = document.getElementById('delete-modal');
+      const deleteTargetName = document.getElementById('delete-target-name');
+
+      const orgSwitcherBtn = document.getElementById('org-switcher-btn');
+      const orgSwitcherMenu = document.getElementById('org-switcher-menu');
+
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      function render() {
+        const org = ORGS[activeOrgKey];
+        const role = ROLES[activeRole];
+
+        // Org labels
+        document.getElementById('active-org-name').textContent = org.name;
+        document.getElementById('active-org-slug').textContent = org.plan + ' plan';
+        document.getElementById('mobile-drawer-title').textContent = org.name;
+
+        // Nav visibility by role
+        document.getElementById('nav-billing').hidden = !role.canSeeBilling;
+        document.getElementById('nav-settings').hidden = !role.canSeeSettings;
+        document.getElementById('drawer-billing').hidden = !role.canSeeBilling;
+        document.getElementById('drawer-settings').hidden = !role.canSeeSettings;
+
+        // Write controls by role
+        createBtn.classList.toggle('md:inline-flex', role.canWriteProjects);
+        createBtn.classList.toggle('hidden', true);
+        if (role.canWriteProjects) {
+          createBtn.classList.add('md:inline-flex');
+        }
+        mobileCreateBtn.hidden = !role.canWriteProjects;
+        viewerNotice.hidden = role.canWriteProjects;
+        actionsHeader.hidden = !role.canWriteProjects;
+
+        // Counts
+        const total = org.projects.length;
+        const activeCount = org.projects.filter(p => p.status === 'active').length;
+        const archivedCount = org.projects.filter(p => p.status === 'archived').length;
+
+        document.getElementById('nav-project-count').textContent = total;
+        document.getElementById('nav-member-count').textContent = org.memberCount;
+        document.getElementById('count-all').textContent = total;
+        document.getElementById('count-active').textContent = activeCount;
+        document.getElementById('count-archived').textContent = archivedCount;
+
+        // Filter projects
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = org.projects.filter(p => {
+          const matchesTab = activeFilter === 'all' || p.status === activeFilter;
+          const matchesSearch = !q || p.name.toLowerCase().includes(q) || (p.description && p.description.toLowerCase().includes(q));
+          return matchesTab && matchesSearch;
+        });
+
+        tbody.innerHTML = '';
+        emptyState.hidden = filtered.length > 0;
+
+        filtered.forEach(p => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+
+          const statusBadge = p.status === 'active'
+            ? '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-body text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span data-design-text-token="label-md">Active</span></span>'
+            : '<span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-body text-label-md"><span data-design-text-token="label-md">Archived</span></span>';
+
+          const actionsCell = role.canWriteProjects
+            ? '<td class="py-3.5 pl-gutter-md text-right whitespace-nowrap">' +
+                '<div class="relative inline-block text-left">' +
+                  '<button type="button" data-menu-toggle="p-' + p.id + '" aria-label="Actions for ' + p.name + '" aria-haspopup="menu" aria-expanded="false" class="row-menu-toggle inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">' +
+                    '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>' +
+                  '</button>' +
+                  '<div role="menu" hidden class="row-menu absolute right-0 mt-1 w-40 rounded bg-surface-container-lowest border border-outline-variant shadow-lg py-1 z-30">' +
+                    '<button type="button" role="menuitem" data-action="edit" data-id="' + p.id + '" class="w-full flex items-center gap-gutter-sm px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-container-low">' +
+                      '<span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">edit</span>' +
+                      '<span>Edit</span>' +
+                    '</button>' +
+                    '<button type="button" role="menuitem" data-action="toggle-archive" data-id="' + p.id + '" class="w-full flex items-center gap-gutter-sm px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-container-low">' +
+                      '<span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">' + (p.status === 'active' ? 'archive' : 'unarchive') + '</span>' +
+                      '<span>' + (p.status === 'active' ? 'Archive' : 'Restore') + '</span>' +
+                    '</button>' +
+                    '<button type="button" role="menuitem" data-action="delete" data-id="' + p.id + '" class="w-full flex items-center gap-gutter-sm px-3 py-1.5 text-left font-body text-body-sm text-error hover:bg-error-container hover:text-on-error-container">' +
+                      '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>' +
+                      '<span>Delete</span>' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</td>'
+            : '';
+
+          tr.innerHTML =
+            '<td class="py-3.5 pr-gutter-md">' +
+              '<div class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">' + p.name + '</div>' +
+              (p.description ? '<div class="text-body-sm text-on-surface-variant mt-0.5 max-w-md">' + p.description + '</div>' : '') +
+            '</td>' +
+            '<td class="px-gutter-md py-3.5 whitespace-nowrap">' + statusBadge + '</td>' +
+            '<td class="hidden sm:table-cell px-gutter-md py-3.5 text-on-surface-variant font-mono text-mono-sm tabular-nums text-right whitespace-nowrap"><span data-design-text-token="mono-sm">' + p.updated + '</span></td>' +
+            actionsCell;
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Filter tab switching
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-tab').forEach(b => {
+            const selected = b === btn;
+            b.setAttribute('aria-selected', selected ? 'true' : 'false');
+            b.setAttribute('tabindex', selected ? '0' : '-1');
+            b.className = selected
+              ? 'filter-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'filter-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface';
+          });
+          render();
+        });
+      });
+
+      // Search input
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      // Org switcher
+      orgSwitcherBtn.addEventListener('click', () => {
+        const isHidden = orgSwitcherMenu.hidden;
+        orgSwitcherMenu.hidden = !isHidden;
+        orgSwitcherBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.org-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          activeOrgKey = opt.getAttribute('data-org-id');
+          document.querySelectorAll('.org-option .org-check').forEach(icon => icon.classList.add('hidden'));
+          opt.querySelector('.org-check').classList.remove('hidden');
+          orgSwitcherMenu.hidden = true;
+          orgSwitcherBtn.setAttribute('aria-expanded', 'false');
+          render();
+        });
+      });
+
+      // Create / Edit Project Modal
+      function openCreateModal() {
+        editingProjectId = null;
+        projectModalTitle.textContent = 'Create project';
+        submitProjectBtn.querySelector('span').textContent = 'Create project';
+        inputName.value = '';
+        inputDesc.value = '';
+        projectModal.showModal();
+      }
+
+      createBtn.addEventListener('click', openCreateModal);
+      mobileCreateBtn.addEventListener('click', openCreateModal);
+      document.getElementById('close-project-modal').addEventListener('click', () => projectModal.close());
+      document.getElementById('cancel-project-modal').addEventListener('click', () => projectModal.close());
+
+      projectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = inputName.value.trim();
+        if (!name) return;
+        const desc = inputDesc.value.trim();
+        const org = ORGS[activeOrgKey];
+
+        if (editingProjectId) {
+          const item = org.projects.find(p => p.id === editingProjectId);
+          if (item) {
+            item.name = name;
+            item.description = desc;
+            item.updated = 'Just now';
+          }
+        } else {
+          org.projects.unshift({
+            id: 'p-' + Date.now(),
+            name: name,
+            description: desc,
+            status: 'active',
+            updated: 'Just now'
+          });
+        }
+        projectModal.close();
+        render();
+      });
+
+      function closeAllMenus(except) {
+        tbody.querySelectorAll('.row-menu').forEach(menu => {
+          if (menu !== except) {
+            menu.hidden = true;
+            const btn = menu.previousElementSibling;
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.row-menu-toggle') && !e.target.closest('.row-menu')) {
+          closeAllMenus();
+        }
+      });
+
+      // Table Row Actions
+      tbody.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('.row-menu-toggle');
+        if (toggleBtn) {
+          const menu = toggleBtn.nextElementSibling;
+          const willOpen = menu.hidden;
+          closeAllMenus(willOpen ? menu : null);
+          menu.hidden = !willOpen;
+          toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          return;
+        }
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        closeAllMenus();
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const org = ORGS[activeOrgKey];
+        const project = org.projects.find(p => p.id === id);
+        if (!project) return;
+
+        if (action === 'edit') {
+          editingProjectId = id;
+          projectModalTitle.textContent = 'Edit project';
+          submitProjectBtn.querySelector('span').textContent = 'Save changes';
+          inputName.value = project.name;
+          inputDesc.value = project.description || '';
+          projectModal.showModal();
+        } else if (action === 'toggle-archive') {
+          project.status = project.status === 'active' ? 'archived' : 'active';
+          project.updated = 'Just now';
+          render();
+        } else if (action === 'delete') {
+          deletingProjectId = id;
+          deleteTargetName.textContent = project.name;
+          deleteModal.showModal();
+        }
+      });
+
+      // Delete Modal
+      document.getElementById('cancel-delete-modal').addEventListener('click', () => deleteModal.close());
+      document.getElementById('confirm-delete-modal').addEventListener('click', () => {
+        if (deletingProjectId) {
+          const org = ORGS[activeOrgKey];
+          org.projects = org.projects.filter(p => p.id !== deletingProjectId);
+          deletingProjectId = null;
+        }
+        deleteModal.close();
+        render();
+      });
+
+      // Mobile Drawer
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileDrawer.showModal());
+      document.getElementById('close-mobile-drawer').addEventListener('click', () => mobileDrawer.close());
+
+      render();
+    })();
+  </script>
+</body>
+</html>
