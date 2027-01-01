@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usage — Acme | SaaS Starter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Mobile Top Bar (< 768px) -->
+    <header class="md:hidden flex items-center justify-between h-14 px-gutter-md bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <button
+          id="mobile-menu-btn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open navigation"
+          class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <span id="mobile-org-name" class="font-headline text-title-md text-on-surface">Acme</span>
+      </div>
+    </header>
+
+    <!-- Desktop Left Sidebar (240px) -->
+    <aside class="hidden md:flex md:flex-col md:w-60 md:shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant justify-between">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand + Workspace Switcher -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm px-gutter-sm py-1">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary text-on-primary font-mono text-mono-sm font-medium">S</span>
+            <span class="font-headline text-title-md text-on-surface">SaaS Starter</span>
+          </div>
+
+          <div class="relative">
+            <button
+              id="org-switcher-btn"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-container-lowest border border-outline-variant text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change"
+            >
+              <div class="min-w-0">
+                <div id="active-org-name" class="font-body text-label-lg text-on-surface truncate">Acme</div>
+                <div id="active-org-slug" class="font-body text-body-sm text-on-surface-variant truncate">Pro plan</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+            </button>
+
+            <!-- Org Switcher Dropdown -->
+            <div
+              id="org-switcher-menu"
+              hidden
+              role="listbox"
+              aria-label="Switch organization"
+              class="absolute left-0 right-0 mt-1 rounded bg-surface-container-lowest border border-outline-variant shadow-lg py-1 z-40"
+            >
+              <button type="button" data-org-id="acme" class="org-option w-full flex items-center justify-between px-3 py-2 text-left hover:bg-surface-container-low">
+                <div>
+                  <div class="font-body text-label-lg text-on-surface">Acme</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">Pro plan</div>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-primary org-check" aria-hidden="true">check</span>
+              </button>
+              <button type="button" data-org-id="northstar" class="org-option w-full flex items-center justify-between px-3 py-2 text-left hover:bg-surface-container-low">
+                <div>
+                  <div class="font-body text-label-lg text-on-surface">Northstar Labs</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">Free plan</div>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-primary org-check hidden" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a
+            href="#projects"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+              <span>Projects</span>
+            </span>
+            <span id="nav-project-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6</span>
+          </a>
+
+          <a
+            href="#members"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+              <span>Members</span>
+            </span>
+            <span id="nav-member-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8</span>
+          </a>
+
+          <a
+            id="nav-usage"
+            href="#usage"
+            aria-current="page"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">bar_chart</span>
+              <span>Usage</span>
+            </span>
+          </a>
+
+          <a
+            id="nav-billing"
+            href="#billing"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+              <span>Billing</span>
+            </span>
+          </a>
+
+          <a
+            id="nav-settings"
+            href="#settings"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Account Footer -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-mono-sm shrink-0">ML</div>
+            <div class="min-w-0">
+              <div class="font-body text-label-md text-on-surface truncate">Maya Lin</div>
+              <div class="font-body text-body-sm text-on-surface-variant truncate">maya@acme.dev</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-label="Sign out"
+            title="Sign out"
+            class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface shrink-0"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 bg-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Workspace Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface">Usage and quotas</h1>
+            <p class="text-body-md text-on-surface-variant text-pretty">
+              Track active projects, member seats, and pending invitations against your plan limits.
+            </p>
+          </div>
+
+          <!-- COMPONENT: button-secondary -->
+          <button
+            id="manage-billing-btn"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="label-lg">Manage billing</span>
+          </button>
+        </header>
+
+        <!-- Over-limit Banner -->
+        <div id="over-limit-banner" hidden role="status" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md px-gutter-md py-3 rounded border bg-warning-container border-outline-variant text-on-warning-container">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">warning</span>
+            <span id="over-limit-banner-text" class="text-body-md">
+              Workspace is on Free with 6 of 5 projects and 8 of 3 members. Existing records stay intact; creating projects or inviting members is blocked until under limit or upgraded.
+            </span>
+          </div>
+          <button
+            id="over-limit-upgrade-btn"
+            type="button"
+            class="shrink-0 whitespace-nowrap inline-flex items-center justify-center h-8 px-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-md hover:bg-surface-container-low"
+          >
+            Upgrade in billing
+          </button>
+        </div>
+
+        <!-- Plan Summary + Resource Meters + Quota Breakdown -->
+        <div class="flex flex-col gap-gutter-xl min-w-0">
+
+            <!-- Current Plan Usage Meters (Open Canvas) -->
+            <section class="flex flex-col gap-gutter-lg pb-gutter-xl border-b border-outline-variant">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-gutter-sm">
+                    <h2 id="plan-name-heading" class="font-headline text-headline-md text-on-surface">Pro plan</h2>
+                    <span id="plan-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-body text-label-md">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span data-design-text-token="label-md">Within limits</span>
+                    </span>
+                  </div>
+                  <p id="plan-cycle-meta" class="text-body-sm text-on-surface-variant font-mono tabular-nums">100 projects · 15 member seats · Renews Jan 20, 2027</p>
+                </div>
+
+                <span id="non-owner-hint" hidden class="text-body-sm text-on-surface-variant">
+                  Ask an Owner to upgrade limits
+                </span>
+              </div>
+
+              <!-- Usage Meters -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-label-md text-on-surface-variant">Projects</span>
+                    <span id="usage-projects-text" class="font-mono text-mono-sm text-on-surface tabular-nums">6 / 100</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                    <div id="usage-projects-bar" class="h-full bg-primary rounded-full" style="width: 6%;"></div>
+                  </div>
+                  <span id="usage-projects-note" class="text-body-sm text-on-surface-variant">4 active, 2 archived. Both count toward quota.</span>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-label-md text-on-surface-variant">Members &amp; pending invites</span>
+                    <span id="usage-members-text" class="font-mono text-mono-sm text-on-surface tabular-nums">8 / 15</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                    <div id="usage-members-bar" class="h-full bg-primary rounded-full" style="width: 53%;"></div>
+                  </div>
+                  <span id="usage-members-note" class="text-body-sm text-on-surface-variant">6 active members, 2 pending invites.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Quota Breakdown Table (Open Table) -->
+            <section class="flex flex-col gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Quota breakdown</h2>
+                <p class="text-body-sm text-on-surface-variant mt-0.5">Live counts synced from your organization workspace.</p>
+              </div>
+
+              <!-- COMPONENT: table-standard -->
+              <div
+                data-component-id="table-standard"
+                data-component-type="table"
+                data-component-variant="standard"
+                class="w-full overflow-x-auto"
+              >
+                <table class="w-full border-collapse text-left">
+                  <thead class="border-b border-outline-variant">
+                    <tr>
+                      <th scope="col" class="py-3 pr-gutter-md text-on-surface-variant font-body text-label-md">
+                        <span data-design-text-token="label-md">Resource</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-3 text-on-surface-variant font-body text-label-md text-right">
+                        <span data-design-text-token="label-md">Used</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-3 text-on-surface-variant font-body text-label-md text-right">
+                        <span data-design-text-token="label-md">Plan limit</span>
+                      </th>
+                      <th scope="col" class="py-3 pl-gutter-md text-on-surface-variant font-body text-label-md text-right">
+                        <span data-design-text-token="label-md">Status</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="quota-tbody" class="divide-y divide-outline-variant">
+                    <!-- Rendered by inline script -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Navigation Drawer (COMPONENT: modal-drawer) -->
+  <dialog
+    id="mobile-drawer"
+    data-component-id="modal-drawer"
+    data-component-type="modal"
+    data-component-variant="drawer"
+    aria-labelledby="mobile-drawer-title"
+    class="m-0 h-full max-h-none w-72 bg-surface-container-lowest text-on-surface border-r border-outline-variant p-gutter-md shadow-xl backdrop:bg-on-surface/40"
+  >
+    <header class="flex items-center justify-between mb-gutter-lg">
+      <h2 id="mobile-drawer-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Acme</h2>
+      <button type="button" id="close-mobile-drawer" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="#projects" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+        <span>Projects</span>
+      </a>
+      <a href="#members" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+        <span>Members</span>
+      </a>
+      <a id="drawer-usage" href="#usage" class="flex items-center gap-gutter-sm h-9 px-3 rounded bg-surface-container-low text-on-surface font-body text-label-lg">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">bar_chart</span>
+        <span>Usage</span>
+      </a>
+      <a id="drawer-billing" href="#billing" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+        <span>Billing</span>
+      </a>
+      <a id="drawer-settings" href="#settings" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <script>
+    (function () {
+      const ROLES = {
+        owner: {
+          label: 'Owner permissions',
+          desc: 'Can inspect all usage quotas and jump directly to Billing to upgrade or manage subscriptions.',
+          canSeeBilling: true,
+          canSeeSettings: true
+        },
+        admin: {
+          label: 'Admin permissions',
+          desc: 'Can monitor project and seat quotas. Billing and plan upgrades require an organization Owner.',
+          canSeeBilling: false,
+          canSeeSettings: true
+        },
+        member: {
+          label: 'Member permissions',
+          desc: 'Can view current plan limits and quota usage before creating projects.',
+          canSeeBilling: false,
+          canSeeSettings: false
+        },
+        viewer: {
+          label: 'Viewer permissions',
+          desc: 'Read-only access to organization plan summary and resource counts.',
+          canSeeBilling: false,
+          canSeeSettings: false
+        }
+      };
+
+      let activeRole = 'owner';
+      let activeQuotaState = 'healthy';
+
+      const overLimitBanner = document.getElementById('over-limit-banner');
+      const overLimitUpgradeBtn = document.getElementById('over-limit-upgrade-btn');
+      const manageBillingBtn = document.getElementById('manage-billing-btn');
+      const nonOwnerHint = document.getElementById('non-owner-hint');
+      const quotaTbody = document.getElementById('quota-tbody');
+      const orgSwitcherBtn = document.getElementById('org-switcher-btn');
+      const orgSwitcherMenu = document.getElementById('org-switcher-menu');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      function render() {
+        const role = ROLES[activeRole];
+        const isOver = activeQuotaState === 'over_limit';
+
+        document.getElementById('nav-billing').hidden = !role.canSeeBilling;
+        document.getElementById('drawer-billing').hidden = !role.canSeeBilling;
+        document.getElementById('nav-settings').hidden = !role.canSeeSettings;
+        document.getElementById('drawer-settings').hidden = !role.canSeeSettings;
+
+        manageBillingBtn.hidden = !role.canSeeBilling;
+        overLimitUpgradeBtn.hidden = !role.canSeeBilling;
+        nonOwnerHint.hidden = role.canSeeBilling;
+        overLimitBanner.hidden = !isOver;
+
+        const projUsed = 6;
+        const projCap = isOver ? 5 : 100;
+        const memUsed = 8;
+        const memCap = isOver ? 3 : 15;
+
+        document.getElementById('active-org-slug').textContent = isOver ? 'Free plan' : 'Pro plan';
+        document.getElementById('plan-name-heading').textContent = isOver ? 'Free plan' : 'Pro plan';
+        document.getElementById('plan-cycle-meta').textContent = isOver
+          ? '5 projects · 3 member seats · Downgraded'
+          : '100 projects · 15 member seats · Renews Jan 20, 2027';
+
+        const statusBadge = document.getElementById('plan-status-badge');
+        const dot = statusBadge.querySelector('span:first-child');
+        const label = statusBadge.querySelector('span:last-child');
+        if (isOver) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-sm bg-warning-container text-on-warning-container font-body text-label-md';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-warning';
+          label.textContent = 'Over limit';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-body text-label-md';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-success';
+          label.textContent = 'Within limits';
+        }
+
+        document.getElementById('usage-projects-text').textContent = projUsed + ' / ' + projCap;
+        const projBar = document.getElementById('usage-projects-bar');
+        projBar.style.width = Math.min(100, Math.round((projUsed / projCap) * 100)) + '%';
+        projBar.className = 'h-full rounded-full ' + (projUsed > projCap ? 'bg-warning' : 'bg-primary');
+
+        document.getElementById('usage-members-text').textContent = memUsed + ' / ' + memCap;
+        const memBar = document.getElementById('usage-members-bar');
+        memBar.style.width = Math.min(100, Math.round((memUsed / memCap) * 100)) + '%';
+        memBar.className = 'h-full rounded-full ' + (memUsed > memCap ? 'bg-warning' : 'bg-primary');
+
+        const rows = [
+          { name: 'Active projects', used: '4', limit: String(projCap), over: isOver },
+          { name: 'Archived projects', used: '2', limit: 'Shared with projects', over: isOver },
+          { name: 'Active members', used: '6', limit: String(memCap), over: isOver },
+          { name: 'Pending invitations', used: '2', limit: 'Shared with seats', over: isOver }
+        ];
+
+        quotaTbody.innerHTML = '';
+        rows.forEach(row => {
+          const badgeHtml = row.over
+            ? '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-warning-container text-on-warning-container font-body text-label-md">Over cap</span>'
+            : '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-body text-label-md">Within limit</span>';
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+          tr.innerHTML =
+            '<td class="px-gutter-md py-3.5 font-body text-label-lg text-on-surface">' + row.name + '</td>' +
+            '<td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface tabular-nums text-right">' + row.used + '</td>' +
+            '<td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums text-right">' + row.limit + '</td>' +
+            '<td class="px-gutter-md py-3.5 text-right">' + badgeHtml + '</td>';
+          quotaTbody.appendChild(tr);
+        });
+      }
+
+      orgSwitcherBtn.addEventListener('click', () => {
+        const isHidden = orgSwitcherMenu.hidden;
+        orgSwitcherMenu.hidden = !isHidden;
+        orgSwitcherBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileDrawer.showModal());
+      document.getElementById('close-mobile-drawer').addEventListener('click', () => mobileDrawer.close());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

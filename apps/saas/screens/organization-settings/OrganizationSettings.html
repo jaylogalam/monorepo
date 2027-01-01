@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Acme | SaaS Starter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Mobile Top Bar (< 768px) -->
+    <header class="md:hidden flex items-center justify-between h-14 px-gutter-md bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <button
+          id="mobile-menu-btn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open navigation"
+          class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <span id="mobile-org-name" class="font-headline text-title-md text-on-surface">Acme</span>
+      </div>
+    </header>
+
+    <!-- Desktop Left Sidebar (240px) -->
+    <aside class="hidden md:flex md:flex-col md:w-60 md:shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant justify-between">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand + Workspace Switcher -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm px-gutter-sm py-1">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary text-on-primary font-mono text-mono-sm font-medium">S</span>
+            <span class="font-headline text-title-md text-on-surface">SaaS Starter</span>
+          </div>
+
+          <div class="relative">
+            <button
+              id="org-switcher-btn"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-container-lowest border border-outline-variant text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change"
+            >
+              <div class="min-w-0">
+                <div id="active-org-name" class="font-body text-label-lg text-on-surface truncate">Acme</div>
+                <div id="active-org-slug" class="font-body text-body-sm text-on-surface-variant truncate">Pro plan</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+            </button>
+
+            <!-- Org Switcher Dropdown -->
+            <div
+              id="org-switcher-menu"
+              hidden
+              role="listbox"
+              aria-label="Switch organization"
+              class="absolute left-0 right-0 mt-1 rounded bg-surface-container-lowest border border-outline-variant shadow-lg py-1 z-40"
+            >
+              <button type="button" data-org-id="acme" class="org-option w-full flex items-center justify-between px-3 py-2 text-left hover:bg-surface-container-low">
+                <div>
+                  <div class="font-body text-label-lg text-on-surface">Acme</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">Pro plan</div>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-primary org-check" aria-hidden="true">check</span>
+              </button>
+              <button type="button" data-org-id="northstar" class="org-option w-full flex items-center justify-between px-3 py-2 text-left hover:bg-surface-container-low">
+                <div>
+                  <div class="font-body text-label-lg text-on-surface">Northstar Labs</div>
+                  <div class="font-body text-body-sm text-on-surface-variant">Free plan</div>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-primary org-check hidden" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a
+            href="#projects"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+              <span>Projects</span>
+            </span>
+            <span id="nav-project-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6</span>
+          </a>
+
+          <a
+            href="#members"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+              <span>Members</span>
+            </span>
+            <span id="nav-member-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8</span>
+          </a>
+
+          <a
+            id="nav-usage"
+            href="#usage"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+              <span>Usage</span>
+            </span>
+          </a>
+
+          <a
+            id="nav-billing"
+            href="#billing"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+              <span>Billing</span>
+            </span>
+          </a>
+
+          <a
+            id="nav-settings"
+            href="#settings"
+            aria-current="page"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Account Footer -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-mono-sm shrink-0">ML</div>
+            <div class="min-w-0">
+              <div class="font-body text-label-md text-on-surface truncate">Maya Lin</div>
+              <div class="font-body text-body-sm text-on-surface-variant truncate">maya@acme.dev</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-label="Sign out"
+            title="Sign out"
+            class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface shrink-0"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 bg-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Workspace Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface">Organization settings</h1>
+            <p class="text-body-md text-on-surface-variant text-pretty">
+              Configure your workspace identity, URL slug, and membership boundaries.
+            </p>
+          </div>
+        </header>
+
+        <!-- Restricted Access Notice (shown for Member / Viewer) -->
+        <div
+          id="restricted-notice"
+          hidden
+          role="status"
+          class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded bg-surface-container-low border border-outline-variant"
+        >
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+          <span class="text-body-md text-on-surface">
+            Only <strong class="font-medium">Owners</strong> and <strong class="font-medium">Admins</strong> can edit organization settings or rename the slug.
+          </span>
+        </div>
+
+        <!-- General & Slug + Leave Organization -->
+        <div class="flex flex-col gap-gutter-xl min-w-0">
+
+          <!-- General & Slug Section -->
+          <section class="pb-gutter-xl border-b border-outline-variant flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-md text-on-surface">Workspace identity</h2>
+              <p class="text-body-sm text-on-surface-variant">
+                Update the display name and globally unique URL slug for this organization.
+              </p>
+            </div>
+
+            <form id="org-settings-form" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="input-org-name" class="font-body text-label-md text-on-surface">Organization name</label>
+                <input
+                  id="input-org-name"
+                  type="text"
+                  required
+                  value="Acme"
+                  class="w-full max-w-md h-9 px-3 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary disabled:bg-surface-container-low disabled:text-on-surface-variant"
+                >
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="input-org-slug" class="font-body text-label-md text-on-surface">URL slug</label>
+                <div class="flex items-stretch max-w-md rounded border border-outline-variant overflow-hidden focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+                  <span class="inline-flex items-center px-3 bg-surface-container-low border-r border-outline-variant font-mono text-mono-sm text-on-surface-variant select-none shrink-0">app.saasstarter.dev/</span>
+                  <input
+                    id="input-org-slug"
+                    type="text"
+                    required
+                    value="acme"
+                    aria-describedby="slug-help slug-error"
+                    class="w-full h-9 px-3 bg-surface-container-lowest border-0 font-mono text-mono-md text-on-surface focus:ring-0 disabled:bg-surface-container-low disabled:text-on-surface-variant"
+                  >
+                </div>
+                <p id="slug-help" class="text-body-sm text-on-surface-variant">
+                  3 to 48 lowercase letters, digits, or hyphens. Renaming updates links immediately without redirecting old URLs.
+                </p>
+                <p id="slug-error" hidden class="text-body-sm text-error font-medium" role="alert"></p>
+              </div>
+
+              <!-- Live URL Preview -->
+              <div class="rounded bg-surface-container-low px-3 py-2.5 flex items-center justify-between gap-gutter-sm max-w-md">
+                <span class="text-label-md text-on-surface-variant">Workspace URL</span>
+                <span id="slug-preview" class="font-mono text-mono-sm text-on-surface truncate">/acme/projects</span>
+              </div>
+
+              <!-- Save Feedback Banner -->
+              <div id="save-banner" hidden role="status" class="rounded bg-success-container text-on-success-container px-3 py-2 text-body-sm flex items-center gap-gutter-sm max-w-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span id="save-banner-text">Workspace settings saved.</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <button
+                  id="save-settings-btn"
+                  data-component-id="button-primary"
+                  data-component-type="button"
+                  data-component-variant="primary"
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-45 disabled:pointer-events-none"
+                >
+                  <span data-design-text-token="label-lg">Save changes</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <button
+                  id="reset-settings-btn"
+                  data-component-id="button-secondary"
+                  data-component-type="button"
+                  data-component-variant="secondary"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low disabled:opacity-45 disabled:pointer-events-none"
+                >
+                  <span data-design-text-token="label-lg">Reset</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Membership Boundary: Leave Organization -->
+          <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-md text-on-surface">Leave organization</h2>
+              <p id="leave-org-desc" class="text-body-sm text-on-surface-variant max-w-lg text-pretty">
+                You are the sole remaining Owner of Acme. Promote another member to Owner before leaving this workspace.
+              </p>
+            </div>
+
+            <!-- COMPONENT: button-destructive -->
+            <button
+              id="leave-org-btn"
+              data-component-id="button-destructive"
+              data-component-type="button"
+              data-component-variant="destructive"
+              type="button"
+              disabled
+              class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded bg-error text-on-error font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 disabled:opacity-45 disabled:pointer-events-none"
+            >
+              <span data-design-text-token="label-lg">Leave organization</span>
+            </button>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Navigation Drawer (COMPONENT: modal-drawer) -->
+  <dialog
+    id="mobile-drawer"
+    data-component-id="modal-drawer"
+    data-component-type="modal"
+    data-component-variant="drawer"
+    aria-labelledby="mobile-drawer-title"
+    class="m-0 h-full max-h-none w-72 bg-surface-container-lowest text-on-surface border-r border-outline-variant p-gutter-md shadow-xl backdrop:bg-on-surface/40"
+  >
+    <header class="flex items-center justify-between mb-gutter-lg">
+      <h2 id="mobile-drawer-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Acme</h2>
+      <button type="button" id="close-mobile-drawer" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="#projects" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+        <span>Projects</span>
+      </a>
+      <a href="#members" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+        <span>Members</span>
+      </a>
+      <a id="drawer-usage" href="#usage" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+        <span>Usage</span>
+      </a>
+      <a id="drawer-billing" href="#billing" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+        <span>Billing</span>
+      </a>
+      <a id="drawer-settings" href="#settings" class="flex items-center gap-gutter-sm h-9 px-3 rounded bg-surface-container-low text-on-surface font-body text-label-lg">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <script>
+    (function () {
+      const ORGS = {
+        acme: {
+          id: 'org_01J9ACME84',
+          name: 'Acme',
+          slug: 'acme',
+          plan: 'Pro',
+          projectCount: 6,
+          memberCount: 8
+        },
+        northstar: {
+          id: 'org_01J9NRTH22',
+          name: 'Northstar Labs',
+          slug: 'northstar',
+          plan: 'Free',
+          projectCount: 3,
+          memberCount: 2
+        }
+      };
+
+      const TAKEN_SLUGS = ['admin', 'api', 'billing', 'login', 'signup', 'settings'];
+
+      const ROLES = {
+        owner: {
+          label: 'Owner permissions',
+          desc: 'Can rename organization and slug, but cannot leave while sole remaining Owner.',
+          canEditSettings: true,
+          canSeeBilling: true,
+          canLeave: false
+        },
+        admin: {
+          label: 'Admin permissions',
+          desc: 'Can edit organization name and slug, or leave the organization at any time.',
+          canEditSettings: true,
+          canSeeBilling: false,
+          canLeave: true
+        },
+        member: {
+          label: 'Member permissions',
+          desc: 'Settings page is hidden in navigation and edits are refused by the server.',
+          canEditSettings: false,
+          canSeeBilling: false,
+          canLeave: true
+        },
+        viewer: {
+          label: 'Viewer permissions',
+          desc: 'Read-only member. Settings are hidden and edits are refused by the server.',
+          canEditSettings: false,
+          canSeeBilling: false,
+          canLeave: true
+        }
+      };
+
+      let activeOrgKey = 'acme';
+      let activeRole = 'owner';
+
+      const nameInput = document.getElementById('input-org-name');
+      const slugInput = document.getElementById('input-org-slug');
+      const slugError = document.getElementById('slug-error');
+      const slugPreview = document.getElementById('slug-preview');
+      const saveBtn = document.getElementById('save-settings-btn');
+      const resetBtn = document.getElementById('reset-settings-btn');
+      const saveBanner = document.getElementById('save-banner');
+      const saveBannerText = document.getElementById('save-banner-text');
+      const leaveBtn = document.getElementById('leave-org-btn');
+      const leaveDesc = document.getElementById('leave-org-desc');
+      const restrictedNotice = document.getElementById('restricted-notice');
+
+      const orgSwitcherBtn = document.getElementById('org-switcher-btn');
+      const orgSwitcherMenu = document.getElementById('org-switcher-menu');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      function validateSlug(val) {
+        if (!/^[a-z0-9-]{3,48}$/.test(val)) {
+          return 'Slug must be 3 to 48 lowercase letters, digits, or hyphens.';
+        }
+        const otherSlugs = Object.keys(ORGS)
+          .filter(k => k !== activeOrgKey)
+          .map(k => ORGS[k].slug);
+        if (TAKEN_SLUGS.includes(val) || otherSlugs.includes(val)) {
+          return 'This slug is already taken by another organization.';
+        }
+        return '';
+      }
+
+      function render() {
+        const org = ORGS[activeOrgKey];
+        const role = ROLES[activeRole];
+
+        document.getElementById('active-org-name').textContent = org.name;
+        document.getElementById('active-org-slug').textContent = org.plan + ' plan';
+        document.getElementById('mobile-org-name').textContent = org.name;
+        document.getElementById('mobile-drawer-title').textContent = org.name;
+
+        document.getElementById('nav-project-count').textContent = org.projectCount;
+        document.getElementById('nav-member-count').textContent = org.memberCount;
+        document.getElementById('nav-billing').hidden = !role.canSeeBilling;
+        document.getElementById('drawer-billing').hidden = !role.canSeeBilling;
+
+        nameInput.value = org.name;
+        slugInput.value = org.slug;
+        slugPreview.textContent = '/' + org.slug + '/projects';
+        slugError.hidden = true;
+        saveBanner.hidden = true;
+
+        nameInput.disabled = !role.canEditSettings;
+        slugInput.disabled = !role.canEditSettings;
+        saveBtn.disabled = !role.canEditSettings;
+        resetBtn.disabled = !role.canEditSettings;
+        restrictedNotice.hidden = role.canEditSettings;
+
+        leaveBtn.disabled = !role.canLeave;
+        leaveDesc.textContent = role.canLeave
+          ? 'Leaving ' + org.name + ' removes your access immediately. You can rejoin only via a new invite.'
+          : 'You are the sole remaining Owner of ' + org.name + '. Promote another member to Owner before leaving this workspace.';
+      }
+
+      slugInput.addEventListener('input', () => {
+        const val = slugInput.value.trim();
+        slugPreview.textContent = '/' + (val || '...') + '/projects';
+        const err = validateSlug(val);
+        if (err) {
+          slugError.textContent = err;
+          slugError.hidden = false;
+        } else {
+          slugError.hidden = true;
+        }
+        saveBanner.hidden = true;
+      });
+
+      document.getElementById('org-settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!ROLES[activeRole].canEditSettings) return;
+        const newName = nameInput.value.trim();
+        const newSlug = slugInput.value.trim();
+        const err = validateSlug(newSlug);
+        if (err || !newName) {
+          slugError.textContent = err || 'Organization name is required.';
+          slugError.hidden = false;
+          return;
+        }
+        ORGS[activeOrgKey].name = newName;
+        ORGS[activeOrgKey].slug = newSlug;
+        render();
+        saveBannerText.textContent = 'Saved. Workspace URLs now use /' + newSlug + '.';
+        saveBanner.hidden = false;
+      });
+
+      resetBtn.addEventListener('click', () => {
+        render();
+      });
+
+      orgSwitcherBtn.addEventListener('click', () => {
+        const isHidden = orgSwitcherMenu.hidden;
+        orgSwitcherMenu.hidden = !isHidden;
+        orgSwitcherBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.org-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          activeOrgKey = opt.getAttribute('data-org-id');
+          document.querySelectorAll('.org-option .org-check').forEach(icon => icon.classList.add('hidden'));
+          opt.querySelector('.org-check').classList.remove('hidden');
+          orgSwitcherMenu.hidden = true;
+          orgSwitcherBtn.setAttribute('aria-expanded', 'false');
+          render();
+        });
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileDrawer.showModal());
+      document.getElementById('close-mobile-drawer').addEventListener('click', () => mobileDrawer.close());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

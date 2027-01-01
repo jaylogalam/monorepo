@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change subscription plan — Acme | SaaS Starter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Task Flow Top Bar -->
+    <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-gutter-md md:px-gutter-xl flex items-center justify-between sticky top-0 z-30">
+      <a
+        href="#billing"
+        class="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change shrink-0 whitespace-nowrap"
+      >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Back to billing</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm font-medium">S</span>
+        <span class="font-headline text-title-md text-on-surface hidden sm:inline">SaaS Starter</span>
+      </div>
+    </header>
+
+    <!-- Main Task Flow Content -->
+    <main class="flex-1 bg-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Centered Page Header & Interval Toggle -->
+        <section class="flex flex-col items-center text-center gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h1 class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface text-balance">
+              Change subscription plan for Acme
+            </h1>
+            <p class="text-body-md text-on-surface-variant text-pretty">
+              Upgrades redirect to hosted Stripe checkout and sync automatically via webhook.
+            </p>
+          </div>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div
+            data-component-id="tabs-horizontal"
+            data-component-type="tabs"
+            data-component-variant="horizontal"
+          >
+            <div role="tablist" aria-label="Billing interval" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-surface-container-low border border-outline-variant">
+              <button
+                role="tab"
+                id="interval-monthly"
+                data-interval="monthly"
+                aria-selected="true"
+                tabindex="0"
+                class="interval-tab inline-flex items-center px-3 py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-md transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="label-md">Monthly</span>
+              </button>
+              <button
+                role="tab"
+                id="interval-annual"
+                data-interval="annual"
+                aria-selected="false"
+                tabindex="-1"
+                class="interval-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface"
+              >
+                <span data-design-text-token="label-md">Annual</span>
+                <span class="font-mono text-mono-sm text-primary">-17%</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Checkout Action Feedback Banner -->
+        <div
+          id="checkout-banner"
+          hidden
+          role="status"
+          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md px-gutter-md py-3 rounded border bg-primary-container border-outline-variant text-on-primary-container"
+        >
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">sync</span>
+            <span id="checkout-banner-text" class="text-body-md"></span>
+          </div>
+          <button
+            id="dismiss-banner-btn"
+            type="button"
+            class="shrink-0 whitespace-nowrap inline-flex items-center justify-center h-8 px-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-md hover:bg-surface-container-low"
+          >
+            Dismiss
+          </button>
+        </div>
+
+        <!-- 3-Column Open Plan Comparison Grid -->
+        <section aria-label="Subscription plans" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-stretch">
+
+          <!-- Free Plan Column -->
+          <article class="pt-gutter-lg border-t-2 border-outline-variant flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Free</h2>
+                  <p class="text-body-sm text-on-surface-variant mt-1 text-pretty">For solo experiments and validating early ideas.</p>
+                </div>
+              </div>
+
+              <div class="flex items-baseline gap-1.5">
+                <span class="plan-price font-headline text-display-md-mobile text-on-surface tabular-nums" data-monthly="$0" data-annual="$0">$0</span>
+                <span class="plan-period text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+
+              <!-- COMPONENT: button-secondary -->
+              <button
+                type="button"
+                data-plan="Free"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="plan-action-btn w-full inline-flex items-center justify-center h-9 px-gutter-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low shrink-0 whitespace-nowrap"
+              >
+                <span data-design-text-token="label-lg">Downgrade in portal</span>
+              </button>
+
+              <p class="text-body-sm text-on-surface-variant text-pretty">
+                Up to 3 members and 5 projects. Downgraded workspaces keep existing records intact.
+              </p>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="font-body text-label-md text-on-surface">Included in Free:</div>
+                <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>3 member seats &amp; pending invites</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>5 active or archived projects</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Role-based access control</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Custom organization URL slug</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pro Plan Column (Current Plan) -->
+          <article class="pt-gutter-lg border-t-2 border-outline-variant flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Pro</h2>
+                  <p class="text-body-sm text-on-surface-variant mt-1 text-pretty">Expanded quotas and hosted billing for growing teams.</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-body text-label-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">Current plan</span>
+                </span>
+              </div>
+
+              <div class="flex items-baseline gap-1.5">
+                <span class="plan-price font-headline text-display-md-mobile text-on-surface tabular-nums" data-monthly="$19" data-annual="$190">$19</span>
+                <span class="plan-period text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+
+              <button
+                type="button"
+                disabled
+                class="w-full inline-flex items-center justify-center h-9 px-gutter-md rounded bg-surface-container text-on-surface-variant border border-outline-variant font-body text-label-lg cursor-not-allowed shrink-0 whitespace-nowrap"
+              >
+                <span>Current plan</span>
+              </button>
+
+              <p class="text-body-sm text-on-surface-variant text-pretty">
+                Active on Acme · Renews Jan 20, 2027. Manage payment methods in the Stripe portal.
+              </p>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="font-body text-label-md text-on-surface">Everything in Free, plus:</div>
+                <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>15 member seats &amp; pending invites</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>100 projects per organization</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Self-serve Stripe billing portal</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Automatic webhook plan sync</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Team Plan Column (Recommended Upgrade) -->
+          <article class="pt-gutter-lg border-t-2 border-primary flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Team</h2>
+                  <p class="text-body-sm text-on-surface-variant mt-1 text-pretty">Uncapped workspaces for scaling multi-team organizations.</p>
+                </div>
+                <span class="shrink-0 whitespace-nowrap inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-primary-container text-on-primary-container font-body text-label-md">
+                  Recommended
+                </span>
+              </div>
+
+              <div class="flex items-baseline gap-1.5">
+                <span class="plan-price font-headline text-display-md-mobile text-on-surface tabular-nums" data-monthly="$49" data-annual="$490">$49</span>
+                <span class="plan-period text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button
+                type="button"
+                data-plan="Team"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="plan-action-btn w-full inline-flex items-center justify-center h-9 px-gutter-md rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container shrink-0 whitespace-nowrap"
+              >
+                <span data-design-text-token="label-lg">Upgrade to Team</span>
+              </button>
+
+              <p class="text-body-sm text-on-surface-variant text-pretty">
+                Prorated immediately for your current billing cycle via hosted Stripe checkout.
+              </p>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                <div class="font-body text-label-md text-on-surface">Everything in Pro, plus:</div>
+                <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Unlimited member seats &amp; invites</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Unlimited projects per organization</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Multi-owner governance controls</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                    <span>Priority renewal &amp; dunning alerts</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      let activeInterval = 'monthly';
+      const checkoutBanner = document.getElementById('checkout-banner');
+      const checkoutBannerText = document.getElementById('checkout-banner-text');
+
+      function updatePrices() {
+        document.querySelectorAll('.plan-price').forEach(el => {
+          el.textContent = activeInterval === 'monthly'
+            ? el.getAttribute('data-monthly')
+            : el.getAttribute('data-annual');
+        });
+        document.querySelectorAll('.plan-period').forEach(el => {
+          el.textContent = activeInterval === 'monthly' ? '/ month' : '/ year';
+        });
+      }
+
+      document.querySelectorAll('.interval-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeInterval = btn.getAttribute('data-interval');
+          document.querySelectorAll('.interval-tab').forEach(b => {
+            const selected = b === btn;
+            b.setAttribute('aria-selected', selected ? 'true' : 'false');
+            b.setAttribute('tabindex', selected ? '0' : '-1');
+            b.className = selected
+              ? 'interval-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-md transition-colors duration-state-change ease-state-change'
+              : 'interval-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface';
+          });
+          updatePrices();
+        });
+      });
+
+      document.querySelectorAll('.plan-action-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const plan = btn.getAttribute('data-plan');
+          checkoutBanner.hidden = false;
+          if (plan === 'Free') {
+            checkoutBannerText.textContent = 'Opening Stripe billing portal to schedule downgrade to Free at the end of your current period…';
+          } else {
+            const cadence = activeInterval === 'monthly' ? '$49/month' : '$490/year';
+            checkoutBannerText.textContent = 'Redirecting to hosted Stripe checkout for Team (' + cadence + ')…';
+          }
+        });
+      });
+
+      document.getElementById('dismiss-banner-btn').addEventListener('click', () => {
+        checkoutBanner.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Organization — SaaS Starter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Standalone Header (matches Organization Onboarding) -->
+    <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-gutter-md md:px-gutter-xl flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary text-on-primary font-mono text-mono-sm font-medium">S</span>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SaaS Starter</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <a
+          href="#account"
+          class="hidden sm:flex items-center gap-gutter-sm rounded px-2 py-1 hover:bg-surface-container-low transition-colors duration-state-change ease-state-change"
+        >
+          <div class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-mono-sm">ML</div>
+          <span class="text-body-sm text-on-surface-variant font-mono" data-design-text-token="mono-sm">maya@acme.dev</span>
+        </a>
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 h-8 px-3 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-body text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Sign out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Organization Picker Content -->
+    <main class="flex-1 bg-surface-container-lowest flex items-start justify-center px-gutter-md py-gutter-xl md:py-12">
+      <div class="w-full max-w-2xl flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Select an organization</h1>
+            <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Choose a workspace to open or create a new organization.
+            </p>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a
+            href="#onboarding"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New organization</span>
+          </a>
+        </div>
+
+        <!-- Navigation Feedback Banner -->
+        <div id="picker-banner" hidden role="status" class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded border bg-primary-container border-outline-variant text-on-primary-container">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">arrow_forward</span>
+            <span id="picker-banner-text" class="text-body-md" data-design-text-token="body-md">Opening /acme/projects…</span>
+          </div>
+        </div>
+
+        <!-- Your Organizations (Open Borderless List) -->
+        <section class="flex flex-col gap-gutter-md pb-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Your workspaces</h2>
+              <p class="text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">Organizations where maya@acme.dev is an active member.</p>
+            </div>
+            <span id="org-count-badge" class="px-gutter-sm py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </div>
+
+          <div id="org-list" class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+            <!-- Acme -->
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+              <div class="flex items-start sm:items-center gap-gutter-md min-w-0">
+                <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-title-md shrink-0">A</div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Acme</span>
+                    <span data-component-id="badge-info" data-component-type="badge" data-component-variant="info" class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-primary-container text-on-primary-container font-body text-label-md">
+                      <span data-design-text-token="label-md">Owner</span>
+                    </span>
+                  </div>
+                  <span class="text-body-sm text-on-surface-variant font-mono tabular-nums" data-design-text-token="mono-sm">Pro plan · 6 projects · 8 members</span>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-secondary -->
+              <button
+                type="button"
+                data-open-org="Acme"
+                data-open-slug="/acme/projects"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 h-9 px-gutter-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low"
+              >
+                <span data-design-text-token="label-lg">Open workspace</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- Northstar Labs -->
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+              <div class="flex items-start sm:items-center gap-gutter-md min-w-0">
+                <div class="w-10 h-10 rounded bg-surface-container text-on-surface flex items-center justify-center font-headline text-title-md shrink-0">N</div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Northstar Labs</span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-body text-label-md">
+                      <span data-design-text-token="label-md">Member</span>
+                    </span>
+                  </div>
+                  <span class="text-body-sm text-on-surface-variant font-mono tabular-nums" data-design-text-token="mono-sm">Free plan · 3 projects · 2 members</span>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-secondary -->
+              <button
+                type="button"
+                data-open-org="Northstar Labs"
+                data-open-slug="/northstar/projects"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 h-9 px-gutter-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low"
+              >
+                <span data-design-text-token="label-lg">Open workspace</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pending Invitations Section -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pending invitations</h2>
+              <p class="text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">Workspaces that invited maya@acme.dev.</p>
+            </div>
+            <span id="invite-count-badge" class="px-gutter-sm py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+          </div>
+
+          <div id="invite-row" class="py-4 border-t border-b border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Veloce Cloud</span>
+              </div>
+              <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Invited as <strong class="font-medium text-on-surface">Member</strong> · Expires in 5 days</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button
+                id="decline-invite-btn"
+                type="button"
+                class="inline-flex items-center justify-center h-8 px-3 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-body text-label-md hover:bg-surface-container hover:text-on-surface"
+              >
+                <span data-design-text-token="label-md">Decline</span>
+              </button>
+              <button
+                id="accept-invite-btn"
+                type="button"
+                class="inline-flex items-center justify-center h-8 px-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-md hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="label-md">Accept &amp; open</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="no-invites-msg" hidden class="text-body-sm text-on-surface-variant py-3 border-t border-outline-variant" data-design-text-token="body-sm">
+            No pending organization invitations.
+          </p>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const banner = document.getElementById('picker-banner');
+      const bannerText = document.getElementById('picker-banner-text');
+
+      document.querySelectorAll('[data-open-org]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-open-org');
+          const slug = btn.getAttribute('data-open-slug');
+          bannerText.textContent = 'Opening ' + name + ' (' + slug + ')…';
+          banner.hidden = false;
+        });
+      });
+
+      document.getElementById('accept-invite-btn').addEventListener('click', () => {
+        document.getElementById('invite-row').innerHTML =
+          '<div class="flex items-center gap-gutter-sm text-on-success-container">' +
+          '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>' +
+          '<span class="text-body-md font-medium">Joined Veloce Cloud. Opening /veloce/projects…</span>' +
+          '</div>';
+      });
+
+      document.getElementById('decline-invite-btn').addEventListener('click', () => {
+        document.getElementById('invite-row').hidden = true;
+        document.getElementById('invite-count-badge').textContent = '0';
+        document.getElementById('no-invites-msg').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

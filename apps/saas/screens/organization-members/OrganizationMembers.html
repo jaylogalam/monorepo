@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members — Acme | SaaS Starter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Mobile Top Bar (< 768px) -->
+    <header class="md:hidden flex items-center justify-between h-14 px-gutter-md bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <button
+          id="mobile-menu-btn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open navigation"
+          class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <span class="font-headline text-title-md text-on-surface">Acme</span>
+      </div>
+      <button
+        id="mobile-invite-btn"
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded bg-primary text-on-primary font-body text-label-md hover:bg-on-primary-container"
+      >
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+        <span data-design-text-token="label-md">Invite</span>
+      </button>
+    </header>
+
+    <!-- Desktop Left Sidebar (240px) -->
+    <aside class="hidden md:flex md:flex-col md:w-60 md:shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant justify-between">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand + Workspace Switcher -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm px-gutter-sm py-1">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary text-on-primary font-mono text-mono-sm font-medium">S</span>
+            <span class="font-headline text-title-md text-on-surface">SaaS Starter</span>
+          </div>
+
+          <div class="relative">
+            <button
+              id="org-switcher-btn"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-container-lowest border border-outline-variant text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change"
+            >
+              <div class="min-w-0">
+                <div class="font-body text-label-lg text-on-surface truncate">Acme</div>
+                <div class="font-body text-body-sm text-on-surface-variant truncate">Pro plan</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a
+            href="#projects"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+              <span>Projects</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6</span>
+          </a>
+
+          <a
+            href="#members"
+            aria-current="page"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">group</span>
+              <span>Members</span>
+            </span>
+            <span id="nav-member-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8</span>
+          </a>
+
+          <a
+            id="nav-usage"
+            href="#usage"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+              <span>Usage</span>
+            </span>
+          </a>
+
+          <a
+            id="nav-billing"
+            href="#billing"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+              <span>Billing</span>
+            </span>
+          </a>
+
+          <a
+            id="nav-settings"
+            href="#settings"
+            class="flex items-center justify-between h-9 px-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Account Footer -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-mono-sm shrink-0">ML</div>
+            <div class="min-w-0">
+              <div class="font-body text-label-md text-on-surface truncate">Maya Lin</div>
+              <div class="font-body text-body-sm text-on-surface-variant truncate">maya@acme.dev</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-label="Sign out"
+            title="Sign out"
+            class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface shrink-0"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 bg-surface-container-lowest">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Workspace Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-display-md-mobile md:text-headline-lg text-on-surface">Members and invitations</h1>
+            <p class="text-body-md text-on-surface-variant text-pretty">
+              Manage workspace teammates, fixed role boundaries, and 7-day email invitations.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <!-- COMPONENT: button-with-icon -->
+            <button
+              id="invite-member-btn"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              type="button"
+              class="hidden md:inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg">Invite member</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Toast / Feedback Banner -->
+        <div id="action-banner" hidden role="status" class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded bg-success-container text-on-success-container border border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span id="action-banner-text" class="text-body-md"></span>
+          </div>
+        </div>
+
+        <!-- Tabs + Search + Roster/Invites Table -->
+        <section class="flex flex-col gap-gutter-md min-w-0">
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <!-- COMPONENT: tabs-horizontal -->
+            <div
+              data-component-id="tabs-horizontal"
+              data-component-type="tabs"
+              data-component-variant="horizontal"
+            >
+              <div role="tablist" aria-label="Member views" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-surface-container-low border border-outline-variant">
+                <button
+                  role="tab"
+                  id="tab-members"
+                  data-view="members"
+                  aria-selected="true"
+                  tabindex="0"
+                  class="view-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change"
+                >
+                  <span data-design-text-token="label-lg">Members</span>
+                  <span id="count-members" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6</span>
+                </button>
+                <button
+                  role="tab"
+                  id="tab-invites"
+                  data-view="invites"
+                  aria-selected="false"
+                  tabindex="-1"
+                  class="view-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface"
+                >
+                  <span data-design-text-token="label-lg">Pending invites</span>
+                  <span id="count-invites" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input
+                id="roster-search"
+                type="search"
+                placeholder="Filter by name or email..."
+                aria-label="Filter members"
+                class="w-full h-9 pl-9 pr-3 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"
+              >
+            </div>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div
+            data-component-id="table-standard"
+            data-component-type="table"
+            data-component-variant="standard"
+            class="w-full"
+          >
+            <table class="w-full border-collapse text-left">
+              <thead class="border-b border-outline-variant">
+                <tr id="table-head-row">
+                  <!-- Rendered by script -->
+                </tr>
+              </thead>
+              <tbody id="roster-tbody" class="divide-y divide-outline-variant">
+                <!-- Rendered by script -->
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Invite Member Modal (COMPONENT: modal-standard) -->
+  <dialog
+    id="invite-modal"
+    data-component-id="modal-standard"
+    data-component-type="modal"
+    data-component-variant="standard"
+    aria-labelledby="invite-modal-title"
+    aria-describedby="invite-modal-desc"
+    class="w-full max-w-md rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant p-gutter-lg shadow-xl backdrop:bg-on-surface/40"
+  >
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="invite-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Invite member</h2>
+        <p id="invite-modal-desc" class="text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Sends a single-use link valid for 7 days.</p>
+      </div>
+      <button type="button" id="close-invite-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="invite-form" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1.5">
+        <label for="input-invite-email" class="font-body text-label-md text-on-surface">Email address</label>
+        <input
+          id="input-invite-email"
+          type="email"
+          required
+          placeholder="teammate@acme.dev"
+          class="w-full h-9 px-3 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+        >
+        <p id="invite-error" hidden class="text-body-sm text-error font-medium" role="alert"></p>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="input-invite-role" class="font-body text-label-md text-on-surface">Role</label>
+        <select
+          id="input-invite-role"
+          class="w-full h-9 px-3 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+        >
+          <option value="Admin">Admin</option>
+          <option value="Member" selected>Member</option>
+          <option value="Viewer">Viewer</option>
+        </select>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" id="cancel-invite-modal" class="inline-flex items-center justify-center h-9 px-gutter-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg hover:bg-surface-container-low">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="inline-flex items-center justify-center h-9 px-gutter-md rounded bg-primary text-on-primary font-body text-label-lg hover:bg-on-primary-container">
+          <span data-design-text-token="label-lg">Send invite</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer (COMPONENT: modal-drawer) -->
+  <dialog
+    id="mobile-drawer"
+    data-component-id="modal-drawer"
+    data-component-type="modal"
+    data-component-variant="drawer"
+    aria-labelledby="mobile-drawer-title"
+    class="m-0 h-full max-h-none w-72 bg-surface-container-lowest text-on-surface border-r border-outline-variant p-gutter-md shadow-xl backdrop:bg-on-surface/40"
+  >
+    <header class="flex items-center justify-between mb-gutter-lg">
+      <h2 id="mobile-drawer-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Acme</h2>
+      <button type="button" id="close-mobile-drawer" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="#projects" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+        <span>Projects</span>
+      </a>
+      <a href="#members" class="flex items-center gap-gutter-sm h-9 px-3 rounded bg-surface-container-low text-on-surface font-body text-label-lg">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">group</span>
+        <span>Members</span>
+      </a>
+      <a id="drawer-usage" href="#usage" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+        <span>Usage</span>
+      </a>
+      <a id="drawer-billing" href="#billing" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+        <span>Billing</span>
+      </a>
+      <a id="drawer-settings" href="#settings" class="flex items-center gap-gutter-sm h-9 px-3 rounded text-on-surface-variant font-body text-label-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <script>
+    (function () {
+      const SEAT_LIMIT = 15;
+
+      let members = [
+        { id: 'm1', name: 'Maya Lin', email: 'maya@acme.dev', role: 'Owner', isSelf: true },
+        { id: 'm2', name: 'Devon Brooks', email: 'devon@acme.dev', role: 'Admin', isSelf: false },
+        { id: 'm3', name: 'Priya Nair', email: 'priya@acme.dev', role: 'Member', isSelf: false },
+        { id: 'm4', name: 'Jonas Lindqvist', email: 'jonas@acme.dev', role: 'Member', isSelf: false },
+        { id: 'm5', name: 'Elena Rostova', email: 'elena@acme.dev', role: 'Member', isSelf: false },
+        { id: 'm6', name: 'Samir Patel', email: 'samir@acme.dev', role: 'Viewer', isSelf: false }
+      ];
+
+      let invites = [
+        { id: 'i1', email: 'claire@acme.dev', role: 'Member', expires: '5d left' },
+        { id: 'i2', email: 'omar@partner.io', role: 'Viewer', expires: '6d left' }
+      ];
+
+      const ROLES = {
+        owner: {
+          label: 'Owner permissions',
+          desc: 'Can invite Admins, Members, or Viewers, change any role, and remove any non-sole Owner.',
+          canInvite: true,
+          canSeeInvites: true,
+          canSeeSettings: true,
+          canSeeBilling: true
+        },
+        admin: {
+          label: 'Admin permissions',
+          desc: 'Can invite Members or Viewers, switch Member/Viewer roles, and remove Members or Viewers.',
+          canInvite: true,
+          canSeeInvites: true,
+          canSeeSettings: true,
+          canSeeBilling: false
+        },
+        member: {
+          label: 'Member permissions',
+          desc: 'Can view the member roster and plan summary. Invitations and role edits are hidden.',
+          canInvite: false,
+          canSeeInvites: false,
+          canSeeSettings: false,
+          canSeeBilling: false
+        },
+        viewer: {
+          label: 'Viewer permissions',
+          desc: 'Read-only access to the member roster and plan summary.',
+          canInvite: false,
+          canSeeInvites: false,
+          canSeeSettings: false,
+          canSeeBilling: false
+        }
+      };
+
+      let activeRole = 'owner';
+      let activeView = 'members';
+      let searchQuery = '';
+
+      const tableHeadRow = document.getElementById('table-head-row');
+      const rosterTbody = document.getElementById('roster-tbody');
+      const searchInput = document.getElementById('roster-search');
+      const inviteBtn = document.getElementById('invite-member-btn');
+      const mobileInviteBtn = document.getElementById('mobile-invite-btn');
+      const tabInvites = document.getElementById('tab-invites');
+      const actionBanner = document.getElementById('action-banner');
+      const actionBannerText = document.getElementById('action-banner-text');
+
+      const inviteModal = document.getElementById('invite-modal');
+      const inviteForm = document.getElementById('invite-form');
+      const inviteEmailInput = document.getElementById('input-invite-email');
+      const inviteRoleSelect = document.getElementById('input-invite-role');
+      const inviteError = document.getElementById('invite-error');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      function showToast(msg) {
+        actionBannerText.textContent = msg;
+        actionBanner.hidden = false;
+      }
+
+      function render() {
+        const role = ROLES[activeRole];
+
+        document.getElementById('nav-billing').hidden = !role.canSeeBilling;
+        document.getElementById('nav-settings').hidden = !role.canSeeSettings;
+        document.getElementById('drawer-billing').hidden = !role.canSeeBilling;
+        document.getElementById('drawer-settings').hidden = !role.canSeeSettings;
+
+        inviteBtn.classList.toggle('hidden', true);
+        if (role.canInvite) {
+          inviteBtn.classList.add('md:inline-flex');
+        }
+        mobileInviteBtn.hidden = !role.canInvite;
+        tabInvites.hidden = !role.canSeeInvites;
+
+        if (!role.canSeeInvites && activeView === 'invites') {
+          activeView = 'members';
+        }
+
+        // Counts
+        const totalSeats = members.length + invites.length;
+        document.getElementById('nav-member-count').textContent = totalSeats;
+        document.getElementById('count-members').textContent = members.length;
+        document.getElementById('count-invites').textContent = invites.length;
+
+        const q = searchQuery.trim().toLowerCase();
+        rosterTbody.innerHTML = '';
+
+        if (activeView === 'members') {
+          tableHeadRow.innerHTML =
+            '<th scope="col" class="py-2.5 pr-gutter-md text-on-surface-variant font-body text-label-md">Member</th>' +
+            '<th scope="col" class="py-2.5 px-gutter-md text-on-surface-variant font-body text-label-md">Role</th>' +
+            (role.canInvite ? '<th scope="col" class="w-10 py-2.5 pl-gutter-md"><span class="sr-only">Row actions</span></th>' : '');
+
+          const ownerCount = members.filter(m => m.role === 'Owner').length;
+          const filtered = members.filter(m => !q || m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q));
+
+          filtered.forEach(m => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+
+            const isSoleOwner = m.role === 'Owner' && ownerCount <= 1;
+            const canEditThisMember =
+              (activeRole === 'owner' && !isSoleOwner) ||
+              (activeRole === 'admin' && (m.role === 'Member' || m.role === 'Viewer'));
+
+            let roleCell = '<span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container text-on-surface font-mono text-mono-sm">' + m.role + '</span>';
+            if (canEditThisMember) {
+              const opts = activeRole === 'owner'
+                ? ['Owner', 'Admin', 'Member', 'Viewer']
+                : ['Member', 'Viewer'];
+              roleCell =
+                '<select data-member-id="' + m.id + '" aria-label="Role for ' + m.name + '" class="member-role-select h-8 pl-2.5 pr-7 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">' +
+                opts.map(r => '<option value="' + r + '"' + (r === m.role ? ' selected' : '') + '>' + r + '</option>').join('') +
+                '</select>';
+            }
+
+            let actionCell = '';
+            if (role.canInvite) {
+              if (canEditThisMember && !m.isSelf) {
+                actionCell =
+                  '<td class="py-3.5 pl-gutter-md text-right whitespace-nowrap">' +
+                    '<div class="relative inline-block text-left">' +
+                      '<button type="button" aria-label="Actions for ' + m.name + '" aria-haspopup="menu" aria-expanded="false" class="row-menu-toggle inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">' +
+                        '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>' +
+                      '</button>' +
+                      '<div role="menu" hidden class="row-menu absolute right-0 mt-1 w-40 rounded bg-surface-container-lowest border border-outline-variant shadow-lg py-1 z-30">' +
+                        '<button type="button" role="menuitem" data-remove-member="' + m.id + '" class="w-full flex items-center gap-gutter-sm px-3 py-1.5 text-left font-body text-body-sm text-error hover:bg-error-container hover:text-on-error-container">' +
+                          '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_remove</span>' +
+                          '<span>Remove</span>' +
+                        '</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</td>';
+              } else {
+                actionCell = '<td class="py-3.5 pl-gutter-md"></td>';
+              }
+            }
+
+            tr.innerHTML =
+              '<td class="py-3.5 pr-gutter-md">' +
+                '<div class="font-body text-label-lg text-on-surface">' + m.name + (m.isSelf ? ' <span class="font-mono text-mono-sm text-on-surface-variant">(You)</span>' : '') + '</div>' +
+                '<div class="text-body-sm text-on-surface-variant font-mono">' + m.email + '</div>' +
+              '</td>' +
+              '<td class="px-gutter-md py-3.5 whitespace-nowrap">' + roleCell + '</td>' +
+              actionCell;
+            rosterTbody.appendChild(tr);
+          });
+        } else {
+          tableHeadRow.innerHTML =
+            '<th scope="col" class="py-2.5 pr-gutter-md text-on-surface-variant font-body text-label-md">Invited email</th>' +
+            '<th scope="col" class="py-2.5 px-gutter-md text-on-surface-variant font-body text-label-md">Role</th>' +
+            '<th scope="col" class="py-2.5 px-gutter-md text-on-surface-variant font-body text-label-md">Expires</th>' +
+            '<th scope="col" class="w-10 py-2.5 pl-gutter-md"><span class="sr-only">Row actions</span></th>';
+
+          const filtered = invites.filter(i => !q || i.email.toLowerCase().includes(q));
+          filtered.forEach(inv => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+            tr.innerHTML =
+              '<td class="py-3.5 pr-gutter-md font-mono text-mono-md text-on-surface">' + inv.email + '</td>' +
+              '<td class="px-gutter-md py-3.5"><span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container text-on-surface font-mono text-mono-sm">' + inv.role + '</span></td>' +
+              '<td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">' + inv.expires + '</td>' +
+              '<td class="py-3.5 pl-gutter-md text-right whitespace-nowrap">' +
+                '<div class="relative inline-block text-left">' +
+                  '<button type="button" aria-label="Actions for ' + inv.email + '" aria-haspopup="menu" aria-expanded="false" class="row-menu-toggle inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">' +
+                    '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>' +
+                  '</button>' +
+                  '<div role="menu" hidden class="row-menu absolute right-0 mt-1 w-40 rounded bg-surface-container-lowest border border-outline-variant shadow-lg py-1 z-30">' +
+                    '<button type="button" role="menuitem" data-resend-invite="' + inv.id + '" class="w-full flex items-center gap-gutter-sm px-3 py-1.5 text-left font-body text-body-sm text-on-surface hover:bg-surface-container-low">' +
+                      '<span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">send</span>' +
+                      '<span>Resend</span>' +
+                    '</button>' +
+                    '<button type="button" role="menuitem" data-revoke-invite="' + inv.id + '" class="w-full flex items-center gap-gutter-sm px-3 py-1.5 text-left font-body text-body-sm text-error hover:bg-error-container hover:text-on-error-container">' +
+                      '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>' +
+                      '<span>Revoke</span>' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</td>';
+            rosterTbody.appendChild(tr);
+          });
+        }
+      }
+
+      document.querySelectorAll('.view-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeView = btn.getAttribute('data-view');
+          document.querySelectorAll('.view-tab').forEach(b => {
+            const selected = b === btn;
+            b.setAttribute('aria-selected', selected ? 'true' : 'false');
+            b.setAttribute('tabindex', selected ? '0' : '-1');
+            b.className = selected
+              ? 'view-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'view-tab inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-sm text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface';
+          });
+          render();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      rosterTbody.addEventListener('change', (e) => {
+        const select = e.target.closest('.member-role-select');
+        if (!select) return;
+        const id = select.getAttribute('data-member-id');
+        const m = members.find(x => x.id === id);
+        if (m) {
+          m.role = select.value;
+          showToast('Updated ' + m.name + ' to ' + m.role + '.');
+          render();
+        }
+      });
+
+      function closeAllMenus(except) {
+        rosterTbody.querySelectorAll('.row-menu').forEach(menu => {
+          if (menu !== except) {
+            menu.hidden = true;
+            const btn = menu.previousElementSibling;
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.row-menu-toggle') && !e.target.closest('.row-menu')) {
+          closeAllMenus();
+        }
+      });
+
+      rosterTbody.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('.row-menu-toggle');
+        if (toggleBtn) {
+          const menu = toggleBtn.nextElementSibling;
+          const willOpen = menu.hidden;
+          closeAllMenus(willOpen ? menu : null);
+          menu.hidden = !willOpen;
+          toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          return;
+        }
+        const removeBtn = e.target.closest('[data-remove-member]');
+        if (removeBtn) {
+          const id = removeBtn.getAttribute('data-remove-member');
+          const m = members.find(x => x.id === id);
+          members = members.filter(x => x.id !== id);
+          if (m) showToast('Removed ' + m.name + ' from Acme.');
+          render();
+          return;
+        }
+        const resendBtn = e.target.closest('[data-resend-invite]');
+        if (resendBtn) {
+          const id = resendBtn.getAttribute('data-resend-invite');
+          const inv = invites.find(x => x.id === id);
+          if (inv) {
+            inv.expires = '7d left';
+            showToast('Resent 7-day invitation link to ' + inv.email + '.');
+            render();
+          }
+          return;
+        }
+        const revokeBtn = e.target.closest('[data-revoke-invite]');
+        if (revokeBtn) {
+          const id = revokeBtn.getAttribute('data-revoke-invite');
+          const inv = invites.find(x => x.id === id);
+          invites = invites.filter(x => x.id !== id);
+          if (inv) showToast('Revoked invite for ' + inv.email + '. Seat freed.');
+          render();
+        }
+      });
+
+      function openInviteModal() {
+        inviteEmailInput.value = '';
+        inviteError.hidden = true;
+        inviteRoleSelect.innerHTML = activeRole === 'owner'
+          ? '<option value="Admin">Admin</option><option value="Member" selected>Member</option><option value="Viewer">Viewer</option>'
+          : '<option value="Member" selected>Member</option><option value="Viewer">Viewer</option>';
+        inviteModal.showModal();
+      }
+
+      inviteBtn.addEventListener('click', openInviteModal);
+      mobileInviteBtn.addEventListener('click', openInviteModal);
+      document.getElementById('close-invite-modal').addEventListener('click', () => inviteModal.close());
+      document.getElementById('cancel-invite-modal').addEventListener('click', () => inviteModal.close());
+
+      inviteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = inviteEmailInput.value.trim().toLowerCase();
+        if (!email) return;
+        const dupMember = members.some(m => m.email.toLowerCase() === email);
+        const dupInvite = invites.some(i => i.email.toLowerCase() === email);
+        if (dupMember || dupInvite) {
+          inviteError.textContent = 'This email is already a member or has a pending invite.';
+          inviteError.hidden = false;
+          return;
+        }
+        if (members.length + invites.length >= SEAT_LIMIT) {
+          inviteError.textContent = 'Plan member cap reached. Upgrade to Team for unlimited seats.';
+          inviteError.hidden = false;
+          return;
+        }
+        invites.unshift({ id: 'i-' + Date.now(), email: email, role: inviteRoleSelect.value, expires: '7d left' });
+        inviteModal.close();
+        showToast('Sent 7-day invite to ' + email + '.');
+        render();
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileDrawer.showModal());
+      document.getElementById('close-mobile-drawer').addEventListener('click', () => mobileDrawer.close());
+
+      render();
+    })();
+  </script>
+</body>
+</html>
