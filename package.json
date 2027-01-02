@@ -3,8 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "sh -c 'turbo run dev ${1:+--filter=\"./apps/$1/**\"}' --",
-    "build": "turbo run build",
+    "dev:ask-docs": "turbo run dev --filter=\"./apps/ask-docs/**\"",
+    "dev:saas": "turbo run dev --filter=\"./apps/saas/**\"",
+    "build:ask-docs": "turbo run build --filter=\"./apps/ask-docs/**\"",
+    "build:saas": "turbo run build --filter=\"./apps/saas/**\"",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",

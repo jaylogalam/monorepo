@@ -1,0 +1,7 @@
+{
+  "name": "ask-docs-server",
+  "private": true,
+  "scripts": {
+    "dev": "docker compose -f ../docker-compose.yml up -d --wait postgres && docker compose -f ../docker-compose.yml up -d && uv run alembic upgrade head && exec uv run uvicorn main:app --app-dir src --reload --port 8000"
+  }
+}

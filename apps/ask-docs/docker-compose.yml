@@ -9,6 +9,11 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ks -d ks"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
 
   rustfs:
     image: rustfs/rustfs:latest
