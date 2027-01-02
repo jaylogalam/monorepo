@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, Response
 
-from ask_docs.auth.deps import current_member
-from ask_docs.auth.models import Member
-from ask_docs.auth.schemas import MeResponse
+from auth.deps import current_member
+from auth.models import Member
+from auth.schemas import MeResponse
 
 router = APIRouter()
 

@@ -3,16 +3,16 @@ import uuid
 from fastapi import APIRouter, Depends, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.auth.deps import require_admin
-from ask_docs.auth.models import Member
-from ask_docs.core.db import get_session
-from ask_docs.members.schemas import (
+from auth.deps import require_admin
+from auth.models import Member
+from core.db import get_session
+from members.schemas import (
     AddMemberIn,
     MemberListOut,
     MemberOut,
     UpdateMemberRoleIn,
 )
-from ask_docs.members.service import (
+from members.service import (
     add_member,
     list_members,
     remove_member,

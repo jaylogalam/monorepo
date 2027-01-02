@@ -8,8 +8,8 @@ import openai
 from google import genai
 from google.genai import errors, types
 
-from ask_docs.ask.schemas import PassageOut
-from ask_docs.core.config import Settings
+from ask.schemas import PassageOut
+from core.config import Settings
 
 logger = logging.getLogger("ask_docs.provider")
 

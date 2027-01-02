@@ -11,14 +11,14 @@ import pytest
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
-from ask_docs.ask.providers import ProviderQuotaError
-from ask_docs.ask.quota import MinuteRateLimiter
-from ask_docs.ask.router import get_answer_providers, get_embedding_provider
-from ask_docs.core.config import Settings, get_settings
-from ask_docs.core.db import make_engine, make_sessionmaker
-from ask_docs.documents.parser import MAX_CHUNK_CHARS, DocumentParseError, parse_document
-from ask_docs.documents.storage import get_storage_client
-from ask_docs.documents.worker import IndexingWorker
+from ask.providers import ProviderQuotaError
+from ask.quota import MinuteRateLimiter
+from ask.router import get_answer_providers, get_embedding_provider
+from core.config import Settings, get_settings
+from core.db import make_engine, make_sessionmaker
+from documents.parser import MAX_CHUNK_CHARS, DocumentParseError, parse_document
+from documents.storage import get_storage_client
+from documents.worker import IndexingWorker
 from tests.conftest import ClientFactory, TokenFactory
 from tests.fakes import FakeAnswerer, FakeEmbedder, FakeStorage, onehot
 from tests.test_ask import add_member, ask, auth, seed_doc, sql

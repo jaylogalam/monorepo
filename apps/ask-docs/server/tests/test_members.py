@@ -2,7 +2,7 @@ import uuid
 
 from sqlalchemy import create_engine, text
 
-from ask_docs.core.config import get_settings
+from core.config import get_settings
 from tests.conftest import WEB_ORIGIN, ClientFactory, TokenFactory
 
 

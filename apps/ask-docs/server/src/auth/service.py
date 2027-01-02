@@ -4,8 +4,8 @@ from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.auth.jwks import Claims
-from ask_docs.auth.models import Member
+from auth.jwks import Claims
+from auth.models import Member
 
 
 def _as_uuid(value: str) -> uuid.UUID | None:

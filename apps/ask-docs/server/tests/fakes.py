@@ -1,8 +1,8 @@
 from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass, field
 
-from ask_docs.ask.providers import ConversationTurn
-from ask_docs.ask.schemas import PassageOut
+from ask.providers import ConversationTurn
+from ask.schemas import PassageOut
 
 DIMS = 768
 

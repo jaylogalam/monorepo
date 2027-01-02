@@ -4,7 +4,7 @@ import boto3
 from botocore.exceptions import ClientError
 from fastapi import Depends
 
-from ask_docs.core.config import Settings, get_settings
+from core.config import Settings, get_settings
 
 
 class StorageClient(Protocol):

@@ -3,11 +3,11 @@ from functools import lru_cache
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.auth.jwks import Claims, InvalidTokenError, KeySource, verify_token
-from ask_docs.auth.models import Member
-from ask_docs.auth.service import resolve_member
-from ask_docs.core.config import Settings, get_settings
-from ask_docs.core.db import get_session
+from auth.jwks import Claims, InvalidTokenError, KeySource, verify_token
+from auth.models import Member
+from auth.service import resolve_member
+from core.config import Settings, get_settings
+from core.db import get_session
 
 SIGN_IN_AGAIN = HTTPException(status_code=401, detail="Sign in again")
 NOT_ALLOWED = HTTPException(status_code=403, detail="Ask an admin for access")

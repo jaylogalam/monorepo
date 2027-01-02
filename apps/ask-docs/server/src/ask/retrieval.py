@@ -5,8 +5,8 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.ask.providers import ConversationTurn
-from ask_docs.ask.schemas import PassageOut
+from ask.providers import ConversationTurn
+from ask.schemas import PassageOut
 
 RRF_K = 60
 CANDIDATES = 20

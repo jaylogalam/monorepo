@@ -12,7 +12,8 @@ function currentEnv(): Record<string, string> {
 }
 
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./tests/e2e",
+  outputDir: "./tests/test-results",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",

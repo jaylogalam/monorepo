@@ -9,9 +9,9 @@ from fastapi import HTTPException, UploadFile
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.core.config import Settings
-from ask_docs.documents.models import Document, IndexingJob
-from ask_docs.documents.schemas import (
+from core.config import Settings
+from documents.models import Document, IndexingJob
+from documents.schemas import (
     DocumentListOut,
     DocumentOut,
     DocumentStatus,

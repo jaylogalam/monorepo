@@ -20,15 +20,12 @@ dependencies = [
     "uvicorn[standard]>=0.56.0",
 ]
 
-[build-system]
-requires = ["uv_build>=0.12.7,<0.13.0"]
-build-backend = "uv_build"
-
-[tool.uv.build-backend]
-module-name = "ask_docs"
+[tool.uv]
+package = false
 
 [tool.ruff]
 line-length = 100
+src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -36,12 +33,15 @@ ignore = ["B008"]
 
 [tool.mypy]
 strict = true
+mypy_path = "src"
+explicit_package_bases = true
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
+pythonpath = ["src"]
 testpaths = ["tests"]
 
 [dependency-groups]

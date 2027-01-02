@@ -100,5 +100,5 @@ jobs:
           name: playwright-report
           path: |
             apps/ask-docs/web/playwright-report/
-            apps/ask-docs/web/test-results/
+            apps/ask-docs/web/tests/test-results/
           retention-days: 7

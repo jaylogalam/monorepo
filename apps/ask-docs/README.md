@@ -45,7 +45,7 @@ Then, from `apps/ask-docs/server/`, create the tables and start the server on ht
 
 ```bash
 uv run alembic upgrade head
-uv run uvicorn ask_docs.main:app --reload --port 8000
+uv run uvicorn main:app --app-dir src --reload --port 8000
 ```
 
 ### 3. Start the web app

@@ -27,9 +27,9 @@ for _key in (
 ):
     os.environ[_key] = ""
 
-from ask_docs.auth.deps import get_key_source  # noqa: E402
-from ask_docs.core.config import Settings, get_settings  # noqa: E402
-from ask_docs.main import create_app  # noqa: E402
+from auth.deps import get_key_source  # noqa: E402
+from core.config import Settings, get_settings  # noqa: E402
+from main import create_app  # noqa: E402
 
 ORIGIN = "https://auth.example.test"
 WEB_ORIGIN = "http://localhost:5173"

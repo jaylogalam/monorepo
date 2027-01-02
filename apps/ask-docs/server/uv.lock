@@ -56,7 +56,7 @@ wheels = [
 [[package]]
 name = "ask-docs-server"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "alembic" },
     { name = "boto3" },

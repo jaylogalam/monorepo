@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 import jwt
 from jwt.exceptions import PyJWKClientConnectionError, PyJWTError
 
-from ask_docs.core.errors import ServiceUnavailableError
+from core.errors import ServiceUnavailableError
 
 
 @dataclass(frozen=True)

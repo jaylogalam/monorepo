@@ -9,23 +9,23 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from ask_docs.ask.models import Conversation, Message
-from ask_docs.ask.providers import (
+from ask.models import Conversation, Message
+from ask.providers import (
     AnswerProvider,
     ConversationTurn,
     EmbeddingProvider,
     ProviderQuotaError,
     ProviderUnavailableError,
 )
-from ask_docs.ask.quota import MinuteRateLimiter, get_usage_count, try_consume_daily_quota
-from ask_docs.ask.retrieval import (
+from ask.quota import MinuteRateLimiter, get_usage_count, try_consume_daily_quota
+from ask.retrieval import (
     RetrievalResult,
     build_embedding_query,
     exact_word_search,
     hybrid_search,
 )
-from ask_docs.ask.schemas import CitationOut, PassageOut, Status
-from ask_docs.core.config import Settings
+from ask.schemas import CitationOut, PassageOut, Status
+from core.config import Settings
 
 logger = logging.getLogger("ask_docs.ask")
 

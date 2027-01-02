@@ -8,14 +8,14 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.auth.deps import current_member, require_admin
-from ask_docs.auth.models import Member
-from ask_docs.core.config import Settings, get_settings
-from ask_docs.core.db import get_session
-from ask_docs.core.errors import ServiceUnavailableError
-from ask_docs.documents.models import Document, IndexingJob
-from ask_docs.documents.schemas import DocumentListOut, DocumentOut
-from ask_docs.documents.service import (
+from auth.deps import current_member, require_admin
+from auth.models import Member
+from core.config import Settings, get_settings
+from core.db import get_session
+from core.errors import ServiceUnavailableError
+from documents.models import Document, IndexingJob
+from documents.schemas import DocumentListOut, DocumentOut
+from documents.service import (
     ACTIVE_JOB_STATUSES,
     ensure_library_capacity,
     ensure_not_duplicate,
@@ -24,8 +24,8 @@ from ask_docs.documents.service import (
     serialize_document,
     validate_upload,
 )
-from ask_docs.documents.storage import StorageClient, get_storage_client
-from ask_docs.documents.worker import IndexingWorker
+from documents.storage import StorageClient, get_storage_client
+from documents.worker import IndexingWorker
 
 logger = logging.getLogger("ask_docs.documents")
 

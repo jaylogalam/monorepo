@@ -1,9 +1,9 @@
+from alembic import context
 from sqlalchemy import create_engine
 
-import ask_docs.auth.models  # noqa: F401
-from alembic import context
-from ask_docs.core.config import get_settings
-from ask_docs.core.db import Base
+import auth.models  # noqa: F401
+from core.config import get_settings
+from core.db import Base
 
 target_metadata = Base.metadata
 

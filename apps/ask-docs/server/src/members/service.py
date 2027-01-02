@@ -6,9 +6,9 @@ from sqlalchemy import case, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.auth.deps import ADMIN_ROLES
-from ask_docs.auth.models import Member
-from ask_docs.members.schemas import AssignableRole, MemberListOut, MemberOut, MemberRole
+from auth.deps import ADMIN_ROLES
+from auth.models import Member
+from members.schemas import AssignableRole, MemberListOut, MemberOut, MemberRole
 
 
 def serialize_member(member: Member) -> MemberOut:

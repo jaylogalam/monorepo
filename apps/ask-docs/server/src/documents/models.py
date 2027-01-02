@@ -4,7 +4,7 @@ from datetime import datetime
 from sqlalchemy import DateTime, ForeignKey, Integer, String, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ask_docs.core.db import Base
+from core.db import Base
 
 
 class Document(Base):

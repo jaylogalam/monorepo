@@ -8,13 +8,13 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy import create_engine, text
 
-from ask_docs.ask.providers import ProviderQuotaError, ProviderUnavailableError
-from ask_docs.ask.quota import MinuteRateLimiter, pt_today
-from ask_docs.ask.router import get_answer_providers, get_embedding_provider
-from ask_docs.ask.schemas import PassageOut
-from ask_docs.ask.service import extract_citations
-from ask_docs.core.config import get_settings
-from ask_docs.documents.storage import get_storage_client
+from ask.providers import ProviderQuotaError, ProviderUnavailableError
+from ask.quota import MinuteRateLimiter, pt_today
+from ask.router import get_answer_providers, get_embedding_provider
+from ask.schemas import PassageOut
+from ask.service import extract_citations
+from core.config import get_settings
+from documents.storage import get_storage_client
 from tests.conftest import ClientFactory, TokenFactory
 from tests.fakes import FakeAnswerer, FakeEmbedder, FakeStorage, onehot
 

@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.auth.deps import require_admin
-from ask_docs.auth.models import Member
-from ask_docs.core.config import Settings, get_settings
-from ask_docs.core.db import get_session
-from ask_docs.usage.schemas import UsageOut
-from ask_docs.usage.service import get_today_usage
+from auth.deps import require_admin
+from auth.models import Member
+from core.config import Settings, get_settings
+from core.db import get_session
+from usage.schemas import UsageOut
+from usage.service import get_today_usage
 
 router = APIRouter()
 

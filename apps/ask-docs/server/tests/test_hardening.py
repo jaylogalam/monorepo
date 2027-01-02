@@ -6,10 +6,10 @@ from jwt.exceptions import PyJWKClientConnectionError, PyJWKClientError
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 
-from ask_docs.auth.deps import get_key_source
-from ask_docs.core.config import Settings, get_settings
-from ask_docs.core.db import get_session
-from ask_docs.core.errors import SERVICE_UNAVAILABLE_DETAIL
+from auth.deps import get_key_source
+from core.config import Settings, get_settings
+from core.db import get_session
+from core.errors import SERVICE_UNAVAILABLE_DETAIL
 from tests.conftest import WEB_ORIGIN, ClientFactory, TokenFactory
 
 

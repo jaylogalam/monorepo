@@ -6,7 +6,7 @@ from sqlalchemy import DateTime, ForeignKey, String, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ask_docs.core.db import Base
+from core.db import Base
 
 
 class Conversation(Base):

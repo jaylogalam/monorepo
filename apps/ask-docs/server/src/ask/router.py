@@ -5,16 +5,16 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.ask.models import Conversation, Message
-from ask_docs.ask.providers import (
+from ask.models import Conversation, Message
+from ask.providers import (
     AnswerProvider,
     EmbeddingProvider,
     GeminiAnswerProvider,
     GeminiEmbeddingProvider,
     GroqAnswerProvider,
 )
-from ask_docs.ask.quota import MinuteRateLimiter, get_usage_count
-from ask_docs.ask.schemas import (
+from ask.quota import MinuteRateLimiter, get_usage_count
+from ask.schemas import (
     AskRequest,
     CitationOut,
     ConversationDetailOut,
@@ -23,11 +23,11 @@ from ask_docs.ask.schemas import (
     PassageOut,
     QuotaResponse,
 )
-from ask_docs.ask.service import AskDeps, load_owned_conversation, run_ask_stream
-from ask_docs.auth.deps import current_member
-from ask_docs.auth.models import Member
-from ask_docs.core.config import Settings, get_settings
-from ask_docs.core.db import get_session
+from ask.service import AskDeps, load_owned_conversation, run_ask_stream
+from auth.deps import current_member
+from auth.models import Member
+from core.config import Settings, get_settings
+from core.db import get_session
 
 router = APIRouter()
 

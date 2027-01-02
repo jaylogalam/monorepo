@@ -7,17 +7,17 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from ask_docs.ask.providers import (
+from ask.providers import (
     EmbeddingProvider,
     GeminiEmbeddingProvider,
     ProviderQuotaError,
     ProviderUnavailableError,
 )
-from ask_docs.ask.quota import PT_TZ, MinuteRateLimiter, get_usage_count, try_consume_daily_quota
-from ask_docs.core.config import Settings
-from ask_docs.documents.models import Document, IndexingJob
-from ask_docs.documents.parser import DocumentParseError, parse_document
-from ask_docs.documents.storage import StorageClient, build_storage_client
+from ask.quota import PT_TZ, MinuteRateLimiter, get_usage_count, try_consume_daily_quota
+from core.config import Settings
+from documents.models import Document, IndexingJob
+from documents.parser import DocumentParseError, parse_document
+from documents.storage import StorageClient, build_storage_client
 
 logger = logging.getLogger("ask_docs.worker")
 

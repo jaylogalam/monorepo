@@ -3,10 +3,10 @@ from typing import Any
 
 from sqlalchemy import create_engine, text
 
-from ask_docs.ask.providers import AnswerProvider, EmbeddingProvider
-from ask_docs.ask.quota import pt_today
-from ask_docs.ask.router import get_answer_providers, get_embedding_provider
-from ask_docs.core.config import get_settings
+from ask.providers import AnswerProvider, EmbeddingProvider
+from ask.quota import pt_today
+from ask.router import get_answer_providers, get_embedding_provider
+from core.config import get_settings
 from tests.conftest import ClientFactory, TokenFactory
 from tests.fakes import FakeAnswerer, FakeEmbedder, onehot
 

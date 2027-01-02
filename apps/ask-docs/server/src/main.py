@@ -4,19 +4,19 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from ask_docs.ask.quota import MinuteRateLimiter
-from ask_docs.ask.router import router as ask_router
-from ask_docs.auth.router import router as auth_router
-from ask_docs.auth.service import seed_admins
-from ask_docs.core.config import Settings, get_settings
-from ask_docs.core.db import make_engine, make_sessionmaker
-from ask_docs.core.errors import register_exception_handlers
-from ask_docs.core.logging import RequestObservabilityMiddleware, configure_logging
-from ask_docs.documents.router import router as documents_router
-from ask_docs.documents.worker import IndexingWorker
-from ask_docs.health.router import router as health_router
-from ask_docs.members.router import router as members_router
-from ask_docs.usage.router import router as usage_router
+from ask.quota import MinuteRateLimiter
+from ask.router import router as ask_router
+from auth.router import router as auth_router
+from auth.service import seed_admins
+from core.config import Settings, get_settings
+from core.db import make_engine, make_sessionmaker
+from core.errors import register_exception_handlers
+from core.logging import RequestObservabilityMiddleware, configure_logging
+from documents.router import router as documents_router
+from documents.worker import IndexingWorker
+from health.router import router as health_router
+from members.router import router as members_router
+from usage.router import router as usage_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:

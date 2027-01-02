@@ -1,9 +1,9 @@
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ask_docs.ask.quota import pt_today
-from ask_docs.core.config import Settings
-from ask_docs.usage.schemas import ProviderUsageOut, UsageOut, UserUsageOut
+from ask.quota import pt_today
+from core.config import Settings
+from usage.schemas import ProviderUsageOut, UsageOut, UserUsageOut
 
 
 async def get_today_usage(session: AsyncSession, settings: Settings) -> UsageOut:
