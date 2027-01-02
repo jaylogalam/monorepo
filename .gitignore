@@ -36,6 +36,15 @@ dist-ssr
 # python
 *.venv
 *__pycache__
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# playwright
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
 
 skills/
 !.agents/skills/

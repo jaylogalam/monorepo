@@ -1,9 +1,0 @@
-node_modules
-.turbo
-dist
-dist-ssr
-*.local
-*.log
-.env
-.env.*.local
-.DS_Store

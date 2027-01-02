@@ -1,0 +1,25 @@
+{
+  "endOfLine": "lf",
+  "semi": false,
+  "singleQuote": false,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 80,
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindFunctions": ["cn", "cva"],
+  "overrides": [
+    { "files": "*.md", "options": { "proseWrap": "never" } },
+    {
+      "files": "apps/ask-docs/web/**",
+      "options": {
+        "tailwindStylesheet": "./apps/ask-docs/web/src/styles/globals.css"
+      }
+    },
+    {
+      "files": "apps/saas/web/**",
+      "options": {
+        "tailwindStylesheet": "./apps/saas/web/src/styles/globals.css"
+      }
+    }
+  ]
+}

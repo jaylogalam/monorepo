@@ -1,6 +1,6 @@
 # Introduction
 
-A workspace repository holding standalone projects and starters.
+A pnpm + Turborepo monorepo holding apps (`apps/`), shared workspace packages (`packages/`), and starters (`templates/`).
 
 # Current projects
 
@@ -12,6 +12,10 @@ Runnable projects.
 - Package names are `<app>-<part>`, for example `<app>-web`.
 
 1. [AskDocs](apps/ask-docs/README.md): ask questions about company documents and get cited answers.
+
+## Packages
+
+Shared workspace packages under `packages/`.
 
 ## Templates
 

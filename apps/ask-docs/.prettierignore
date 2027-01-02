@@ -1,6 +1,0 @@
-web/dist/
-node_modules/
-web/coverage/
-pnpm-lock.yaml
-.turbo/
-server/.venv/

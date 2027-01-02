@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
   "tasks": {
     "build": {
@@ -7,30 +7,28 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**"]
     },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
     "lint": {
       "dependsOn": ["^lint"]
     },
     "format": {
-      "dependsOn": ["^format"]
+      "cache": false
     },
     "format:check": {
       "dependsOn": ["^format:check"]
     },
-    "typecheck": {
-      "dependsOn": ["^typecheck"]
-    },
     "test": {
       "cache": false
     },
-    "dev": {
-      "cache": false,
-      "persistent": true
-    },
-    "//#db": {
+    "test:e2e": {
       "cache": false
     },
-    "//#server": {
-      "dependsOn": ["//#db"],
+    "e2e": {
+      "cache": false
+    },
+    "dev": {
       "cache": false,
       "persistent": true
     }
