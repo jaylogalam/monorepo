@@ -1,8 +1,0 @@
-{
-  "$schema": "https://turborepo.dev/schema.json",
-  "extends": ["//"],
-  "tasks": {
-    "db": { "cache": false },
-    "dev": { "dependsOn": ["db"] }
-  }
-}

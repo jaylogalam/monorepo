@@ -22,7 +22,7 @@ Four overview docs, written in this order, guide the build. Detailed docs come l
 
 You need Docker, [uv](https://docs.astral.sh/uv/), pnpm, and the Neon Auth URL of the `dev` branch.
 
-After the one-time setup in steps 2 and 3 (env files and migrations), `pnpm dev ask-docs` from the repo root starts the database, the server, and the web app together in Turbo's split-pane TUI. The steps below run each part on its own.
+After the one-time setup in steps 2 and 3 (env files and migrations), `pnpm dev ask-docs` from the repo root starts the web app. The steps below run the database, server, and web app on their own.
 
 ### 1. Start local services
 
